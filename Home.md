@@ -31,3 +31,15 @@ You can kill the session from your application by redirecting the user to the `O
     <a href="/protected/redirect_uri?logout=https://localhost/loggedout.html">Logout</a>
 
 Note: make sure that the URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
+
+### 7. Can you show me a simple application?
+
+Here's a minimal PHP sample application:
+
+    <html>
+        <body>
+        <h1>Hello, <?php echo($_SERVER['REMOTE_USER']) ?></h1>
+        <pre><?php print_r(apache_request_headers()); ?></pre>
+        <a href="/protected/?logout=https://localhost/loggedout.html">Logout</a>
+      </body>
+    </html>
