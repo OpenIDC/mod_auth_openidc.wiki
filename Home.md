@@ -43,3 +43,9 @@ Here's a minimal PHP sample application:
         <a href="/protected/?logout=https://localhost/loggedout.html">Logout</a>
       </body>
     </html>
+
+### 8. Where can I get binary packages?
+
+**mod_auth_openidc** was accepted in to Debian testing, see: https://packages.debian.org/testing/web/libapache2-mod-auth-openidc. You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). This also means that **mod_auth_openidc** will be part of the upcoming Debian Jessie release and the Ubuntu Utopic release, beginning of 2015 and end of 2014 respectively and you should be able to use your preferred package manager with a standard distro by then.
+
+BTW: the author did compile the 1.5.1 version for Windows as well i.e. Apache 2.4.9, 32 bits. Contact him if you'd want the binary package or hints for compiling it yourself.
