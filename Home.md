@@ -49,3 +49,46 @@ Here's a minimal PHP sample application:
 **mod_auth_openidc** was accepted in to Debian testing, see: https://packages.debian.org/testing/web/libapache2-mod-auth-openidc. You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). This also means that **mod_auth_openidc** will be part of the upcoming Debian Jessie release and the Ubuntu Utopic release, beginning of 2015 and end of 2014 respectively and you should be able to use your preferred package manager with a standard distro by then.
 
 BTW: the author did compile the 1.5.1 version for Windows as well i.e. Apache 2.4.9, 32 bits. Contact him if you'd want the binary package or hints for compiling it yourself.
+
+### 9. How can I customize the IDP Discovery (or: initial login) page?
+
+Basically the answer is in the README.md (see OIDCDiscoveryURL). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in OIDCMetadataDir and a static deep link target (/protected/index.html) is used:
+
+    <html><body>
+        <p>
+    <a href="https://localhost/protected/?iss=accounts.google.com&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
+            Google</a></p>
+        <p>
+    <a href="https://localhost/protected/?iss=seed.gluu.org&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
+            Gluu</a></p>
+    </body></html>
+
+Next is a more advanced PHP example that reads dynamically registered metadata from OIDCMetadataDir (/var/cache/mod_auth_openidc/metadata/) and provides OpenID Connect Provider Discovery and uses a dynamic deep link target:
+
+    <html><body>
+    <?php
+        $oidc_callback = $_GET['oidc_callback'];
+        $target_link_uri = $_GET['target_link_uri'];
+        $metadata_dir = '/var/cache/mod_auth_openidc/metadata/';
+
+        if ($handle = opendir($metadata_dir)) {
+	        while (false !== ($entry = readdir($handle))) {
+		        $type = ".provider";
+		        $len = strlen($type);
+		        if (substr($entry, -$len) !== $type) continue;
+		        $issuer = urldecode(substr($entry, 0, strlen($entry) - $len));
+		        echo '<p><a href="' . htmlspecialchars($oidc_callback . "?iss=" . urlencode($issuer)
+                . "&target_link_uri=" . urlencode($target_link_uri));
+                        echo '">' . $issuer . '</a></p>';
+	        }
+        	closedir($handle);
+        }
+    ?>
+        <form method="GET" action="<?php echo $oidc_callback ?>">
+            <input type="hidden" value="<?php echo $target_link_uri ?>" name="target_link_uri">
+            <p>Or enter your account name, your IDP identifier or your IDP's domain name:</p>
+            <input type="text" name="iss">
+            <button type="submit" name="action" value="login">Submit</button>
+        </form>
+    </body></html>
+
