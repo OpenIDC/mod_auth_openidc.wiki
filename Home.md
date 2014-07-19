@@ -8,6 +8,10 @@ https://github.com/pingidentity/mod_auth_openidc/blob/master/README.md
 For an exhaustive overview of all configuration options, see:  
 https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf
 
+Here are some walkthrough articles on the web for a configuration against Google:  
+http://blog.boxever.com/tech/using-google-apps-openid-connect-with-apache  
+http://cloudavail.com/2014/06/07/apache-auth-oidc-google-apps-2/
+
 ### 2. After authentication with my Provider there's an error on return.
 
 This is usually a problem with the Cookie settings. Make sure that your `OIDCRedirectURI` is a path that is protected by **mod_auth_openidc**, also make sure that the target URL that you access matches the `<proto>://<host>/<path>` setting of `OIDCRedirectURI` and (when in use) make sure you align the `OIDCCookiePath` and/or `OIDCCookieDomain` settings with both the `OIDCRedirectURI` and the target application URL as well.
