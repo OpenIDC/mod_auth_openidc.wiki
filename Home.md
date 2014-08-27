@@ -98,3 +98,17 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
             <button type="submit" name="action" value="login">Submit</button>
         </form>
     </body></html>
+
+### 10. How can I add custom parameters to the authorization request?
+
+If you use a single provider, you can add one ore more `<name>=<value` parameters to the OIDCProviderAuthorizationEndpoint in the Apache configuration, as in:
+
+    OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
+
+If you're using multiple OPs you can create a file named `<url-encoded-issuer>.conf` in the metadata directory and set the `auth_request_params` parameter so that it looks like:
+
+    {
+      "auth_request_params" : "<param-name1>=<urlencoded-param-value1>&<param-name2>=<urlencoded-param-value2>&<etc.>"
+    }
+
+For Google accounts specifically it may make sense to use `"openid.realm"` to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29).
