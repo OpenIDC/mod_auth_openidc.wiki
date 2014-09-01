@@ -112,3 +112,7 @@ If you're using multiple OPs you can create a file named `<url-encoded-issuer>.c
     }
 
 For Google accounts specifically it may make sense to use `"openid.realm"` to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29).
+
+### 11. Does **mod_auth_openidc** implement OpenID Connect Session Management
+
+Yes, as a relatively new feature, see https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
