@@ -1,0 +1,23 @@
+`mod_auth_openidc` supports OpenID Connect Session Management draft 12, http://openid.net/specs/openid-connect-session-1_0.html
+
+The OpenID Connect Session Management mechanism uses two hidden iframes that send messages to each other. The RP iframe will periodically check with the OP iframe if the session state (stored in a cookie or HTML5 local storage) has changed, or perhaps the user has logged out from the OP.
+
+If the OP supports session management, it will automatically be used by `mod_auth_openidc`. However, you'll need to make sure that all HTML pages served to the user contain the two (hidden) iframes. You can do that by including the following code (e.g. just before the `</html>` tag) in your server side page generation code:
+
+    <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'></iframe>
+    <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'></iframe>
+
+Note that the RP iframe "id" **MUST** be set to "openidc-rp"!
+
+The `src` URL in the RP iframe also supports an optional `poll` parameter that can be set to the number of milliseconds of the interval that the RP iframe uses to poll the OP iframe.
+
+If you serve static HTML only (or you can't or don't feel like changing your server side page generation code) you can use `mod_substitute` in Apache to add the iframes for you. Here's an example of that:
+
+    <Location /protected>
+        Authtype openid-connect
+        require valid-user
+        AddOutputFilterByType SUBSTITUTE text/html
+        Substitute "s|</body>|<iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='https://www.example.com/protected/redirect_uri?session=iframe_op'></iframe><iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='https://www.example.com/protected/redirect_uri?session=iframe_rp\&amp;poll=5000'></iframe></body>|i"
+    </Location>
+
+Note that doing it in this way is rather coarse grained and it involves some overhead because also pages that don't need session management capabilities (e.g. internal pages served by `mod_auth_openidc`) will contain and load the iframes. 
