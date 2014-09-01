@@ -1,4 +1,4 @@
-`mod_auth_openidc` supports OpenID Connect Session Management draft 12, http://openid.net/specs/openid-connect-session-1_0.html currently on Github, it will be part of the upcoming release 1.6.0.
+**mod_auth_openidc** supports OpenID Connect Session Management (draft 21), http://openid.net/specs/openid-connect-session-1_0.html currently available in the Github source code which will be part of the upcoming release 1.6.0.
 
 The OpenID Connect Session Management mechanism uses two hidden iframes that send messages to each other. The RP iframe will periodically check with the OP iframe if the session state (stored in a cookie or HTML5 local storage) has changed, or perhaps the user has logged out from the OP.
 
@@ -20,4 +20,13 @@ If you serve static HTML only (or you can't or don't feel like changing your ser
         Substitute "s|</body>|<iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='https://www.example.com/protected/redirect_uri?session=iframe_op'></iframe><iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='https://www.example.com/protected/redirect_uri?session=iframe_rp\&amp;poll=5000'></iframe></body>|i"
     </Location>
 
-Note that doing it in this way is rather coarse grained and it involves some overhead because also pages that don't need session management capabilities (e.g. internal pages served by `mod_auth_openidc`) will contain and load the iframes. 
+Note that doing it in this way is rather coarse grained and it involves some overhead because also pages that don't need session management capabilities (e.g. internal pages served by **mod_auth_openidc**) will contain and load the iframes. 
+
+### Logout
+RP-initiated logout from the OP is also supported, so when the OP configuration contains a `end_session_endpoint`, that endpoint will be called during logout from **mod_auth_openidc**. It is triggered by redirecting the user's browser to the logout endpoint with a parameter that specifies the URL to which the browser should be sent after logout (which would overrride the default one set in the `OIDCDefaultLoggedOutURL` Apache configuration primitive). An example logout link:
+
+    <a href="https://www.example.com/protected/redirect_uri?logout=https%3A%2F%2Fwww.example.com%2Floggedout.html">Logout</a>
+
+Note that the link where the user is sent after logout should not be protected...
+
+If the OP does not support a logout (i.e. does not publish an `end_session_endpoint`) the logout will kill only the local Apache session that was created and maintained by **mod_auth_openidc**.
