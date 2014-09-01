@@ -115,4 +115,4 @@ For Google accounts specifically it may make sense to use `"openid.realm"` to ob
 
 ### 11. Does **mod_auth_openidc** implement OpenID Connect Session Management
 
-Yes, as a relatively new feature, see https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
+Yes, as a relatively new feature, it will be part of the upcoming release 1.6.0 see https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
