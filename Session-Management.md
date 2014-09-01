@@ -2,7 +2,7 @@
 
 The OpenID Connect Session Management mechanism uses two hidden iframes that send messages to each other. The RP iframe will periodically check with the OP iframe if the session state (stored in a cookie or HTML5 local storage) has changed, or perhaps the user has logged out from the OP.
 
-If the OP supports session management, it will automatically be used by `mod_auth_openidc`. However, you'll need to make sure that all HTML pages served to the user contain the two (hidden) iframes. You can do that by including the following code (e.g. just before the `</html>` tag) in your server side page generation code:
+If the OP supports session management, it will automatically be used by **mod_auth_openidc**. However, you need to make sure that HTML pages served to the user contain the two (hidden) iframes. You can do that by including the following code (e.g. just before the `</html>` tag) in your server side page generation code:
 
     <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'></iframe>
     <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'></iframe>
