@@ -1,4 +1,4 @@
-`mod_auth_openidc` supports OpenID Connect Session Management draft 12, http://openid.net/specs/openid-connect-session-1_0.html
+`mod_auth_openidc` supports OpenID Connect Session Management draft 12, http://openid.net/specs/openid-connect-session-1_0.html currently on Github, it will be part of the upcoming release 1.6.0.
 
 The OpenID Connect Session Management mechanism uses two hidden iframes that send messages to each other. The RP iframe will periodically check with the OP iframe if the session state (stored in a cookie or HTML5 local storage) has changed, or perhaps the user has logged out from the OP.
 
@@ -7,7 +7,7 @@ If the OP supports session management, it will automatically be used by `mod_aut
     <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'></iframe>
     <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'></iframe>
 
-Note that the RP iframe "id" **MUST** be set to "openidc-rp"!
+Note that the OP iframe `id` attribute **MUST** be set to `openidc-op`!
 
 The `src` URL in the RP iframe also supports an optional `poll` parameter that can be set to the number of milliseconds of the interval that the RP iframe uses to poll the OP iframe.
 
