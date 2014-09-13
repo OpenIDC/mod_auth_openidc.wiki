@@ -36,4 +36,4 @@ Session Management has been tested against Azure AD after the GA release of Open
 - create an Azure AD account and instance (tenant)
 - register a new client under "Applications", of type "Web Application" and enter your **mod_auth_openidc** Redirect URI as the Sign-On URL, the App ID URL, and the Reply URL.
 - copy the generated client_id and generate a new client_secret under "keys" in to the **mod_auth_openidc** config
-- get the OP endpoints from https://sts.windows.net/<tenantid>/.well-known/openid-configuration
+- get the OP endpoints from `https://sts.windows.net/<tenantid>/.well-known/openid-configuration`
