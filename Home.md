@@ -152,7 +152,7 @@ Yes, the functionality as specified in OpenID Connect Session Management draft 2
 
       <Location "/">
         AuthType openid-connect
-        Require valid-user
+        Require claim sub:joe
       </Location>
 
     </VirtualHost>
