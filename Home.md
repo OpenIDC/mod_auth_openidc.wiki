@@ -118,3 +118,41 @@ Yes, by using a custom parameter in the authentication request as described in t
 ### 12. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
 Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added to the Github sources and will be part of the upcoming release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
+
+### 13. What does a minimal Apache configuration file look like?
+
+    Listen 443
+    User www
+    Group www
+    DocumentRoot <path>
+    ErrorLog "logs/error_log"
+    LogLevel info
+    ServerName <hostname>
+
+    LoadModule ssl_module modules/mod_ssl.so
+    LoadModule auth_openidc_module modules/mod_auth_openidc.so
+
+    <VirtualHost _default_:443>
+      SSLEngine on
+      SSLCertificateFile <path>
+      SSLCertificateKeyFile <path>
+      SSLCertificateChainFile <path>
+
+      OIDCProviderIssuer <uri>
+      OIDCProviderAuthorizationEndpoint <url>
+      OIDCProviderTokenEndpoint <url>
+      OIDCProviderUserInfoEndpoint <url>
+
+      OIDCClientID <client_id>
+      OIDCClientSecret <client_secret>
+
+      OIDCCryptoPassphrase <password>
+
+      OIDCRedirectURI https://<hostname>/redirect_uri
+
+      <Location "/">
+        AuthType openid-connect
+        Require valid-user
+      </Location>
+
+    </VirtualHost>
