@@ -111,8 +111,10 @@ If you're using multiple OPs you can create a file named `<url-encoded-issuer>.c
       "auth_request_params" : "<param-name1>=<urlencoded-param-value1>&<param-name2>=<urlencoded-param-value2>&<etc.>"
     }
 
-For Google accounts specifically it may make sense to use `"openid.realm"` to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29).
+### 11. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
-### 11. Does **mod_auth_openidc** implement OpenID Connect Session Management
+Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in #29. The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
 
-Yes, as a relatively new feature, it will be part of the upcoming release 1.6.0 see https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
+### 12. Does **mod_auth_openidc** implement OpenID Connect Session Management?
+
+Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added to the Github sources and will be part of the upcoming release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
