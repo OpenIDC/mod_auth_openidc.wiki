@@ -101,15 +101,27 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
 ### 10. How can I add custom parameters to the authorization request?
 
-If you use a single provider, you can add one ore more `<name>=<value` parameters to the OIDCProviderAuthorizationEndpoint in the Apache configuration, as in:
+- a) When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the OIDCAuthRequestParams in the Apache configuration, as in:
 
-    OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
+        OIDCAuthRequestParams hd=example.com&approval_prompt=force
 
-If you're using multiple OPs you can create a file named `<url-encoded-issuer>.conf` in the metadata directory and set the `auth_request_params` parameter so that it looks like:
+- b) If you're using multiple OPs you can create a file named `<url-encoded-issuer>.conf` in the metadata directory and set the `auth_request_params` parameter so that it looks like:
 
-    {
-      "auth_request_params" : "<param-name1>=<urlencoded-param-value1>&<param-name2>=<urlencoded-param-value2>&<etc.>"
-    }
+        {
+          "auth_request_params" : "<param-name1>=<urlencoded-param-value1>&<param-name2>=<urlencoded-param-value2>&<etc.>"
+        }
+
+- c) When using multiple OPs and you need to pass in parameters determined at runtime during the discovery phase, you can use additional mod_auth_openidc specific parameter named `auth_request_params` in the discovery response, as in:
+
+        <oidc_callback>?target_link_uri=<target_link_uri>&iss=[<issuer>|<domain>|<e-mail-style-account-name>][&login_hint=<name>][&auth_request_params=<urlencoded-query-string>]
+
+ Its value would contain dynamically determined custom parameters that need to be passed in the authorization requests and as such it is the runtime equivalent of the static `OIDCAuthRequestParams` configuration value and the `auth_request_params` in the `.conf` file. If you use more than one of the previous settings you'll need to make sure they do not conflict. Note that nested URL encoding is required e.g. passing both `prompt=consent` and `max_auth_age=0` would result in:
+
+        auth_request_params=prompt%3Dconsent%26max_auth_age%3D0
+
+- d) Lastly, for versions of **mod_auth_openidc** older than 1.6.0rc2 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
+
+        OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
 
 ### 11. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
