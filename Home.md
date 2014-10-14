@@ -8,9 +8,8 @@ https://github.com/pingidentity/mod_auth_openidc/blob/master/README.md
 For an exhaustive overview of all configuration options, see:  
 https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf
 
-Here are some walkthrough articles on the web for a configuration against Google:  
-http://blog.boxever.com/tech/using-google-apps-openid-connect-with-apache  
-http://cloudavail.com/2014/06/07/apache-auth-oidc-google-apps-2/
+Here are some walkthrough articles on the web for a configuration against Google: 
+https://github.com/pingidentity/mod_auth_openidc/wiki/Useful-Links
 
 ### 2. After authentication with my Provider there's an error on return.
 
