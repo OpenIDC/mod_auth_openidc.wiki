@@ -8,7 +8,7 @@ https://github.com/pingidentity/mod_auth_openidc/blob/master/README.md
 For an exhaustive overview of all configuration options, see:  
 https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf
 
-Here are some walkthrough articles on the web for a configuration against Google: 
+Here are some walkthrough articles on the web for a configuration against Google:  
 https://github.com/pingidentity/mod_auth_openidc/wiki/Useful-Links
 
 ### 2. After authentication with my Provider there's an error on return.
