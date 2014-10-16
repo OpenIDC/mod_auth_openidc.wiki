@@ -128,7 +128,7 @@ Yes, by using a custom parameter in the authentication request as described in t
 
 ### 12. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
-Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added to the Github sources and will be part of the upcoming release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
+Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
 
 ### 13. What does a minimal Apache configuration file look like?
 
