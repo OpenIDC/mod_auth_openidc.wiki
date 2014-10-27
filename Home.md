@@ -149,10 +149,7 @@ Yes, the functionality as specified in OpenID Connect Session Management draft 2
       SSLCertificateKeyFile <path>
       SSLCertificateChainFile <path>
 
-      OIDCProviderIssuer <uri>
-      OIDCProviderAuthorizationEndpoint <url>
-      OIDCProviderTokenEndpoint <url>
-      OIDCProviderUserInfoEndpoint <url>
+      OIDCProviderMetadataURL <url>
 
       OIDCClientID <client_id>
       OIDCClientSecret <client_secret>
@@ -163,7 +160,7 @@ Yes, the functionality as specified in OpenID Connect Session Management draft 2
 
       <Location "/">
         AuthType openid-connect
-        Require claim sub:joe
+        Require claim sub:<userid>
       </Location>
 
     </VirtualHost>
