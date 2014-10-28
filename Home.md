@@ -49,9 +49,11 @@ Here's a minimal PHP sample application:
 
 ### 8. Where can I get binary packages?
 
-**mod_auth_openidc** was accepted in to Debian testing, see: https://packages.debian.org/testing/web/libapache2-mod-auth-openidc. You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). This also means that **mod_auth_openidc** will be part of the upcoming Debian Jessie release and the Ubuntu Utopic release, beginning of 2015 and end of 2014 respectively and you should be able to use your preferred package manager with a standard distro by then.
+Since October 2014 **mod_auth_openidc** version 1.5.1 is part of the Ubuntu Utopic Unicorn distribution.
 
-In the mean time you can download packages for Debian Jessie/Ubuntu Trusty from the releases page, which also contains packages for Debian Wheezy. Redhat/CentOS packages can be found here:
+**mod_auth_openidc** was accepted in to Debian testing, see: https://packages.debian.org/testing/web/libapache2-mod-auth-openidc. You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). This also means that **mod_auth_openidc** will be part of the upcoming Debian Jessie release beginning of 2015.
+
+Alternatively you can download (more recent) packages for Debian and Ubuntu from the [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) page. Redhat/CentOS packages can be found here:
 https://github.com/wadahiro/mod_auth_openidc_rpmbuild_container/releases
 
 BTW: the author did compile the 1.5.1 version for Windows as well i.e. Apache 2.4.9, 32 bits. Contact him if you'd want the binary package or hints for compiling it yourself.
