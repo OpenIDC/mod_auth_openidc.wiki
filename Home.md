@@ -17,7 +17,7 @@ This is usually a problem with the Cookie settings. Make sure that your `OIDCRed
 
 ### 3. Why don't I see any HTTP headers being set in my browser?
 
-The headers are not passed to the browser; they are set server-side only and can only be read by the protected application. This is for (obvious) security reasons and in fact any suspicious headers (e.g. starting with `OIC_CLAIM_` if using the defaults) set by the browser will be scrubbed.
+The headers are not passed to the browser; they are set server-side only and can only be read by the protected application. This is for (obvious) security reasons and in fact any suspicious headers (i.e. starting with `OIDC_` or the configured `OIDCClaimPrefix`) set by the browser will be scrubbed.
 
 ### 4. Will **mod_auth_openidc** work when combined with Apache Proxy modules (`mod_proxy_*`)?
 
