@@ -60,7 +60,7 @@ BTW: the author did compile the 1.5.1 version for Windows as well i.e. Apache 2.
 
 ### 9. How can I customize the IDP Discovery (or: initial login) page?
 
-Basically the answer is in the README.md (see OIDCDiscoveryURL). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in OIDCMetadataDir and a static deep link target (/protected/index.html) is used:
+Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
 
     <html><body>
         <p>
@@ -71,7 +71,7 @@ Basically the answer is in the README.md (see OIDCDiscoveryURL). Below is a simp
             Gluu</a></p>
     </body></html>
 
-Next is a more advanced PHP example that reads dynamically registered metadata from OIDCMetadataDir (/var/cache/mod_auth_openidc/metadata/) and provides OpenID Connect Provider Discovery and uses a dynamic deep link target:
+Next is a more advanced PHP example that reads dynamically registered metadata from `OIDCMetadataDir` (`/var/cache/mod_auth_openidc/metadata/`) and provides OpenID Connect Provider Discovery and uses a dynamic deep link target:
 
     <html><body>
     <?php
@@ -102,7 +102,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
 ### 10. How can I add custom parameters to the authorization request?
 
-- a) When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the OIDCAuthRequestParams in the Apache configuration, as in:
+- a) When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the `OIDCAuthRequestParams` in the Apache configuration, as in:
 
         OIDCAuthRequestParams hd=example.com&approval_prompt=force
 
