@@ -112,6 +112,8 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
           "auth_request_params" : "<param-name1>=<urlencoded-param-value1>&<param-name2>=<urlencoded-param-value2>&<etc.>"
         }
 
+  The setting for `OIDCAuthRequestParams` will function as the default for multiple OPs when no explicit `auth_request_params` has been set for an OP.
+
 - c) When using multiple OPs and you need to pass in parameters determined at runtime during the discovery phase, you can use additional mod_auth_openidc specific parameter named `auth_request_params` in the discovery response, as in:
 
         <oidc_callback>?target_link_uri=<target_link_uri>&iss=[<issuer>|<domain>|<e-mail-style-account-name>][&login_hint=<name>][&auth_request_params=<urlencoded-query-string>]
@@ -120,7 +122,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
         auth_request_params=prompt%3Dconsent%26max_auth_age%3D0
 
-- d) Lastly, for versions of **mod_auth_openidc** older than 1.6.0rc2 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
+- d) Lastly and deprecated, for versions of **mod_auth_openidc** older than 1.6.0rc2 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
 
         OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
 
