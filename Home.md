@@ -35,6 +35,8 @@ You can kill the session from your application by redirecting the user to the `O
 
 Note: make sure that the URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
+If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the OP for logout as well.
+
 ### 7. Can you show me a simple application?
 
 Here's a minimal PHP sample application:
