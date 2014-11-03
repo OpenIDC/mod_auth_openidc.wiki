@@ -122,7 +122,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
         auth_request_params=prompt%3Dconsent%26max_auth_age%3D0
 
-- **d.** Lastly and deprecated, for versions of **mod_auth_openidc** older than 1.6.0rc2 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
+- **d.** Lastly and deprecated, for versions of **mod_auth_openidc** older than 1.6.0 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
 
         OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
 
