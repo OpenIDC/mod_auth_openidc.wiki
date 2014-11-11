@@ -180,4 +180,13 @@ See: https://github.com/pingidentity/mod_auth_openidc/wiki/Caching
 
 See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
 
+### 16. How can I get more claims from the OpenID Connect Provider?
 
+By adding additional scopes in the `OIDCScope` setting as in:
+
+    OIDCScope "openid email profile"
+
+(the `openid` scope always needs to be part of the requested scopes)  
+In a multi-provider setup this setting functions as the default and you can override it for a specific provider in the `.conf` file for that provider using the `scope` key, e.g.
+
+    "scope": "openid email profile"
