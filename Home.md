@@ -15,19 +15,38 @@ https://github.com/pingidentity/mod_auth_openidc/wiki/Useful-Links
 
 This is usually a problem with the Cookie settings. Make sure that your `OIDCRedirectURI` is a path that is protected by **mod_auth_openidc**, also make sure that the target URL that you access matches the `<proto>://<host>/<path>` setting of `OIDCRedirectURI` and (when in use) make sure you align the `OIDCCookiePath` and/or `OIDCCookieDomain` settings with both the `OIDCRedirectURI` and the target application URL as well.
 
-### 3. Why don't I see any HTTP headers being set in my browser?
+### 3. What about sessions and caching?
+
+See: https://github.com/pingidentity/mod_auth_openidc/wiki/Caching
+
+### 4. How can I use the Access Token and Refresh Tokens?
+
+See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
+
+### 5. How can I get more claims from the OpenID Connect Provider?
+
+By adding additional scopes in the `OIDCScope` setting as in:
+
+    OIDCScope "openid email profile"
+
+(the `openid` scope always needs to be part of the requested scopes)  
+In a multi-provider setup this setting functions as the default and you can override it for a specific provider in the `.conf` file for that provider using the `scope` key, e.g.
+
+    "scope": "openid email profile"
+
+### 6. Why don't I see any HTTP headers being set in my browser?
 
 The headers are not passed to the browser; they are set server-side only and can only be read by the protected application. This is for (obvious) security reasons and in fact any suspicious headers (i.e. starting with `OIDC_` or the configured `OIDCClaimPrefix`) set by the browser will be scrubbed.
 
-### 4. Will **mod_auth_openidc** work when combined with Apache Proxy modules (`mod_proxy_*`)?
+### 7. Will **mod_auth_openidc** work when combined with Apache Proxy modules (`mod_proxy_*`)?
 
 Yes, you may have to fiddle (or not) with the module loading order but it will work. In fact this is a primary usecase that allows you to deploy an Apache Proxy in front of the applications you want to protect so you can enable OpenID Connect authentication for your applications without touching the application's code. The user identity information will be passed to your application in HTTP headers (and, if enabled, the `REMOTE_USER` header).
 
-### 5. How do I run **mod_auth_openidc** behind a (reverse) proxy?
+### 8. How do I run **mod_auth_openidc** behind a (reverse) proxy?
 
 **mod_auth_openidc** can be deployed behind a proxy by having that proxy pass in the `X-Forwarded-Proto` and `X-Forwarded-Port` headers to make **mod_auth_openidc** aware of the external protocol (`http`/`https`) and `port` that browsers use to access the protected application. The proxy also needs to preserve the Host header that is sent by the browser, e.g. in an Apache Proxy one would use `ProxyPreserveHost` configuration primitive to do that.
 
-### 6. How do I logout users?
+### 9. How do I logout users?
 
 You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
 
@@ -37,7 +56,7 @@ Note: make sure that the URL passed in the logout parameter points to a location
 
 If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the OP for logout as well.
 
-### 7. Can you show me a simple application?
+### 10. Can you show me a simple application?
 
 Here's a minimal PHP sample application:
 
@@ -49,7 +68,7 @@ Here's a minimal PHP sample application:
       </body>
     </html>
 
-### 8. Where can I get binary packages?
+### 11. Where can I get binary packages?
 
 Since October 2014 **mod_auth_openidc** version 1.5.1 is part of the Ubuntu Utopic Unicorn distribution.
 
@@ -61,7 +80,7 @@ You can download binary .deb packages from there or from the Github release page
 There's also a build of the 1.7.0 version for Windows as i.e. Apache 2.4.9, 32 bits here:  
 http://mod-auth-openidc.org
 
-### 9. How can I customize the IDP Discovery (or: initial login) page?
+### 12. How can I customize the IDP Discovery (or: initial login) page?
 
 Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
 
@@ -103,7 +122,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
         </form>
     </body></html>
 
-### 10. How can I add custom parameters to the authorization request?
+### 13. How can I add custom parameters to the authorization request?
 
 - **a.** When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the `OIDCAuthRequestParams` in the Apache configuration, as in:
 
@@ -129,15 +148,15 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
         OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
 
-### 11. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
+### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
 Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
 
-### 12. Does **mod_auth_openidc** implement OpenID Connect Session Management?
+### 15. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
 Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
 
-### 13. What does a minimal Apache configuration file look like?
+### 16. What does a minimal Apache configuration file look like?
 
     Listen 443
     User www
@@ -171,22 +190,3 @@ Yes, the functionality as specified in OpenID Connect Session Management draft 2
       </Location>
 
     </VirtualHost>
-
-### 14. What about sessions and caching?
-
-See: https://github.com/pingidentity/mod_auth_openidc/wiki/Caching
-
-### 15. How can I use the Access Token and Refresh Tokens?
-
-See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
-
-### 16. How can I get more claims from the OpenID Connect Provider?
-
-By adding additional scopes in the `OIDCScope` setting as in:
-
-    OIDCScope "openid email profile"
-
-(the `openid` scope always needs to be part of the requested scopes)  
-In a multi-provider setup this setting functions as the default and you can override it for a specific provider in the `.conf` file for that provider using the `scope` key, e.g.
-
-    "scope": "openid email profile"
