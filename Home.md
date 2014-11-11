@@ -171,3 +171,13 @@ Yes, the functionality as specified in OpenID Connect Session Management draft 2
       </Location>
 
     </VirtualHost>
+
+### 14. What about sessions and caching?
+
+See: https://github.com/pingidentity/mod_auth_openidc/wiki/Caching
+
+### 15. How can I use the Access Token and Refresh Tokens?
+
+See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
+
+
