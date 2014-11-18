@@ -30,7 +30,7 @@ The following information is cached:
 
 ## Cache Configuration
 
-### Shared Memory
+#### Shared Memory
 
 For shared memory caching you can configure the number of slots that are available for caching. As you'll note below, these slots are shared across 6 information elements that can be cached, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 500. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
 
@@ -39,7 +39,7 @@ For shared memory caching you can configure the number of slots that are availab
 
 It is important to realize that the slot size and the size of the key is a compiled in setting. The cache slot size is 16384 bytes and the cache key size is 128 bytes. If you need to increase these settings, you'll need to recompile the module and modify these defines in `src/cache/shm.c`.
 
-### Memcache
+#### Memcache
 
 For memcache based caching you'll need to point the module to the memcache servers that you want to use, as in:
 
@@ -50,7 +50,7 @@ If no port is specified, the default port `11211` will be used. Notice that if y
 
     OIDCMemCacheServers "memcache-server1 memcache-server2 memcache-server3"
 
-### Redis
+#### Redis
 
 For Redis based caching you'll need to point the module to the Redis server that you want to use, as in:
 
@@ -59,7 +59,7 @@ For Redis based caching you'll need to point the module to the Redis server that
 
 When the port is not specified, the Redis default port `6379` will be used.
 
-### File
+#### File
 
 For file based caching you'll need to specify the path where the (temporary) files are stored. If it is not specified, the default `/tmp` will be used. You can also specify the cache clean interval, which defines the minimum interval between cache writes that will be used to go through the cache directory and clean expired cache entries. The default for the cache clean interval is 60 seconds.
 
