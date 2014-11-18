@@ -51,7 +51,7 @@ The following (6) information elements are cached:
 
 #### Session Caching Exception
 
-For session caching (and only session caching) there's an option to use client side caching as opposed to the server side caching mechanisms listed above by configuring `OIDCSessionType`:
+For session caching (and only session caching) there's an option to use client side caching where all session state is encoded in a browser cookie as opposed to the server side caching mechanisms listed above by configuring `OIDCSessionType`:
 
     # "server-cache" server-side caching storage.
     # "client-cookie" uses browser-side sessions stored in a cookie.
