@@ -34,7 +34,7 @@ You will be able to leverage all `Require <options>` available in **[mod_authnz_
     OIDCProviderMetadataURL https://accounts.google.com/.well-known/openid-configuration
     OIDCClientID <client_id>
     OIDCClientSecret <client_secret>
-    OIDCRedirectURI http://<hostname>/example/redirect_uri
+    OIDCRedirectURI http://example.com/example/redirect_uri
     OIDCScope "openid email profile"
 
     # Set REMOTE_USER to the email address.
@@ -44,7 +44,7 @@ You will be able to leverage all `Require <options>` available in **[mod_authnz_
     OIDCRemoteUserClaim email
     <Location /example/>
       AuthType openid-connect
-      AuthLDAPURL "ldap://<hostname>/ou=people,dc=<hostname>,dc=com?mail?sub?(objectClass=*)"
+      AuthLDAPURL "ldap://example.com/ou=people,dc=example,dc=com?mail?sub?(objectClass=*)"
       AuthLDAPGroupAttribute member
-      Require ldap-group cn=myTestAccesss,ou=Groups,dc=<hostname>,dc=com
+      Require ldap-group cn=myTestAccesss,ou=Groups,dc=example,dc=com
     </Location>
