@@ -24,14 +24,12 @@ to match all users with last name Jones and a single first name which is roughly
 ###mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
-Please find below the solution to authenticate users via **mod_auth_openidc** and then authorize them accordingly via mod_authnz_ldap.
+Authenticate users via **mod_auth_openidc** and then authorize them accordingly via **mod_authnz_ldap**.
+Using the `OIDCRemoteUserClaim` parameter in httpd.conf configuration, the claim value is set it as `REMOTE_USER` header variable. This `REMOTE_USER` is then leveraged by **mod_authnz_ldap** for performing ldap queries to identify the user. 
 
-Apache version: 2.4
-attached below is the snippet form my httpd.conf for reference for any....
-I leverage the email from the ID token, and set it as `REMOTE_USER` via the `OIDCRemoteUserClaim`.
-The same attribute is leveraged by **mod_authnz_ldap** for querying. In the example below, the email is used to match the user, and then it looks for a group membership of the user to grant access.
+In the example below, email is used as the `REMOTE_USER` claim value. 'REMOTE_USER' value is used to find the user in LDAP, and later 'Require ldap-group <groupname>' is used to validate the group membership of the user to grant access.
 
-You will be able to leverage all `Require <option>` available in **mod_authnz_ldap** to authorize the logged in user. Also, it will be easy enough to leverage other authorization modules the same way as well.
+You will be able to leverage all `Require <options>` available in **[mod_authnz_ldap](http://httpd.apache.org/docs/2.4/mod/mod_authnz_ldap.html#requiredirectives)** to authorize the logged in user.
 
     OIDCProviderMetadataURL https://accounts.google.com/.well-known/openid-configuration
     OIDCClientID <client_id>
@@ -39,10 +37,12 @@ You will be able to leverage all `Require <option>` available in **mod_authnz_ld
     OIDCRedirectURI http://<hostname>/example/redirect_uri
     OIDCScope "openid email profile"
 
-    # Set REMOTE_USER to the email address. - this is the value that mod_authnz_ldap leverages as the first parameter after basedn. i the example below, REMOTE_USER=email =mail attribute in LDAP.
+    # Set REMOTE_USER to the email address.
+    # this is the value that mod_authnz_ldap leverages as the first parameter after basedn. 
+    # in the example below, REMOTE_USER = email = mail attribute in LDAP.
 
     OIDCRemoteUserClaim email
-    <Location /example2/>
+    <Location /example/>
       AuthType openid-connect
       AuthLDAPURL "ldap://<hostname>/ou=people,dc=<hostname>,dc=com?mail?sub?(objectClass=*)"
       AuthLDAPGroupAttribute member
