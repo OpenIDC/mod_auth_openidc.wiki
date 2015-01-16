@@ -1,4 +1,4 @@
-**mod_auth_openidc** supports OpenID Connect Session Management (draft 21), http://openid.net/specs/openid-connect-session-1_0.html currently available in the Github source code which will be part of the upcoming release 1.6.0.
+**mod_auth_openidc** supports OpenID Connect Session Management (draft 21), http://openid.net/specs/openid-connect-session-1_0.html since version 1.6.0.
 
 The OpenID Connect Session Management mechanism uses two hidden iframes that send messages to each other. The RP iframe will periodically check with the OP iframe if the session state (stored in a cookie or HTML5 local storage) has changed, or perhaps the user has logged out from the OP.
 
