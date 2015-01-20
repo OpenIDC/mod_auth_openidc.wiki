@@ -48,11 +48,11 @@ Yes, you may have to fiddle (or not) with the module loading order but it will w
 
 ### 9. How do I logout users?
 
-You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
+You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the (URL-encoded) URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
 
-    <a href="/protected/redirect_uri?logout=https://localhost/loggedout.html">Logout</a>
+    <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
 
-Note: make sure that the URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
+Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
 If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the OP for logout as well.
 
@@ -64,7 +64,7 @@ Here's a minimal PHP sample application:
         <body>
         <h1>Hello, <?php echo($_SERVER['REMOTE_USER']) ?></h1>
         <pre><?php print_r(apache_request_headers()); ?></pre>
-        <a href="/protected/redirect_uri?logout=https://localhost/loggedout.html">Logout</a>
+        <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
       </body>
     </html>
 
