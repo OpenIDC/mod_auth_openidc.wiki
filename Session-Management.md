@@ -4,8 +4,12 @@ The OpenID Connect Session Management mechanism uses two hidden iframes that sen
 
 If the OP supports session management, it will automatically be used by **mod_auth_openidc**. However, you need to make sure that HTML pages served to the user contain the two (hidden) iframes. You can do that by including the following code (e.g. just before the `</html>` tag) in your server side page generation code:
 
-    <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'></iframe>
-    <iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'></iframe>
+    <iframe title='empty' style='visibility: hidden;' width='0' height='0'
+      tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'
+    ></iframe>
+    <iframe title='empty' style='visibility: hidden;' width='0' height='0'
+      tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'
+    ></iframe>
 
 Note that the OP iframe `id` attribute **MUST** be set to `openidc-op`!
 
