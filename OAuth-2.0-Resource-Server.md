@@ -30,7 +30,7 @@ Local validation can be used with bearer access tokens that are JSON Web Tokens.
     # When not defined, no access token validation with statically configured certificates will be performed.
     OIDCOAuthVerifyCertFiles [<filename>+]
 
-or if your Authorization Server supports the OpenID Connect style of publishing key material on a JWKs URL:
+Alternatively, if your Authorization Server supports the OpenID Connect style of publishing key material on a JWKs URL you can use a more dynamic way of obtaining the verification keys:
 
     # The JWKs URL on which the Authorization publishes the keys used to sign its JWT access tokens.
     # When not defined local validation of JWTs can still be done using statically configured keys,
