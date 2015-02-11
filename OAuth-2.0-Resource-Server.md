@@ -1,0 +1,38 @@
+In addition to its OpenID Connect RP capabilities, **mod_auth_openidc** can also function as an OAuth 2.0 Resource Server, validating bearer access tokens sent by OAuth 2.0 clients. This can be used to protect static content, hosted APIs or applications or protected content running behind the Apache server when Apache operates as a reverse proxy in front of origin servers, APIs or applications.
+
+There are two modes for validation of access tokens, remote and local.
+
+## Remote Validation
+Remote validation consists of calling out to an OAuth 2.0 Authorization Server in a so-called "introspection" or "validation" call. This works with arbitrary token types since the token is opaque to the Resource Server. The API between Resource Server and Authorization Server is not (yet) standardized, but **mod_auth_openidc** supports a number of implementations:
+- any Authorization Server that conforms to the following IETF draft spec:  
+  https://tools.ietf.org/html/draft-ietf-oauth-introspection-05
+- PingFederate 6.x/7.x
+- Google OAuth 2.0
+
+The validation call settings are flexible enough to cater for even different implementations as long as it conforms to the following template:
+- use HTTP POST to the URL specified in `OIDCOAuthIntrospectionEndpoint`
+- use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST parameters `client_id` and `client_secret` respectively (or don't use client authentication)
+- configure the parameter name in which the token is passed with `OIDCOAuthIntrospectionTokenParamName` (default is `token`)
+- configure additional parameters sent in as part of the HTTP POST to the introspection endpoint in `OIDCOAuthIntrospectionEndpointParams`
+- the response is a JSON object that contains an `expires_in` setting
+
+## Local Validation
+*(available since version 1.8.0rc0)*  
+Local validation can be used with bearer access tokens that are JSON Web Tokens. It consists of validating the JWT token against a configured set of symmetric or public keys. Settings used in that case are:
+
+    # The symmetric shared key(s) that can be used for local JWT access token validation.
+    # NB: this is one or more plain secret(s), so NOT hex or base64 encoded.
+    # When not defined, no access token validation with shared keys will be performed.
+    OIDCOAuthVerifySharedKeys [<secret>+]
+
+    # The fully qualified names of the files that contain the X.509 certificates with the RSA public
+    # keys that can be used for local JWT access token verification.
+    # When not defined, no access token validation with statically configured certificates will be performed.
+    OIDCOAuthVerifyCertFiles [<filename>+]
+
+or if your Authorization Server supports the OpenID Connect style of publishing key material on a JWKs URL:
+
+    # The JWKs URL on which the Authorization publishes the keys used to sign its JWT access tokens.
+    # When not defined local validation of JWTs can still be done using statically configured keys,
+    # by setting OIDCOAuthVerifyCertFiles and/or OIDCOAuthVerifySharedKeys.
+    OIDCOAuthVerifyJwksUri <jwks_url>
