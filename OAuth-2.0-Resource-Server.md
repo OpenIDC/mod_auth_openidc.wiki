@@ -10,10 +10,10 @@ Remote validation consists of calling out to an OAuth 2.0 Authorization Server i
 - Google OAuth 2.0
 
 The validation call settings are flexible enough to cater for even different implementations as long as it conforms to the following template:
-- use HTTP POST to the URL specified in `OIDCOAuthIntrospectionEndpoint`
-- use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST parameters `client_id` and `client_secret` respectively (or don't use client authentication)
+- use HTTP POST with form-encoded parameters to the URL specified in `OIDCOAuthIntrospectionEndpoint`, or use HTTP GET with query parameters when `OIDCOAuthIntrospectionEndpointMethod GET` is defined
+- use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST (or GET) parameters `client_id` and `client_secret` respectively (or don't use client authentication)
 - configure the parameter name in which the token is passed with `OIDCOAuthIntrospectionTokenParamName` (default is `token`)
-- configure additional parameters sent in as part of the HTTP POST to the introspection endpoint in `OIDCOAuthIntrospectionEndpointParams`
+- configure additional parameters sent in as part of the HTTP POST (or GET) to the introspection endpoint in `OIDCOAuthIntrospectionEndpointParams`
 - the response is a JSON object that contains an `expires_in` setting
 
 ## Local Validation
