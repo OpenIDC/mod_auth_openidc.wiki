@@ -26,18 +26,20 @@ The following information is cached:
 - validated OAuth 2.0 access tokens
 - JWK sets that have been retrieved from jwk_uri's (to validate ID tokens)
 - resolved OP metadata when using `OIDCProviderMetadataUrl`
-- JWT ID claims (jti) when using OP-init-SSO [draft-bradley-oauth-jwt-encoded-state-03](https://tools.ietf.org/html/draft-bradley-oauth-jwt-encoded-state-03)
+- JWT ID claims (jti) when using OP-init-SSO [draft-bradley-oauth-jwt-encoded-state](https://tools.ietf.org/html/draft-bradley-oauth-jwt-encoded-state)
 
 ## Cache Configuration
 
 #### Shared Memory
 
-For shared memory caching you can configure the number of slots that are available for caching. As you'll note below, these slots are shared across 6 information elements that can be cached, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 500. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
+For shared memory caching you can configure the number of fixed size slots that are available for caching. As you'll note from the previous section, these slots are used for caching 6 different pieces of information, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 500. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
 
     OIDCCacheType shm
     OIDCCacheShmMax <number-of-slots>
 
-It is important to realize that the slot size and the size of the key is a compiled in setting. The cache slot size is 16384 bytes and the cache key size is 128 bytes. If you need to increase these settings, you'll need to recompile the module and modify these defines in `src/cache/shm.c`.
+The size of the cache key is a compiled in setting of 128 bytes. The cache value slot size is 16384 bytes by default and can be configured (with a minimum of 8192 bytes) with the following setting:
+
+    OIDCCacheShmEntrySizeMax <bytes>
 
 #### Memcache
 
