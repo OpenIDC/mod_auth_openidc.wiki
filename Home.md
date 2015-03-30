@@ -78,7 +78,7 @@ https://packages.debian.org/testing/web/libapache2-mod-auth-openidc
 You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). This also means that **mod_auth_openidc** will be part of the upcoming Debian Jessie release beginning of 2015. You can also download (more recent) packages for Debian/Ubuntu and Redhat/CentOS from the [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) page.
 
 There's also a build of the 1.8.0 (and 1.7.0) version for Windows Apache 2.4.9, 32 bits available from:  
-http://mod-auth-openidc.org
+http://mod-auth-openidc.org, as well as a backport of 1.8.0 for Ubuntu Precise, 64 bits.
 
 ### 12. How can I customize the IDP Discovery (or: initial login) page?
 
