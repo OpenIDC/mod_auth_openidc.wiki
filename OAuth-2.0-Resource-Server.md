@@ -14,7 +14,7 @@ The validation call settings are flexible enough to cater for even different imp
 - use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST (or GET) parameters `client_id` and `client_secret` respectively (or don't use client authentication)
 - configure the parameter name in which the token is passed with `OIDCOAuthIntrospectionTokenParamName` (default is `token`)
 - configure additional parameters sent in as part of the HTTP POST (or GET) to the introspection endpoint in `OIDCOAuthIntrospectionEndpointParams`
-- the response is a JSON object that contains an `expires_in` setting
+- the response is a JSON object that contains an "token expiry" claim whose interpretation can be configured using the `OIDCOAuthTokenExpiryClaim ` configuration setting wrt. claim name, timestamp semantics (absolute or relative) and whether the claim is optional or mandatory (the default is to expect a mandatory`expires_in` claim with a relative value as PingFederate's and Google's Authorization Servers provide)
 
 ## Local Validation
 *(available since version 1.8.0rc0)*  
