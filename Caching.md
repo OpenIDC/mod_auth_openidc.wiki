@@ -37,7 +37,7 @@ For shared memory caching you can configure the number of fixed size slots that 
     OIDCCacheType shm
     OIDCCacheShmMax <number-of-slots>
 
-The size of the cache key is a compiled in setting of 255 bytes. The cache value slot size is 16384 bytes by default and can be configured (with a minimum of 8192 bytes) with the following setting:
+The size of the cache key is a compiled in setting of 512 bytes. The cache value slot size is 16384 bytes by default and can be configured (with a minimum of 8192 bytes) with the following setting (calculate in 512+17 bytes of non-payload overhead):
 
     OIDCCacheShmEntrySizeMax <bytes>
 
