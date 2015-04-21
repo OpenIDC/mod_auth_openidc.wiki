@@ -49,7 +49,7 @@ You will be able to leverage all `Require <options>` available in **[mod_authnz_
       Require ldap-group cn=myTestAccesss,ou=Groups,dc=example,dc=com
     </Location>
 
-###Allowing access to different URL paths on a per-Provider basis
+###Access to different URL paths on a per-Provider basis
 
 This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times).
 
