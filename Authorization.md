@@ -48,3 +48,25 @@ You will be able to leverage all `Require <options>` available in **[mod_authnz_
       AuthLDAPGroupAttribute member
       Require ldap-group cn=myTestAccesss,ou=Groups,dc=example,dc=com
     </Location>
+
+###Allowing access to different URL paths on a per-Provider basis
+
+This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times).
+
+But when initial logon is triggered, the users would still get a (single) Discovery page that lists all of the configured Providers. Since 1.8.1rc5 it is possible to specify the `OIDCDiscoverURL` in `Location` and `Directory` primitives which implies that you can skip Discovery by pointing to the "callback" URL of the Discovery page directly (which is equal to the `OIDCRedirectURI`, see also: https://github.com/pingidentity/mod_auth_openidc/wiki#12-how-can-i-customize-the-idp-discovery-or-initial-login-page), with a selection of a specific Provider. Example (partial) configuration:
+
+    OIDCRedirectURI https://www.example.com/example/redirect_uri
+
+    <Location /example/p1>
+      AuthType openid-connect
+      OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=https%3A%2F%2Fp1.example.com
+      Require claim iss:https://p1.example.com
+    </Location>
+
+    <Location /example/p2>
+      AuthType openid-connect
+      OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=https%3A%2F%2Fp2.example.com
+      Require claim iss:https://p2.example.com
+    </Location>
+
+Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in the last paragraph of https://github.com/pingidentity/mod_auth_openidc/#openid-connect-sso-with-google-sign-in and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
