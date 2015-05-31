@@ -26,9 +26,9 @@ See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Ref
 ### 5. How can I get more claims from the OpenID Connect Provider?
 
 By adding additional scopes in the `OIDCScope` setting as in:
-
-    OIDCScope "openid email profile"
-
+```apache
+OIDCScope "openid email profile"
+```
 (the `openid` scope always needs to be part of the requested scopes)  
 In a multi-provider setup this setting functions as the default and you can override it for a specific provider in the `.conf` file for that provider using the `scope` key, e.g.
 
@@ -49,9 +49,9 @@ Yes, you may have to fiddle (or not) with the module loading order but it will w
 ### 9. How do I logout users?
 
 You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the (URL-encoded) URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
-
+```html
     <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
-
+```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
 If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the OP for logout as well.
@@ -60,13 +60,15 @@ If the OP supports [Session Management](https://github.com/pingidentity/mod_auth
 
 Here's a minimal PHP sample application:
 
-    <html>
-        <body>
-        <h1>Hello, <?php echo($_SERVER['REMOTE_USER']) ?></h1>
-        <pre><?php print_r(apache_request_headers()); ?></pre>
-        <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
-      </body>
-    </html>
+```html
+<html>
+  <body>
+    <h1>Hello, <?php echo($_SERVER['REMOTE_USER']) ?></h1>
+    <pre><?php print_r(apache_request_headers()); ?></pre>
+    <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
+  </body>
+</html>
+```
 
 ### 11. Where can I get binary packages?
 
@@ -83,17 +85,18 @@ There's also a build of the 1.8.0 (and 1.7.0) version for Windows Apache 2.4.9, 
 
 Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
 
-    <html><body>
-        <p>
-    <a href="https://localhost/protected/?iss=accounts.google.com&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
-            Google</a></p>
-        <p>
-    <a href="https://localhost/protected/?iss=seed.gluu.org&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
-            Gluu</a></p>
-    </body></html>
+```html
+<html><body>
+  <p><a href="https://localhost/protected/?iss=accounts.google.com&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
+      Google</a></p>
+  <p><a href="https://localhost/protected/?iss=seed.gluu.org&amp;target_link_uri=https%3A%2F%2Flocalhost%2Fprotected%2Findex.html">
+      Gluu</a></p>
+</body></html>
+```
 
 Next is a more advanced PHP example that reads dynamically registered metadata from `OIDCMetadataDir` (`/var/cache/mod_auth_openidc/metadata/`) and provides OpenID Connect Provider Discovery and uses a dynamic deep link target:
 
+```html
     <html><body>
     <?php
         $oidc_callback = $_GET['oidc_callback'];
@@ -120,12 +123,15 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
             <button type="submit" name="action" value="login">Submit</button>
         </form>
     </body></html>
+```
 
 ### 13. How can I add custom parameters to the authorization request?
 
 - **a.** When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the `OIDCAuthRequestParams` in the Apache configuration, as in:
 
-        OIDCAuthRequestParams hd=example.com&approval_prompt=force
+    ```apache
+    OIDCAuthRequestParams hd=example.com&approval_prompt=force
+    ```
 
 - **b.** If you're using multiple OPs you can create a file named `<url-encoded-issuer>.conf` in the metadata directory and set the `auth_request_params` parameter so that it looks like:
 
@@ -145,7 +151,9 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 
 - **d.** Lastly and deprecated, for versions of **mod_auth_openidc** older than 1.6.0 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
 
-        OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
+    ```apache
+    OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
+    ```
 
 ### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
@@ -156,36 +164,37 @@ Yes, by using a custom parameter in the authentication request as described in t
 Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
 
 ### 16. What does a minimal Apache configuration file look like?
+```apache
+Listen 443
+User www
+Group www
+DocumentRoot <path>
+ErrorLog "logs/error_log"
+LogLevel info
+ServerName <hostname>
 
-    Listen 443
-    User www
-    Group www
-    DocumentRoot <path>
-    ErrorLog "logs/error_log"
-    LogLevel info
-    ServerName <hostname>
+LoadModule ssl_module modules/mod_ssl.so
+LoadModule auth_openidc_module modules/mod_auth_openidc.so
 
-    LoadModule ssl_module modules/mod_ssl.so
-    LoadModule auth_openidc_module modules/mod_auth_openidc.so
+<VirtualHost _default_:443>
+  SSLEngine on
+  SSLCertificateFile <path>
+  SSLCertificateKeyFile <path>
+  SSLCertificateChainFile <path>
 
-    <VirtualHost _default_:443>
-      SSLEngine on
-      SSLCertificateFile <path>
-      SSLCertificateKeyFile <path>
-      SSLCertificateChainFile <path>
+  OIDCProviderMetadataURL <url>
 
-      OIDCProviderMetadataURL <url>
+  OIDCClientID <client_id>
+  OIDCClientSecret <client_secret>
 
-      OIDCClientID <client_id>
-      OIDCClientSecret <client_secret>
+  OIDCCryptoPassphrase <password>
 
-      OIDCCryptoPassphrase <password>
+  OIDCRedirectURI https://<hostname>/redirect_uri
 
-      OIDCRedirectURI https://<hostname>/redirect_uri
+  <Location "/">
+    AuthType openid-connect
+    Require claim sub:<userid>
+  </Location>
 
-      <Location "/">
-        AuthType openid-connect
-        Require claim sub:<userid>
-      </Location>
-
-    </VirtualHost>
+</VirtualHost>
+```
