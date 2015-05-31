@@ -50,7 +50,7 @@ Yes, you may have to fiddle (or not) with the module loading order but it will w
 
 You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the (URL-encoded) URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
 ```html
-    <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
+<a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
 ```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
