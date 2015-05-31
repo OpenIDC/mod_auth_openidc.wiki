@@ -4,12 +4,14 @@ The OpenID Connect Session Management mechanism uses two hidden iframes that sen
 
 If the OP supports session management, it will automatically be used by **mod_auth_openidc**. However, you need to make sure that HTML pages served to the user contain the two (hidden) iframes. You can do that by including the following code (e.g. just before the `</html>` tag) in your server side page generation code:
 
-    <iframe title='empty' style='visibility: hidden;' width='0' height='0'
-      tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'
-    ></iframe>
-    <iframe title='empty' style='visibility: hidden;' width='0' height='0'
-      tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'
-    ></iframe>
+```html
+<iframe title='empty' style='visibility: hidden;' width='0' height='0'
+  tabindex='-1' id='openidc-op' src='<redirect_uri>?session=iframe_op'
+></iframe>
+<iframe title='empty' style='visibility: hidden;' width='0' height='0'
+  tabindex='-1' id='openidc-rp' src='<redirect_uri>?session=iframe_rp'
+></iframe>
+```
 
 Note that the OP iframe `id` attribute **MUST** be set to `openidc-op`!
 
@@ -17,19 +19,23 @@ The `src` URL in the RP iframe also supports an optional `poll` parameter that c
 
 If you serve static HTML only (or you can't or don't feel like changing your server side page generation code) you can use `mod_substitute` in Apache to add the iframes for you. Here's an example of that:
 
-    <Location /protected>
-        Authtype openid-connect
-        require valid-user
-        AddOutputFilterByType SUBSTITUTE text/html
-        Substitute "s|</body>|<iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='https://www.example.com/protected/redirect_uri?session=iframe_op'></iframe><iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='https://www.example.com/protected/redirect_uri?session=iframe_rp\&amp;poll=5000'></iframe></body>|i"
-    </Location>
+```apache
+<Location /protected>
+    Authtype openid-connect
+    require valid-user
+    AddOutputFilterByType SUBSTITUTE text/html
+    Substitute "s|</body>|<iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-op' src='https://www.example.com/protected/redirect_uri?session=iframe_op'></iframe><iframe title='empty' style='visibility: hidden;' width='0' height='0' tabindex='-1' id='openidc-rp' src='https://www.example.com/protected/redirect_uri?session=iframe_rp\&amp;poll=5000'></iframe></body>|i"
+</Location>
+```
 
 Note that doing it in this way is rather coarse grained and it involves some overhead because also pages that don't need session management capabilities (e.g. internal pages served by **mod_auth_openidc**) will contain and load the iframes. 
 
 ### Logout
 RP-initiated logout from the OP is also supported, so when the OP configuration contains a `end_session_endpoint`, that endpoint will be called during logout from **mod_auth_openidc**. It is triggered by redirecting the user's browser to the logout endpoint with a parameter that specifies the URL to which the browser should be sent after logout (which would overrride the default one set in the `OIDCDefaultLoggedOutURL` Apache configuration primitive). An example logout link:
 
-    <a href="https://www.example.com/protected/redirect_uri?logout=https%3A%2F%2Fwww.example.com%2Floggedout.html">Logout</a>
+```html
+<a href="https://www.example.com/protected/redirect_uri?logout=https%3A%2F%2Fwww.example.com%2Floggedout.html">Logout</a>
+```
 
 Note that the link where the user is sent after logout should not be protected...
 
