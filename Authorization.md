@@ -51,7 +51,7 @@ OIDCRemoteUserClaim email
 ```
 ###Access to different URL paths on a per-Provider basis
 
-This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times).
+This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a recent version of mod_auth_openidc > 1.8.2)
 
 But when initial logon is triggered, the users would still get a (single) Discovery page that lists all of the configured Providers. Since 1.8.1rc5 it is possible to specify the `OIDCDiscoverURL` in `Location` and `Directory` primitives which implies that you can skip Discovery by pointing to the "callback" URL of the Discovery page directly (which is equal to the `OIDCRedirectURI`, see also: https://github.com/pingidentity/mod_auth_openidc/wiki#12-how-can-i-customize-the-idp-discovery-or-initial-login-page), with an `iss` query parameter that contains the selected Provider. Example (partial) configuration:
 ```apache
