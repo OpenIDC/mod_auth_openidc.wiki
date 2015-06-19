@@ -4,7 +4,7 @@
 
 2. Use another Apache module that performs the authorization based on the user identity provided by **mod_auth_openidc**.
  
-###mod_auth_openidc
+###1. mod_auth_openidc
 
 Using the functionality provided by **mod_auth_openidc** you can authorize users based on claims that have been provided for that user. The following statement can be used to do that:
 ```apache
@@ -21,7 +21,7 @@ Require claim "name~\w+ Jones$"
 ```
 to match all users with last name Jones and a single first name which is roughly equivalent to `Require claim family_name:Jones`.
 
-###mod_authnz_ldap
+###2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
 Authenticate users via **mod_auth_openidc** and then authorize them accordingly via **mod_authnz_ldap**.
