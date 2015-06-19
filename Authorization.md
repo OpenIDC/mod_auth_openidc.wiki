@@ -49,7 +49,7 @@ OIDCRemoteUserClaim email
   Require ldap-group cn=myTestAccesss,ou=Groups,dc=example,dc=com
 </Location>
 ```
-###Access to different URL paths on a per-Provider basis
+###3. Access to different URL paths on a per-Provider basis
 
 This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a recent version of mod_auth_openidc > 1.8.2)
 
