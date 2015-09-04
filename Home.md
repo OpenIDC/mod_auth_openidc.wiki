@@ -101,6 +101,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
     <?php
         $oidc_callback = $_GET['oidc_callback'];
         $target_link_uri = $_GET['target_link_uri'];
+        $csrf = $_GET['x_csrf'];
         $metadata_dir = '/var/cache/mod_auth_openidc/metadata/';
 
         if ($handle = opendir($metadata_dir)) {
@@ -110,7 +111,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
 		        if (substr($entry, -$len) !== $type) continue;
 		        $issuer = urldecode(substr($entry, 0, strlen($entry) - $len));
 		        echo '<p><a href="' . htmlspecialchars($oidc_callback . "?iss=" . urlencode($issuer)
-                . "&target_link_uri=" . urlencode($target_link_uri));
+                . "&target_link_uri=" . urlencode($target_link_uri) . "&x_csrf=" . urlencode($csrf));
                         echo '">' . $issuer . '</a></p>';
 	        }
         	closedir($handle);
@@ -118,6 +119,7 @@ Next is a more advanced PHP example that reads dynamically registered metadata f
     ?>
         <form method="GET" action="<?php echo $oidc_callback ?>">
             <input type="hidden" value="<?php echo $target_link_uri ?>" name="target_link_uri">
+            <input type="hidden" value="<?php echo $csrf ?>" name="x_csrf">
             <p>Or enter your account name, your IDP identifier or your IDP's domain name:</p>
             <input type="text" name="iss">
             <button type="submit" name="action" value="login">Submit</button>
