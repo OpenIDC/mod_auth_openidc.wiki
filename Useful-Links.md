@@ -4,6 +4,9 @@
 - https://github.com/brownplt/admiral-edu/tree/master/server
 - http://stackoverflow.com/questions/26215409/google-authentication-for-gerrit-and-jenkins/26215410#26215410
 
+### OpenID Connect, Microsoft Accounts and Azure AD
+- http://geektravelling.blogspot.com/2015/09/getting-openid-connect-microsoft.html
+
 ### Setup OpenID Connect with OpenStack Keystone
 - http://docs.openstack.org/developer/keystone/extensions/openidc.html
 
