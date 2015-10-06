@@ -20,15 +20,28 @@ The validation call settings are flexible enough to cater for even different imp
 *(available since version 1.8.0rc0)*  
 Local validation can be used with bearer access tokens that are JSON Web Tokens. It consists of validating the JWT token against a configured set of symmetric or public keys. Settings used in that case are:
 
+    # (Optional)
     # The symmetric shared key(s) that can be used for local JWT access token validation.
-    # NB: this is one or more plain secret(s), so NOT hex or base64 encoded.
+    # NB: this is one or more key tuples where a key tuple consists of:
+    #  plain|b64|hex#[<key-identifier>]#<key>
     # When not defined, no access token validation with shared keys will be performed.
-    OIDCOAuthVerifySharedKeys [<secret>+]
+    # Examples:
+    # - a plaintext secret and a key identifier (kid)
+    #     plain#1#mysecret
+    # - a base64 encoded secret, no key identifier provided
+    #     b64##AF515DE==
+    # - a hex encoded secret, no key identifier provided
+    #     hex##ede012
+    #OIDCOAuthVerifySharedKeys ([plain|b64|hex#][<kid>#]<key>)+
 
+    # (Optional)
     # The fully qualified names of the files that contain the X.509 certificates with the RSA public
     # keys that can be used for local JWT access token verification.
+    # NB: this is one or more key tuples where a key tuple consists of:
+    #  [<key-identifier>#]<path-to-cert>
+    # and the key identifier part is optional.
     # When not defined, no access token validation with statically configured certificates will be performed.
-    OIDCOAuthVerifyCertFiles [<filename>+]
+    #OIDCOAuthVerifyCertFiles ([<kid>#]<filename>)+
 
 Alternatively, if your Authorization Server supports the OpenID Connect style of publishing key material on a JWKs URL you can use a more dynamic way of obtaining the verification keys:
 
