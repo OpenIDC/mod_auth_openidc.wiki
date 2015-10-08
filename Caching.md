@@ -59,7 +59,9 @@ For Redis based caching you'll need to point the module to the Redis server that
     OIDCCacheType redis
     OIDCRedisCacheServer <hostname>[:<port>]
 
-When the port is not specified, the Redis default port `6379` will be used.
+When the port is not specified, the Redis default port `6379` will be used. If your Redis server requires a password then you can use:
+
+    OIDCRedisCachePassword <password>
 
 #### File
 
@@ -77,4 +79,3 @@ For session caching (and only for session caching) there's an option to use clie
     # "client-cookie" uses browser-side sessions stored in a cookie.
     # When not defined the default "server-cache" is used.
     #OIDCSessionType [server-cache|client-cookie]
-
