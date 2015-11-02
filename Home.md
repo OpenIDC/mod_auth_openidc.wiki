@@ -209,8 +209,8 @@ LoadModule auth_openidc_module modules/mod_auth_openidc.so
 
     # vi /etc/httpd/conf/httpd.conf
 
-    OIDCOAuthClientID    e66166cc-7222-4041-8b6b-c1cf72dc2a61
-    OIDCOAuthClientSecret    82fa0a4a-5c83-475d-8981-7d1d0038b553
+    OIDCOAuthClientID    <client_id>
+    OIDCOAuthClientSecret    <client_secret>
     OIDCOAuthIntrospectionEndpoint    https://<oauth_apis_host>:8443/apis/v1/tokeninfo
     OIDCOAuthIntrospectionEndpointMethod    GET
     OIDCOAuthSSLValidateServer    Off
