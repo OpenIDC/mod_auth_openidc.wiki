@@ -209,6 +209,8 @@ LoadModule auth_openidc_module modules/mod_auth_openidc.so
 
     # vi /etc/httpd/conf/httpd.conf
 
+<VirtualHost *:80> 
+
     OIDCOAuthClientID    <client_id>
     OIDCOAuthClientSecret    <client_secret>
     OIDCOAuthIntrospectionEndpoint    https://<oauth_apis_host>:8443/apis/v1/tokeninfo
@@ -224,3 +226,5 @@ LoadModule auth_openidc_module modules/mod_auth_openidc.so
 		ProxyPass http://<host>:<port>
 		ProxyPassReverse http://<host>:<port>
 	</Location>
+
+</VirtualHost>
