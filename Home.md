@@ -209,22 +209,21 @@ LoadModule auth_openidc_module modules/mod_auth_openidc.so
 
     # vi /etc/httpd/conf/httpd.conf
 
-<VirtualHost *:80> 
+    <VirtualHost *:80> 
 
-    OIDCOAuthClientID    <client_id>
-    OIDCOAuthClientSecret    <client_secret>
-    OIDCOAuthIntrospectionEndpoint    https://<oauth_apis_host>:8443/apis/v1/tokeninfo
-    OIDCOAuthIntrospectionEndpointMethod    GET
-    OIDCOAuthSSLValidateServer    Off
-    OIDCOAuthRemoteUserClaim    audience
-    OIDCOAuthIntrospectionTokenParamName    access_token
+        OIDCOAuthClientID    <client_id>
+        OIDCOAuthClientSecret    <client_secret>
+        OIDCOAuthIntrospectionEndpoint    https://<oauth_apis_host>:8443/apis/v1/tokeninfo
+        OIDCOAuthIntrospectionEndpointMethod    GET
+        OIDCOAuthSSLValidateServer    Off
+        OIDCOAuthRemoteUserClaim    audience
+        OIDCOAuthIntrospectionTokenParamName    access_token
 		
-	<Location /protected>
-		Authtype oauth20
-		Require valid-user
+	    <Location /protected>
+		    Authtype oauth20
+		    Require valid-user
+		    ProxyPass http://<host>:<port>
+		    ProxyPassReverse http://<host>:<port>
+	    </Location>
 
-		ProxyPass http://<host>:<port>
-		ProxyPassReverse http://<host>:<port>
-	</Location>
-
-</VirtualHost>
+    </VirtualHost>
