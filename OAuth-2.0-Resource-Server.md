@@ -49,3 +49,34 @@ Alternatively, if your Authorization Server supports the OpenID Connect style of
     # When not defined local validation of JWTs can still be done using statically configured keys,
     # by setting OIDCOAuthVerifyCertFiles and/or OIDCOAuthVerifySharedKeys.
     OIDCOAuthVerifyJwksUri <jwks_url>
+
+# Sample Integrations
+
+## OAuth-Apis
+
+OAuth-Apis https://github.com/OAuth-Apis/apis
+
+    # rpm -ivh  https://dl.fedoraproject.org/pub/epel/7/x86_64/h/hiredis-0.12.1-1.el7.x86_64.rpm
+    # rpm -ivh  ftp://fr2.rpmfind.net/linux/centos/7.1.1503/os/x86_64/Packages/jansson-2.4-6.el7.x86_64.rpm
+    # rpm -ivh https://github.com/pingidentity/mod_auth_openidc/releases/download/v1.8.6/mod_auth_openidc-1.8.6-1.el7.centos.x86_64.rpm
+
+    # vi /etc/httpd/conf/httpd.conf
+
+    <VirtualHost *:80> 
+
+        OIDCOAuthClientID    <client_id>
+        OIDCOAuthClientSecret    <client_secret>
+        OIDCOAuthIntrospectionEndpoint    https://<oauth_apis_host>:8443/apis/v1/tokeninfo
+        OIDCOAuthIntrospectionEndpointMethod    GET
+        OIDCOAuthSSLValidateServer    Off
+        OIDCOAuthRemoteUserClaim    audience
+        OIDCOAuthIntrospectionTokenParamName    access_token
+		
+	    <Location /protected>
+		    Authtype oauth20
+		    Require valid-user
+		    ProxyPass http://<host>:<port>
+		    ProxyPassReverse http://<host>:<port>
+	    </Location>
+
+    </VirtualHost>
