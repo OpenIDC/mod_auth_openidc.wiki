@@ -77,5 +77,6 @@ For session caching (and only for session caching) there's an option to use clie
 
     # "server-cache" server-side caching storage.
     # "client-cookie" uses browser-side sessions stored in a cookie.
+    # *** WARNING: WITH client-cookie YOU MAY RUN EASILY OVER THE SIZE LIMIT FOR COOKIES, USE WITH CARE ***
     # When not defined the default "server-cache" is used.
     #OIDCSessionType [server-cache|client-cookie]
