@@ -200,3 +200,14 @@ LoadModule auth_openidc_module modules/mod_auth_openidc.so
 
 </VirtualHost>
 ```
+
+### Restricted web server environments
+In some environments it is not possible to connect directly to the Internet. If this is the case, it will prevent Apache from retrieving the **OIDCProviderMetadataURL** and result in an HTTP 500 error. You will see these messages in Apache's error log:
+
+    oidc_util_http_call: curl_easy_perform() failed on: https://my.op.org/.well-known/openid-configuration (Failed to connect to my.op.org port 443: Connection refused)
+
+Such environments may deploy HTTP proxies to offer outside connectivity, for instance by setting the environment variables `http_proxy` or `https_proxy`.
+You might need to explicitly configure Apache to use these in your vhost configuration:
+
+```apache
+SetEnv https_proxy "http://proxy.example.com"
