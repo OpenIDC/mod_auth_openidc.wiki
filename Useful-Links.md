@@ -12,3 +12,6 @@
 
 ### SSO for Legacy Apps with Auth0, OpenID Connect & Apache
 - https://auth0.com/blog/2014/08/22/sso-for-legacy-apps-with-auth0-openid-connect-and-apache/
+
+### WebSphere Application Server Liberty Profile as OpenID Connect Provider
+- https://developer.ibm.com/wasdev/docs/configuring-an-http-server-to-use-liberty-as-openid-connect-provider/
