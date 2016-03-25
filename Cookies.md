@@ -59,10 +59,16 @@ There are a number of circumstances that may lead to a message on the browser or
 
 **Fixes**
 
-- don't use `OIDCSessionType client-cookie`  
-  the size of your cookies may easily become very large and the cookie gets truncated leading to cookie decryption errors
+- use a configuration that obtains only a minimal set of claims from the OpenID Connect provider by:
+    1. make the provider minimize the set of claims returned in the ID token and from the user info endpoint, and/or
+    2. don't specify the user info endpoint in the mod_auth_openidc configuration for the provider so that only claims from the ID token will be present in the session
 
 - protect Javascript paths with `OIDCUnAuthAction 401`  
   instead of redirecting users away to the OpenID Connect provider with the default `OIDCUnAuthAction auth`
+
+- don't use `OIDCSessionType client-cookie`  
+  the size of your cookies may easily become very large and the cookie gets truncated leading to cookie decryption errors
+
+
 
 Since version 1.8.8rc4 **mod_auth_openidc** will look for a header with the name `X-Requested-With` and when that is present it will return a HTTP 401 response instead of creating a state cookie and redirecting the Javascript client to the OpenID Connect Provider (which will not terminate); the `X-Requested-With` header is set by default by JQuery; if your Javascript code doesn't set it, you can add it manually as described in: http://stackoverflow.com/questions/12533435/xmlhttprequest-not-adding-header-x-requested-with-xmlhttprequest
