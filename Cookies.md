@@ -1,6 +1,6 @@
 ## TL;DR
 
-- don't use `OIDCSessionType client-cookie`  
+- don't use `OIDCSessionType client-cookie` or minimize the number of claims obtained from the provider
 - protect Javascript paths with `OIDCUnAuthAction 401` or, if it is not possible to make a split between HTML and Javascript paths:
 - provide a `X-Requested-With` header in the Javascript call
 
