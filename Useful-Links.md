@@ -15,3 +15,6 @@
 
 ### WebSphere Application Server Liberty Profile as OpenID Connect Provider
 - https://developer.ibm.com/wasdev/docs/configuring-an-http-server-to-use-liberty-as-openid-connect-provider/
+
+### Configuration of the mod_auth_openidc Apache Module for use with Keycloak.
+- https://github.com/thomasdarimont/keycloak_mod_auth_oidc_example
