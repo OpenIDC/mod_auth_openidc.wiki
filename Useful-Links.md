@@ -18,3 +18,6 @@
 
 ### Configuration of the mod_auth_openidc Apache Module for use with Keycloak.
 - https://github.com/thomasdarimont/keycloak_mod_auth_oidc_example
+
+### Kubernetes with OpenID Connect
+- http://www.devoperandi.com/kubernetes-authentication-openid-connect/
