@@ -1,6 +1,6 @@
 # Using mod_auth_openidc with Keycloak
 
-[Keycloak](http://keycloak.jboss.org/) and `mod_auth_openidc` is a great fit for self hosted authentication with user administration.
+[Keycloak](http://keycloak.jboss.org/) and `mod_auth_openidc` is a great fit for self hosted authentication with user administration. Official docs contains a [guide](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html).
 
 There's a sample setup for local OpenID Connect testing using Docker at https://github.com/Reposoft/openidc-keycloak-test.
 
