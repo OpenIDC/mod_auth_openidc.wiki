@@ -1,6 +1,6 @@
 ## TL;DR
 
-- don't use `OIDCSessionType client-cookie` or minimize the number of claims obtained from the provider
+- don't use `OIDCSessionType client-cookie` on versions older than 2.0.0 or minimize the number of claims obtained from the provider
 - protect Javascript paths with `OIDCUnAuthAction 401` or, if it is not possible to make a split between HTML and Javascript paths:
 - provide a `X-Requested-With` header in the Javascript call
 
@@ -40,6 +40,8 @@ The "session" cookie is created after the user returns from the OpenID Connect p
 
 There are a number of circumstances that may lead to a message on the browser or the server that indicated that the cookie size has exceeded the size limit. This is often the case for unauthenticated or expired sessions when either a large number of pages are opened in the same browser simultaneously and/or pages loaded in the browser make a large number of parallel Javascript calls to the server. Typically this indicates a configuration issue that should be solved by reconfiguring the way in which your application is protected. 
 
+Version 2.0.0 adds chunked session cookies that give a lot more room for storing data in cookies.
+
 **Symptoms**
 
 - Set-Cookie may exceed size limit:
@@ -60,14 +62,15 @@ There are a number of circumstances that may lead to a message on the browser or
 **Fixes**
 
 - use a configuration that obtains only a minimal set of claims from the OpenID Connect provider by:
-    1. make the provider minimize the set of claims returned in the ID token and from the user info endpoint, and/or
-    2. don't specify the user info endpoint in the mod_auth_openidc configuration for the provider so that only claims from the ID token will be present in the session
+    1. use a version of mod_auth_openidc >= 2.0.0 so it supports chunked cookies
+    2. make the provider minimize the set of claims returned in the ID token and from the user info endpoint, and/or
+    3. don't specify the user info endpoint in the mod_auth_openidc configuration for the provider so that only claims from the ID token will be present in the session
 
 - protect Javascript paths with `OIDCUnAuthAction 401`  
   instead of redirecting users away to the OpenID Connect provider with the default `OIDCUnAuthAction auth`
 
 - don't use `OIDCSessionType client-cookie`  
-  the size of your cookies may easily become very large and the cookie gets truncated leading to cookie decryption errors
+  the size of your cookies may easily become very large and the cookie gets truncated leading to cookie decryption errors unless you're on version >= 2.0.0
 
 
 
