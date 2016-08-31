@@ -94,37 +94,41 @@ Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a si
 </body></html>
 ```
 
+Note: if you want to preserve POST data across authentication requests (see: `OIDCPreservePost` for versions >= 2.0) you'll need to accept and return a dynamic `method` parameter as well, so that requires a setup that is able to parse and return HTTP query parameters like below.
+
 Next is a more advanced PHP example that reads dynamically registered metadata from `OIDCMetadataDir` (`/var/cache/mod_auth_openidc/metadata/`) and provides OpenID Connect Provider Discovery and uses a dynamic deep link target:
 
 ```html
-    <html><body>
-    <?php
-        $oidc_callback = $_GET['oidc_callback'];
-        $target_link_uri = $_GET['target_link_uri'];
-        $csrf = $_GET['x_csrf'];
-        $metadata_dir = '/var/cache/mod_auth_openidc/metadata/';
+<html><body>
 
-        if ($handle = opendir($metadata_dir)) {
-	        while (false !== ($entry = readdir($handle))) {
-		        $type = ".provider";
-		        $len = strlen($type);
-		        if (substr($entry, -$len) !== $type) continue;
-		        $issuer = urldecode(substr($entry, 0, strlen($entry) - $len));
-		        echo '<p><a href="' . htmlspecialchars($oidc_callback . "?iss=" . urlencode($issuer)
-                . "&target_link_uri=" . urlencode($target_link_uri) . "&x_csrf=" . urlencode($csrf));
-                        echo '">' . $issuer . '</a></p>';
-	        }
-        	closedir($handle);
+<?php
+
+$oidc_callback = $_GET['oidc_callback'];
+$metadata_dir = '/var/cache/mod_auth_openidc/metadata/';
+
+if ($handle = opendir($metadata_dir)) {
+        while (false !== ($entry = readdir($handle))) {
+                $type = ".provider";
+                $len = strlen($type);
+                if (substr($entry, -$len) !== $type) continue;
+                $json = json_decode(file_get_contents($metadata_dir . $entry));
+                echo '<p><a href="' . htmlspecialchars($oidc_callback . "?iss=" . urlencode($json->issuer) . "&" . $_SERVER['QUERY_STRING']) . '">' . htmlspecialchars($json->issuer) . '</a></p>';
         }
-    ?>
-        <form method="GET" action="<?php echo $oidc_callback ?>">
-            <input type="hidden" value="<?php echo $target_link_uri ?>" name="target_link_uri">
-            <input type="hidden" value="<?php echo $csrf ?>" name="x_csrf">
-            <p>Or enter your account name, your IDP identifier or your IDP's domain name:</p>
-            <input type="text" name="iss">
-            <button type="submit" name="action" value="login">Submit</button>
-        </form>
-    </body></html>
+        closedir($handle);
+}
+
+?>
+
+<form method="GET" action="<?php echo $oidc_callback ?>">
+  <p>Or enter your account name, your IDP identifier or your IDP's domain name:</p>
+  <input type="text" name="iss">
+  <?php
+    foreach ($_GET as $key => $value) {
+      echo '<input type="hidden" name="' . $key . '" value="' . $value . '">';
+    }
+  ?>
+  <button type="submit">Submit</button>
+</form>
 ```
 
 ### 13. How can I add custom parameters to the authorization request?
