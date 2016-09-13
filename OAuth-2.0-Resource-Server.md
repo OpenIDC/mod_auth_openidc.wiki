@@ -11,7 +11,7 @@ Remote validation consists of calling out to an OAuth 2.0 Authorization Server i
 
 The validation call settings are flexible enough to cater for different proprietary API implementations as long as it conforms to the following template:
 - use HTTP POST with form-encoded parameters to the URL specified in `OIDCOAuthIntrospectionEndpoint`, or use HTTP GET with query parameters when `OIDCOAuthIntrospectionEndpointMethod GET` is defined
-- use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST (or GET) parameters `client_id` and `client_secret` respectively (or don't use client authentication)
+- use HTTP Basic Authentication against the introspection endpoint with `OIDCOAuthClientID` and `OIDCOAuthClientSecret`, or pass those credentials in as POST (or GET) parameters `client_id` and `client_secret` respectively, or use TLS Client Authentication via `OIDCOAuthIntrospectionEndpointCert ` and `OIDCOAuthIntrospectionEndpointKey ` (or don't use any client authentication)
 - configure the parameter name in which the token is passed with `OIDCOAuthIntrospectionTokenParamName` (default is `token`)
 - configure additional parameters sent in as part of the HTTP POST (or GET) to the introspection endpoint in `OIDCOAuthIntrospectionEndpointParams`
 - the response is a JSON object that contains an "token expiry" claim whose interpretation can be configured using the `OIDCOAuthTokenExpiryClaim ` configuration setting wrt. claim name, timestamp semantics (absolute or relative) and whether the claim is optional or mandatory (the default is to expect a mandatory`expires_in` claim with a relative value as PingFederate's and Google's Authorization Servers provide)
