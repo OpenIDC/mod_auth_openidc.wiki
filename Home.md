@@ -54,7 +54,7 @@ You can kill the session from your application by redirecting the user to the `O
 ```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
-If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the OP for logout as well.
+If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the Provider for logout as well.
 
 ### 10. Can you show me a simple application?
 
@@ -77,9 +77,7 @@ Since October 2014 **mod_auth_openidc** version 1.5.1 is part of the Ubuntu Utop
 **mod_auth_openidc** version 1.6.0 is included in Debian 8.0 (Jessie) testing, see:  
 https://packages.debian.org/stable/web/libapache2-mod-auth-openidc
 
-You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). You can also download (more recent) packages for Debian/Ubuntu and Redhat/CentOS from the [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) page.
-
-There's also a build of the 1.8.0 (and 1.7.0) version for Windows Apache 2.4.9, 32 bits available from http://mod-auth-openidc.org.
+You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). You can also download (more recent) packages for Debian/Ubuntu, Redhat/CentOS and Windows from the [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) page.
 
 ### 12. How can I customize the IDP Discovery (or: initial login) page?
 
