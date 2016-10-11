@@ -41,3 +41,11 @@ The following `error_code` values have been defined:
     refresh_failed                  refreshing the access_token with the provider failed
 
 When an `error_code` parameter is returned to the `return_to` URL it means that the `access_token` has not been refreshed and the caller should take appropriate action, i.e. it can no longer assume that the old `access_token` is valid.
+
+### Access Token Revocation and Cache Invalidation
+
+(since 2.0.1rc2) If an access token has been revoked (somewhere else) on the Authorization Server, the Resource Server may still have it in its cache as a valid token. You can invalidate the cache entry for the access token by calling:
+
+    <redirect_uri>?remove_at_cache=<access_token>
+
+so that on the next call the token needs to be introspected and that action will fail because the token is not valid anymore.
