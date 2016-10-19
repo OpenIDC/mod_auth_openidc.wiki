@@ -17,7 +17,9 @@
 - https://developer.ibm.com/wasdev/docs/configuring-an-http-server-to-use-liberty-as-openid-connect-provider/
 
 ### Configuration of the mod_auth_openidc Apache Module for use with Keycloak.
+- [[Keycloak|Keycloak]]
 - https://github.com/thomasdarimont/keycloak_mod_auth_oidc_example
+- https://github.com/Reposoft/openidc-keycloak-test
 
 ### Kubernetes with OpenID Connect
 - http://www.devoperandi.com/kubernetes-authentication-openid-connect/
