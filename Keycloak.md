@@ -1,6 +1,6 @@
 # Using mod_auth_openidc with Keycloak
 
-Note: This guide was created before there was an [official guide](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html) and hasn't been updated to reflect those instructions. Also it was based on Keycloak 1.9.8 and earlier releases and may be outdated.
+Note: This guide was created before there was [official docs](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html) and hasn't been updated to reflect those instructions. Also it was based on Keycloak 1.9.8 and earlier releases and may be outdated.
 
 [Keycloak](http://keycloak.jboss.org/) and `mod_auth_openidc` is a great fit for self hosted authentication with user administration. Official docs contains a [guide](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html).
 
