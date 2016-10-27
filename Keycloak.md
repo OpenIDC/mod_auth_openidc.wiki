@@ -1,7 +1,5 @@
 # Using mod_auth_openidc with Keycloak
 
-Note: This guide was created before there was [official docs](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html) and hasn't been updated to reflect those instructions. Also it was based on Keycloak 1.9.8 and earlier releases and may be outdated.
-
 [Keycloak](http://keycloak.jboss.org/) and `mod_auth_openidc` is a great fit for self hosted authentication with user administration. Official docs contains a [guide](https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/mod-auth-openidc.html).
 
 There's a sample setup for local OpenID Connect testing using Docker at https://github.com/Reposoft/openidc-keycloak-test.
@@ -13,6 +11,8 @@ You create an `openid-connect` type "client" in your Keycloak realm. Set access 
 	OIDCCryptoPassphrase 0123456789
 	OIDCClientID testclient
 	OIDCClientSecret ca446a2d-a65f-4e84-95a7-d20eb36989d8
+        # See https://github.com/Reposoft/openidc-keycloak-test/issues/7
+        OIDCProviderTokenEndpointAuth client_secret_basic
 
 	OIDCRemoteUserClaim email
 	OIDCScope "openid email"
