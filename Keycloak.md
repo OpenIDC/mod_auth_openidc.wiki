@@ -11,8 +11,8 @@ You create an `openid-connect` type "client" in your Keycloak realm. Set access 
 	OIDCCryptoPassphrase 0123456789
 	OIDCClientID testclient
 	OIDCClientSecret ca446a2d-a65f-4e84-95a7-d20eb36989d8
-        # See https://github.com/Reposoft/openidc-keycloak-test/issues/7
-        OIDCProviderTokenEndpointAuth client_secret_basic
+	# See https://github.com/Reposoft/openidc-keycloak-test/issues/7
+	OIDCProviderTokenEndpointAuth client_secret_basic
 
 	OIDCRemoteUserClaim email
 	OIDCScope "openid email"
