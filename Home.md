@@ -215,6 +215,8 @@ You might need to explicitly configure Apache to use these in your vhost configu
 SetEnv https_proxy "http://proxy.example.com"
 ```
 
+You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf#L651
+
 ### 18. How do the `state` and `session` cookies work?
 
 See: https://github.com/pingidentity/mod_auth_openidc/wiki/Cookies
