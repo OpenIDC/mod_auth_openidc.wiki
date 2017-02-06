@@ -6,7 +6,7 @@ There are two modes for validation of access tokens, remote and local.
 Remote validation consists of calling out to an OAuth 2.0 Authorization Server in a so-called "introspection" or "validation" call. This works with arbitrary token types since the token is opaque to the Resource Server. **mod_auth_openidc** supports a number of API variants between the Resource Server and the Authorization server to validate the token:
 - any Authorization Server that conforms to the IETF spec RFC 7662 on Token Introspection:  
   https://tools.ietf.org/html/rfc7662
-- PingFederate 6.x/7.x
+- PingFederate >= 6.x
 - Google OAuth 2.0
 
 The validation call settings are flexible enough to cater for different proprietary API implementations as long as it conforms to the following template:
