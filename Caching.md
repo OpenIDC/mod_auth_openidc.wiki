@@ -10,8 +10,7 @@ one of the following options:
    shared across multiple Apache processes and/or servers, possibly
    across different memcache servers living on different machines
 3. *Redis*  
-   shared across multiple Apache processes and/or servers, possibly
-   across different Redis servers living on different machines, with
+   shared across multiple Apache processes and/or servers, with
    an option for persistency across reboots and upgrades
 4. *file storage*  
    in a temp directory - possibly a shared file system across
