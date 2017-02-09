@@ -24,6 +24,7 @@
 
 ### Kubernetes with OpenID Connect
 - http://www.devoperandi.com/kubernetes-authentication-openid-connect/
+- http://126kr.com/article/5ermbo4ofp1
 
 ### Build/install on Mac OS X with Homebrew
 - http://lifewithcode.blogspot.nl/2016/10/securing-apache-on-osx-using.html
