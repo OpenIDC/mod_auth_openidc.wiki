@@ -2,7 +2,7 @@
 
 - don't use `OIDCSessionType client-cookie` on versions older than 2.0.0 or minimize the number of claims obtained from the provider
 - protect Javascript paths with `OIDCUnAuthAction 401` or, if it is not possible to make a split between HTML and Javascript paths:
-- provide a `X-Requested-With` header in the Javascript call
+- provide a `X-Requested-With: XMLHttpRequest` header in the Javascript call
 
 ## Overview
 
@@ -75,3 +75,5 @@ Version 2.0.0 adds chunked session cookies that give a lot more room for storing
 
 
 Since version 1.8.8rc4 **mod_auth_openidc** will look for a header with the name `X-Requested-With` and when that is present it will return a HTTP 401 response instead of creating a state cookie and redirecting the Javascript client to the OpenID Connect Provider (which will not terminate); the `X-Requested-With` header is set by default by JQuery; if your Javascript code doesn't set it, you can add it manually as described in: http://stackoverflow.com/questions/12533435/xmlhttprequest-not-adding-header-x-requested-with-xmlhttprequest
+
+Since version 2.1.6 the `X-Requested-With` header will need to have the specific value `XMLHttpRequest` to trigger the 401 behavior.
