@@ -22,6 +22,8 @@ The session info is returned as a JSON object and the information returned in th
 OIDCInfoHook [iat|access_token|access_token_expires|id_token|userinfo|refresh_token|session]+
 ```
 
+Calling this hook will also reset the session inactivity timer.
+
 ## Access Token Refresh
 The Client calling the hook can indicate requirements on the "freshness" of the `access_token` by providing the parameter `access_token_refresh_interval`:
 
