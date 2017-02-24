@@ -31,7 +31,7 @@ The Client calling the hook can indicate requirements on the "freshness" of the 
 
 Providing a value of "0" will refresh the current `access_token`, but only when a `refresh_token` was provided as part of the initial authentication flow and was stored in the session.
 
-Providing a value greater than "0" will not refresh the access token unless more than "<seconds>" have elapsed since the last refresh.
+Providing a value greater than "0" will not refresh the access token unless more than "\<seconds\>" have elapsed since the last refresh.
 
 ## UserInfo Refresh
 Note that the update frequency of the information returned from the UserInfo endpoint can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
