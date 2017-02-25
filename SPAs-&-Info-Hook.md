@@ -36,7 +36,7 @@ Providing a value of "0" will refresh the current `access_token`, but only when 
 Providing a value greater than "0" will not refresh the access token unless more than "\<seconds\>" have elapsed since the last refresh.
 
 ## UserInfo Refresh
-Note that the update frequency of the information returned from the UserInfo endpoint can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
+Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
 
 ## Advanced
 
