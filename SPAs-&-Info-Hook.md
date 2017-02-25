@@ -50,7 +50,7 @@ By default all Clients presenting an valid session cookie will receive the infor
 </Location>
 ```
 
-Or a more advanced example using Apache 2.4 "\<If\>" primitive to apply fine-grained authorization only when the session info hook is called:
+Or a more advanced example using the Apache 2.4 "\<If\>" primitive to apply fine-grained authorization only when the session info hook is called:
 
 ```apache
 <Location /redirect_uri>
