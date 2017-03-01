@@ -38,6 +38,24 @@ Providing a value greater than "0" will not refresh the access token unless more
 ## UserInfo Refresh
 Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
 
+## Allowing both OAuth 2.0 and OpenID Connect
+In certain SPA use cases content may be served to browsers (i.e. as HTML) and Javascript clients (i.e. as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
+
+_**Caveat:** use this "mixed mode" with care as one typically wants to avoid to accept just any bearer token that was issued by your authorization server!_
+
+A secure configuration would be:
+
+````apache
+<Location /example>
+  AuthType auth-openidc
+  Require claim client_id:xxx
+  Require claim aud:xxx
+</Location>
+````
+Where the first `Require` directive restricts the (Javascript) OAuth 2.0 Client having access to this path and the second `Require` directive ensures that browsers present a session cookie to this Relying Party instance of mod_auth_openidc.
+
+Note that just including `Require valid-user` for the latter would defeat the first `Require`. Hence you must identify sessions more specifically based on the claims in the `id_token` or obtained from the UserInfo endpoint. In multi-provider setups you may need to add multiple `Require claim aud:xxx" directives since typically different `client_id`'s would be used with different Providers. Alternatively you can base it on a claim that is issued by all Providers but is NOT part of Access Tokens issued to other Clients than the your SPA's Javascript client.
+
 ## Advanced
 
 #### Authorization
