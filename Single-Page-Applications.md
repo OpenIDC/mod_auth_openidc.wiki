@@ -25,6 +25,8 @@ OIDCInfoHook [iat|access_token|access_token_expires|id_token|userinfo|refresh_to
 
 Calling this hook will also reset the session inactivity timer.
 
+For restricting access to this information see: [Session Info Authorization](#session-info-authorization) in the "Advanced" section below.
+
 ## Access Token Refresh
 The Client calling the hook can indicate requirements on the "freshness" of the `access_token` by providing the parameter `access_token_refresh_interval`:
 
@@ -61,7 +63,7 @@ _**Caveat:** Also note that due to the nature of the "mixed mode" you should tak
 
 ## Advanced
 
-#### Authorization
+#### Session Info Authorization
 By default all Clients presenting an valid session cookie will receive the information configured in `OIDCInfoHook`. Further refinement of that can be done by using `Require` directives on the hook itself, i.e. the `OIDCRedirectURI`, e.g. restricting it to the module's Client identifier for a specific Provider when multiple Providers are used:
 
 ```apache
