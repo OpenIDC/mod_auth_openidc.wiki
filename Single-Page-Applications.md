@@ -40,7 +40,7 @@ Providing a value greater than "0" will not refresh the access token unless more
 Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
 
 ## Allowing both OAuth 2.0 and OpenID Connect
-In certain SPA use cases content may be served to browsers (as HTML) and Javascript clients (as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
+In certain SPA use cases content may be served to browsers (as HTML) and to Javascript clients (as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
 
 _**Caveat:** use this "mixed mode" with care as one typically wants to avoid to accept just any bearer token that was issued by your authorization server, so don't use just `Require valid-user`!_
 
