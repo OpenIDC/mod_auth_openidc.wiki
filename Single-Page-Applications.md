@@ -41,7 +41,7 @@ Note that the update frequency of the information returned from the UserInfo end
 ## Allowing both OAuth 2.0 and OpenID Connect
 In certain SPA use cases content may be served to browsers (i.e. as HTML) and Javascript clients (i.e. as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
 
-_**Caveat:** use this "mixed mode" with care as one typically wants to avoid to accept just any bearer token that was issued by your authorization server!_
+_**Caveat:** use this "mixed mode" with care as one typically wants to avoid to accept just any bearer token that was issued by your authorization server, so don't use just `Require valid-user`!_
 
 A secure configuration would be:
 
