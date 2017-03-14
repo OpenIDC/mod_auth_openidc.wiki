@@ -27,6 +27,8 @@ Calling this hook will also reset the session inactivity timer.
 
 For restricting access to this information see: [Session Info Authorization](#session-info-authorization) in the "Advanced" section below.
 
+_**Caveat:** Note that for this particular hook, the full request handling chain of Apache is executed instead of just the authentication/authorization hooks. That means that any directives like `ProxyPass` that apply to this path would also execute for "info=json" as opposed to the other calls to `OIDCRedirectURI` that would terminate early. Hence the `OIDCRedirectURI` may need to be excluded from such (global) directives to allow the session info hook to complete._
+
 ## Access Token Refresh
 The Client calling the hook can indicate requirements on the "freshness" of the `access_token` by providing the parameter `access_token_refresh_interval`:
 
@@ -36,7 +38,7 @@ The Client calling the hook can indicate requirements on the "freshness" of the 
 
 Providing a value of "0" will refresh the current `access_token`, but only when a `refresh_token` was provided as part of the initial authentication flow and was stored in the session.
 
-Providing a value greater than "0" will not refresh the access token unless more than "\<seconds\>" have elapsed since the last refresh.
+Providing a value greater than "`0`" will not refresh the access token unless more than "`<seconds>`" have elapsed since the last refresh.
 
 ## UserInfo Refresh
 Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
