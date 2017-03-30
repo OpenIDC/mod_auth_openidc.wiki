@@ -1,4 +1,4 @@
-*Currently available only in the ["feature"](https://github.com/pingidentity/mod_auth_openidc/tree/feature) branch as version 2.1.7rc0*
+*Available since version 2.2.0*
 
 ## Session Info
 For Single Page Applications (SPAs) and other Clients that require access to the `access_token` or other information related to an authenticated user session, **mod_auth_openidc** has the ability to return "session info" to the caller when a valid session cookie is presented on an HTTP request to the following endpoint:
