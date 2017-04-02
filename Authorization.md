@@ -4,7 +4,7 @@
 
 2. Use another Apache module that performs the authorization based on the user identity provided by **mod_auth_openidc**.
  
-###1. mod_auth_openidc
+### 1. mod_auth_openidc
 
 Using the functionality provided by **mod_auth_openidc** you can authorize users based on claims that have been provided for that user. The following statement can be used to do that:
 ```apache
@@ -21,7 +21,7 @@ Require claim "name~\w+ Jones$"
 ```
 to match all users with last name Jones and a single first name which is roughly equivalent to `Require claim family_name:Jones`.
 
-###2. mod_authnz_ldap
+### 2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
 Authenticate users via **mod_auth_openidc** and then authorize them accordingly via **mod_authnz_ldap**.
@@ -49,7 +49,7 @@ OIDCRemoteUserClaim email
   Require ldap-group cn=myTestAccesss,ou=Groups,dc=example,dc=com
 </Location>
 ```
-###3. Access to different URL paths on a per-Provider basis
+### 3. Access to different URL paths on a per-Provider basis
 
 This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a recent version of mod_auth_openidc > 1.8.2)
 
