@@ -74,10 +74,25 @@ For file based caching you'll need to specify the path where the (temporary) fil
 ## Advanced Options
 
 For session caching (and only for session caching) there's an option to use client side caching where all session state is encoded in a browser cookie as opposed to the server side caching mechanisms listed above where state is stored server side, by configuring `OIDCSessionType`:
+
 ```apache
-    # "server-cache" server-side caching storage.
-    # "client-cookie" uses browser-side sessions stored in a cookie.
-    # *** WARNING: WITH client-cookie YOU MAY RUN EASILY OVER THE SIZE LIMIT FOR COOKIES, USE WITH CARE ***
-    # When not defined the default "server-cache" is used.
-    OIDCSessionType [server-cache|client-cookie]
+# (Optional)
+# OpenID Connect session storage type.
+# "server-cache" server-side caching storage.
+# "client-cookie" uses browser-side sessions stored in a cookie; see also OIDCSessionCookieChunkSize next
+# A suffix ":persistent" can be added if you want to use a persistent cookie that survives browser restarts
+# instead of a session cookie that is tied to the lifetime of the browser session.
+# The "expires" value of the persistent cookie is controlled by the OIDCSessionInactivityTimeout setting.
+# When not defined the default "server-cache" is used.
+OIDCSessionType server-cache[:persistent]|client-cookie[:persistent]
+
+# (Optional)
+# OpenID Connect session cookie chunk size.
+# When using "OIDCSessionType client-cookie" the session cookie may become quite large if a lot of session
+# data needs to be stored, typically the size depends on the "scopes" of information you request. To work
+# around cookie size limitations for most web browsers (usually 4096 bytes), the "client-cookie" will be split
+# over a number of "chunked" cookies if the resulting session data is over a certain number of bytes, 
+# If you want to prevent splitting the session cookie regardless of its size, set the value to 0.
+# When not defined the default chunk size is 4000 bytes
+OIDCSessionCookieChunkSize 4000
 ```
