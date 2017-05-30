@@ -1,6 +1,6 @@
 TODO:
 
-`OIDCUnAutzAction` enables step-up authentication scenarios when combined with the following:
+Since version version 2.3.0rc0 the new directive `OIDCUnAutzAction` enables step-up authentication scenarios when combined with the following:
 - add `OIDCPathAuthRequestParams` that is configurable on a per-path basis and use `OIDCAuthRequestParams` for the static per-provider value
 - add `OIDCPathScope` that is configurable on a per-path basis and concatenate with `OIDCScope` as static per-provider value
   
