@@ -21,6 +21,40 @@ Require claim "name~\w+ Jones$"
 ```
 to match all users with last name Jones and a single first name which is roughly equivalent to `Require claim family_name:Jones`.
 
+##### Nested Claims
+Since version 2.3.0 nested claims are supported. Suppose your `id_token` contains the following:
+```
+{
+	"iss" : "https://test-issuer.example.com",
+	"exp" : 149628094,
+	"sub" : "0e5d412f2f6edb94d811e3761187faf98bf7cf40168453786dc514cf91a0f094",
+	"iat" : 149606494,
+	"claims" : {
+		"email" : "janedoe@example.com",
+		"name" : "Jane Doe",
+		"given_name" : "Jane",
+		"family_name" : "Doe",
+		"address" : {
+			"street_address" : "1234 Hollywood Blvd.",
+			"locality" : "Los Angeles",
+			"region" : "CA",
+			"postal_code" : "90210",
+			"country" : "US"
+		},
+	},
+	"aud" : "HUNAV",
+	"jti" : "ad17ef6b7b380e3e61d9a9947086753b89ed7189368788d24115c7fe6a0b4f3d",
+	"auth_time" : 149606494,
+	"sub_type" : "pairwise",
+	"nonce" : "uYIYs7LmY3s5TraOw5dDF05_LI2eQzeBq4qTPoZVmfM"
+}
+```
+You can then address the nested claims with a "." as in:
+```apache
+Require claim "claims.name~\w+ Jones$"
+Require claim claims.address.region:CA
+```
+
 ### 2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
