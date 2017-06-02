@@ -54,7 +54,11 @@ You can kill the session from your application by redirecting the user to the `O
 ```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
-If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the Provider for logout as well.
+If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the Provider for logout as well. 
+
+If the OP supports [Front Channel Logout](http://openid.net/specs/openid-connect-session-1_0.html#OpenID.FrontChannel) **mod_auth_openidc** can respond to Logout request initiated by the Provider. In that case the `frontchannel_logout_uri` for the **mod_auth_openidc** Client should have been set to `<OIDCRedirectURI>?logout=get`.
+
+If the OP is PingFederate and the "OpenID Connects Settings" in the "Authorization Server Settings" have been configured with "Track User Sessions for Logout", then the "Logout URIs" for the ***mod_auth_openidc** Client should be set to `<OIDCRedirectURI>?logout=img`.
 
 ### 10. Can you show me a simple application?
 
