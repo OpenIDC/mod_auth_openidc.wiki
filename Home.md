@@ -224,3 +224,19 @@ You will also need to set `OIDCOutgoingProxy ` as documented here: https://githu
 ### 18. How do the `state` and `session` cookies work?
 
 See: https://github.com/pingidentity/mod_auth_openidc/wiki/Cookies
+
+### 19. How do I customize the user-facing error pages?
+
+You can use the `OIDCHTMLErrorTemplate` configuration directive to do that. The template must be prepared to take two strings, an error title and a more detailed error description, both HTML encoded values, in that order and referenced by (C-style) `"%s"`, e.g.
+```
+<p>Message:%s</p><p>Description:%s</p>
+```
+A minimal example that posts error+detail to another webpage:
+```
+<html><body onload="document.forms[0].submit()">
+  <form method="post" action="http://example.org/error">
+    <input name="error" value="%s">
+    <input name="description" value="%s">
+  </form>
+</body></html>
+```
