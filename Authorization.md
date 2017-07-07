@@ -55,6 +55,13 @@ Require claim "claims.name~\w+ Jones$"
 Require claim claims.address.region:CA
 ```
 
+##### Complex Expressions
+
+Support for complex authorization expressions that combine several claims in one expression is available since version 2.3.0 but only when compiled from source. [JQ](https://stedolan.github.io/jq/)-based claims expression matching can be compiled in when compiled from source with `--with-jq=<dir>` where `<dir>` points to a `libjq` installation directory. Expressions can then be defined with `Require claims_expr <expression>`, e.g.:
+```apache
+Require claims_expr '.aud == "ac_oic_client" and (.scope | index("profile") != null)'
+```
+
 ### 2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
