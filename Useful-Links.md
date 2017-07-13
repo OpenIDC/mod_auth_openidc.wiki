@@ -31,3 +31,6 @@
 
 ### Using mod_auth_openidc with CA SSO / SiteMinder
 - https://communities.ca.com/thread/241778229-ca-sso-openid-connect-provider-agentless-sso
+
+### Midpoint and GLUU
+- https://wiki.evolveum.com/display/midPoint/Midpoint+and+SSO+using+Gluu+HOWTO
