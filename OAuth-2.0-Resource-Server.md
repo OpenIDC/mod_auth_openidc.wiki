@@ -52,6 +52,29 @@ Alternatively, if your Authorization Server supports the OpenID Connect style of
 
 # Sample Integrations
 
+## Google OAuth 2.0
+
+Sample configuration where **mod_auth_openidc** acts as an OAuth 2.0 Resource Server using Google as the
+Authorization Server. This allows us to expose protected resources only to (non-browser/in-browser/native) clients
+that are able to present a valid access token obtained from Google. **mod_auth_openidc** will validate the
+`access_token` against Google's token info endpoint and use the claims returned in the response for
+authorization purposes. The following configuration allows access only to a specific client:
+
+```apache
+OIDCOAuthIntrospectionEndpoint https://www.googleapis.com/oauth2/v1/tokeninfo
+OIDCOAuthIntrospectionTokenParamName access_token
+OIDCOAuthRemoteUserClaim user_id
+
+<Location /example/api/v2/>
+    Authtype oauth20
+    Require claim issued_to:412063239660.apps.googleusercontent.com
+</Location>
+```
+
+Note that this is not an OpenID Connect SSO scenario where users are authenticated but rather a "pure" OAuth 2.0
+scenario where **mod_auth_openidc** is the OAuth 2.0 Resource Server instead of the RP/client. How the actual
+client accessing the protected resources got its access token is not relevant to this Apache Resource Server setup.
+
 ## OAuth-Apis
 
 OAuth-Apis https://github.com/OAuth-Apis/apis
