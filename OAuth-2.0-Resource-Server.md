@@ -1,6 +1,12 @@
-In addition to its OpenID Connect RP capabilities, **mod_auth_openidc** can also function as an OAuth 2.0 Resource Server, validating bearer access tokens sent by OAuth 2.0 clients. This can be used to protect static content, hosted APIs or applications or protected content running behind the Apache server when Apache operates as a reverse proxy in front of origin servers, APIs or applications.
+In addition to its OpenID Connect RP capabilities, **mod_auth_openidc** can also function as an OAuth 2.0 Resource Server, validating bearer access tokens sent by OAuth 2.0 clients. This can be used to protect static content, hosted APIs or applications or protected content running behind the Apache server when Apache operates as a reverse proxy in front of origin servers, APIs or applications. The Resource Server behavior is triggered for a particular path by protecting it with:
+```apache
+<Location /api>
+  AuthType oauth20
+</Location>
+```
+The behavior is controlled with the configuration directives that start with `OIDCOAuth*`, see the section called "OAuth 2.0 Resource Server Settings" in the sample Apache configuration file that comes with the module.
 
-There are two modes for validation of access tokens, remote and local.
+There are two modes for validation of access tokens, remote and local, described below.
 
 ## Remote Validation
 Remote validation consists of calling out to an OAuth 2.0 Authorization Server in a so-called "introspection" or "validation" call. This works with arbitrary token types since the token is opaque to the Resource Server. **mod_auth_openidc** supports a number of API variants between the Resource Server and the Authorization server to validate the token:
