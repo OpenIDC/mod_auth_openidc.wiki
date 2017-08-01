@@ -76,12 +76,9 @@ Here's a minimal PHP sample application:
 
 ### 11. Where can I get binary packages?
 
-Since October 2014 **mod_auth_openidc** version 1.5.1 is part of the Ubuntu Utopic Unicorn distribution.
+You can download binary .deb packages for the latest release for Debian/Ubuntu, CentOS/Redhat and Windows from the Github [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) pages.
 
-**mod_auth_openidc** version 1.6.0 is included in Debian 8.0 (Jessie) testing, see:  
-https://packages.debian.org/stable/web/libapache2-mod-auth-openidc
-
-You can download binary .deb packages from there or from the Github release pages (the latter only has packages for the i386 and amd64 architectures). You can also download (more recent) packages for Debian/Ubuntu, Redhat/CentOS and Windows from the [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) page.
+**mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
 
 ### 12. How can I customize the IDP Discovery (or: initial login) page?
 
