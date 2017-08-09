@@ -1,7 +1,7 @@
 ## Apache Configuration
 
 Sample configuration for multiple OpenID Connect providers, which triggers OpenID
-Connect [Discovery](#Discovery) first to find the user's OP. `OIDCMetadataDir` points to a directory that contains files that contain per-provider
+Connect [Discovery](https://github.com/pingidentity/mod_auth_openidc/wiki/Multiple-Providers#discovery) first to find the user's OP. `OIDCMetadataDir` points to a directory that contains files that contain per-provider
 configuration data.
 
 ```apache
