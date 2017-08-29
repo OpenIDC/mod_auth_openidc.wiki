@@ -48,32 +48,119 @@ The `.conf` file is used to configure OP specific behavior that overrules generi
 
 Entries that can be included in the `.conf` file are:
 
-    "ssl_validate_server"                overrides OIDCSSLValidateServer (value 0 or 1...)
-    "scope"                              overrides OIDCScope 
-    "response_type"                      overrides OIDCResponseType 
-    "response_mode"                      overrides OIDCResponseMode 
-    "pkce_method"                        overrides OIDCPKCEMethod
-    "client_name"                        overrides OIDCClientName 
-    "client_contact"                     overrides OIDCClientContact 
-    "idtoken_iat_slack"                  overrides OIDCIDTokenIatSlack
-    "session_max_duration"               overrides OIDCSessionMaxDuration
-    "jwks_refresh_interval"              overrides OIDCJWKSRefreshInterval
-    "client_jwks_uri"                    overrides OIDCClientJwksUri
-    "id_token_signed_response_alg"       overrides OIDCIDTokenSignedResponseAlg
-    "id_token_encrypted_response_alg"    overrides OIDCIDTokenEncryptedResponseAlg
-    "id_token_encrypted_response_enc"    overrides OIDCIDTokenEncryptedResponseEnc
-    "userinfo_signed_response_alg"       overrides OIDCUserInfoSignedResponseAlg
-    "userinfo_encrypted_response_alg"    overrides OIDCUserInfoEncryptedResponseAlg
-    "userinfo_encrypted_response_enc"    overrides OIDCUserInfoEncryptedResponseEnc
-    "auth_request_params"                overrides OIDCAuthRequestParams
-    "token_endpoint_params"              overrides OIDCProviderTokenEndpointParams
-    "token_endpoint_auth"                overrides OIDCProviderTokenEndpointAuth
-    "registration_endpoint_json"         overrides OIDCProviderRegistrationEndpointJson
-    "userinfo_refresh_interval"          overrides OIDCUserInfoRefreshInterval
-    "userinfo_token_method"              overrides OIDCUserInfoTokenMethod
-    "request_object"                     overrides OIDCRequestObject
-    "auth_request_method"                overrides OIDCProviderAuthRequestMethod
-    "registration_token"                 an access_token that will be used on client registration calls for the associated OP
+* `ssl_validate_server`
+
+    Overrides `OIDCSSLValidateServer` (value 0 or 1, On/Off or boolean).
+
+* `scope`
+
+    Overrides `OIDCScope`.
+
+* `response_type`
+
+    Overrides `OIDCResponseType`.
+
+* `response_mode`
+
+    Overrides `OIDCResponseMode`.
+
+* `pkce_method`
+
+    Overrides `OIDCPKCEMethod`.
+
+* `client_name`
+
+    Overrides `OIDCClientName`.
+
+* `client_contact`
+
+    Overrides `OIDCClientContact`.
+
+* `idtoken_iat_slack`
+
+    Overrides `OIDCIDTokenIatSlack`.
+
+* `session_max_duration`
+
+    Overrides `OIDCSessionMaxDuration`.
+
+* `jwks_refresh_interval`
+
+    Overrides `OIDCJWKSRefreshInterval`.
+
+* `client_jwks_uri`
+
+    Overrides `OIDCClientJwksUri`.
+
+* `id_token_signed_response_alg`
+
+    Overrides `OIDCIDTokenSignedResponseAlg`.
+
+* `id_token_encrypted_response_alg`
+
+    Overrides `OIDCIDTokenEncryptedResponseAlg`.
+
+* `id_token_encrypted_response_enc`
+
+    Overrides `OIDCIDTokenEncryptedResponseEnc`.
+
+* `userinfo_signed_response_alg`
+
+    Overrides `OIDCUserInfoSignedResponseAlg`.
+
+* `userinfo_encrypted_response_alg`
+
+    Overrides `OIDCUserInfoEncryptedResponseAlg`.
+
+* `userinfo_encrypted_response_enc`
+
+    Overrides `OIDCUserInfoEncryptedResponseEnc`.
+
+* `auth_request_params`
+
+    Overrides `OIDCAuthRequestParams`.
+
+* `token_endpoint_params`
+
+    Overrides `OIDCProviderTokenEndpointParams`.
+
+* `token_endpoint_auth`
+
+    Overrides `OIDCProviderTokenEndpointAuth`.
+
+* `registration_endpoint_json`
+
+    Overrides `OIDCProviderRegistrationEndpointJson`.
+
+* `userinfo_refresh_interval`
+
+    Overrides `OIDCUserInfoRefreshInterval`.
+
+* `userinfo_token_method`
+
+    Overrides `OIDCUserInfoTokenMethod`.
+
+* `request_object`
+
+    Overrides `OIDCRequestObject`.
+
+* `auth_request_method`
+
+    Overrides `OIDCProviderAuthRequestMethod`.
+
+* `registration_token`
+
+    (only in multi-provider setups)
+
+    An access_token that will be used on client registration calls for the associated OP.
+
+* `issuer_specific_redirect_uri`
+
+    (only in multi-provider setups)
+
+    Indicates whether an issuer specific redirect URI will be used to mitigate the IDP mixup attack; see https://github.com/pingidentity/mod_auth_openidc/issues/291; when enabled, a query parameter "iss" will be added dynamically to the redirect URI with the value of the url-encoded issuer identifier (boolean) [since version 2.3.2rc6).
+
+## Sample
 
 Below is sample client metadata for issuer `https://localhost:9031`, so the *mod_auth_openidc*
 configuration filename is `localhost%3A9031.conf`:
