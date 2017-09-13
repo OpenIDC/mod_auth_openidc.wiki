@@ -34,6 +34,3 @@
 
 ### Midpoint and GLUU
 - https://wiki.evolveum.com/display/midPoint/Midpoint+and+SSO+using+Gluu+HOWTO
-
-### CA SSO (formerly Siteminder)
-- https://communities.ca.com/thread/241778229-ca-sso-openid-connect-provider-agentless-sso
