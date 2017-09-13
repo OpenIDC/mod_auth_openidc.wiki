@@ -80,6 +80,10 @@ You can download binary .deb packages for the latest release for Debian/Ubuntu, 
 
 **mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
 
+FreeBSD users can use one of the following two options to install mod_auth_openidc:
+- To install the port: `cd /usr/ports/www/mod_auth_openidc/ && make install clean`
+- To add the package: `pkg install ap24-mod_auth_openidc`
+
 ### 12. How can I customize the IDP Discovery (or: initial login) page?
 
 Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
