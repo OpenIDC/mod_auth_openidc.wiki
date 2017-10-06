@@ -72,6 +72,15 @@ A different authentication method would be set with:
 ```apache
 #OIDCOAuthIntrospectionEndpointAuth [ client_secret_basic | client_secret_post | client_secret_jwt | private_key_jwt]
 ```
+## Keycloak
+
+Keycloak issues JWT tokens which can be validated locally. One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
+```
+OIDCOAuthIntrospectionEndpoint https://<host:port>/auth/realms/<realm>/protocol/openid-connect/token/introspect
+OIDCOAuthIntrospectionEndpointParams token_type_hint=access_token
+OIDCOAuthClientID <client_id>
+OIDCOAuthClientSecret <client_secret>
+```
 ## Google OAuth 2.0
 
 Sample configuration where **mod_auth_openidc** acts as an OAuth 2.0 Resource Server using Google as the
