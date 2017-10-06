@@ -74,7 +74,13 @@ A different authentication method would be set with:
 ```
 ## Keycloak
 
-Keycloak issues JWT tokens which can be validated locally. One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
+Keycloak issues JWT tokens which can be validated locally by setting `OIDCOAuthVerifyJwksUri`.
+> Temporary: since Keycloak includes an "issued at" timestamp in the JWT, the "slack" for that needs probably to be increased.
+```
+OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
+OIDCIDTokenIatSlack 3600
+```
+One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
 ```
 OIDCOAuthIntrospectionEndpoint https://<host:port>/auth/realms/<realm>/protocol/openid-connect/token/introspect
 OIDCOAuthIntrospectionEndpointParams token_type_hint=access_token
