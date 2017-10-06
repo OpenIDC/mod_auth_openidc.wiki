@@ -74,18 +74,24 @@ A different authentication method would be set with:
 ```
 ## Keycloak
 
-Keycloak issues JWT tokens which can be validated locally by setting `OIDCOAuthVerifyJwksUri`.
-> Temporary: since Keycloak includes an "issued at" timestamp in the JWT, the "slack" for that needs probably to be increased.
-```
-OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
-OIDCIDTokenIatSlack 3600
-```
-One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`. Be aware that you'll have call the introspection endpoint using the same `<host>:<port>` combo as the one that was used when the token was obtained by the client in the call to the token endpoint otherwise the introspection result will always be `{ "active": "false" }`.
+##### Remote Validation
+To setup remote validation of access tokens issued by Keycloak you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
+
+*Be aware that you'll have call the introspection endpoint using the same `<host>:<port>` combo as the one that was used when the token was obtained by the client in the call to the token endpoint otherwise the introspection result will always be `{ "active": "false" }`.*
 ```
 OIDCOAuthIntrospectionEndpoint https://<host:port>/auth/realms/<realm>/protocol/openid-connect/token/introspect
 OIDCOAuthIntrospectionEndpointParams token_type_hint=access_token
 OIDCOAuthClientID <client_id>
 OIDCOAuthClientSecret <client_secret>
+```
+##### Local Validation
+Alternatively one can configure local validation since Keycloak issues JWT tokens which can be verified by keys published on Keycloak's JWKs URL. That URL be configured in the `OIDCOAuthVerifyJwksUri` primitive.
+
+*Temporary: since Keycloak includes an "issued at" timestamp (`"iat"`) in the JWT, the "slack" for that needs probably to be increased using `OIDCIDTokenIatSlack` but that affects OpenID Connect `id_token` validation as well and has a max of `3600` seconds. If you want to use local validation and get around the "iat" limitation mentioned you need to upgrade to 2.3.3rc0 or newer which doesn't put restrictions on the "iat" value.*
+
+```
+OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
+OIDCIDTokenIatSlack 3600
 ```
 ## Google OAuth 2.0
 
