@@ -80,7 +80,7 @@ Keycloak issues JWT tokens which can be validated locally by setting `OIDCOAuthV
 OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
 OIDCIDTokenIatSlack 3600
 ```
-One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
+One can also configure remote validation. In that case you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`. Be aware that you'll have call the introspection endpoint using the same `<host>:<port>` combo as the one that was used when the token was obtained by the client in the call to the token endpoint otherwise the introspection result will always be `{ "active": "false" }`.
 ```
 OIDCOAuthIntrospectionEndpoint https://<host:port>/auth/realms/<realm>/protocol/openid-connect/token/introspect
 OIDCOAuthIntrospectionEndpointParams token_type_hint=access_token
