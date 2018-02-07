@@ -93,6 +93,30 @@ Alternatively one can configure local validation since Keycloak issues JWT token
 OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
 OIDCIDTokenIatSlack 3600
 ```
+
+## PingFederate
+
+Example config for using PingFederate as your OAuth 2.0 Authorization server,
+based on the OAuth 2.0 PlayGround configuration and doing claims-based authorization, using
+RFC 7662 compliant Token Introspection.
+
+```apache
+# remote validation
+OIDCOAuthIntrospectionEndpoint https://localhost:9031/as/introspect.oauth2
+OIDCOAuthIntrospectionEndpointAuth client_secret_basic
+OIDCOAuthRemoteUserClaim Username
+	
+OIDCOAuthSSLValidateServer Off
+OIDCOAuthClientID rs_client
+OIDCOAuthClientSecret 2Federate
+
+<Location /api>
+   AuthType oauth20
+   Require claim client_id:ro_client
+   #Require claim scope~\bprofile\b
+</Location>
+```
+
 ## Google OAuth 2.0
 
 Sample configuration where **mod_auth_openidc** acts as an OAuth 2.0 Resource Server using Google as the
