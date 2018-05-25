@@ -35,3 +35,6 @@
 
 ### Midpoint and GLUU
 - https://wiki.evolveum.com/display/midPoint/Midpoint+and+SSO+using+Gluu+HOWTO
+
+### Using mod_auth_openidc with LemonLDAP::NG
+- https://github.com/zmartzone/mod_auth_openidc/wiki/LemonLDAP::NG
