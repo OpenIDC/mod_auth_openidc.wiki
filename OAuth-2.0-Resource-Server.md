@@ -53,7 +53,7 @@ Local validation can be used with bearer access tokens that are JSON Web Tokens.
 
 
 # Authorization Server Metadata - RFC 8414
-
+*(available since version 2.3.7rc3)*  
 If your Authorization Server supports publishing a metadata document according to [RFC 8414](https://tools.ietf.org/html/rfc8414) you can specify:
 
     # URL where Authorization Provider Provider metadata can be found (e.g. https://example.com/.well-known/oauth-authorization-server)
