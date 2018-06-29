@@ -51,12 +51,29 @@ Local validation can be used with bearer access tokens that are JSON Web Tokens.
     # When not defined, no access token validation with statically configured certificates will be performed.
     #OIDCOAuthVerifyCertFiles ([<kid>#]<filename>)+
 
-Alternatively, if your Authorization Server supports the OpenID Connect style of publishing key material on a JWKs URL you can use a more dynamic way of obtaining the verification keys:
+
+# Authorization Server Metadata - RFC 8414
+
+If your Authorization Server supports publishing a metadata document according to [RFC 8414](https://tools.ietf.org/html/rfc8414) you can specify:
+
+    # URL where Authorization Provider Provider metadata can be found (e.g. https://example.com/.well-known/oauth-authorization-server)
+    # as defined in RFC 8414. The obtained metadata will be cached and refreshed every 24 hours.
+    # If set, individual entries below will not have to be configured but can be used to add
+    # extra entries/endpoints to settings obtained from the metadata.
+    # If OIDCOAuthServerMetadataURL is not set, the endpoint entries below it will have to be configured.
+    OIDCOAuthServerMetadataURL <url>
+
+This setting can obtain the token introspection endpoint and authentication parameters in case of remote validation, or it can obtain the public key material from the JWKs URL in case of local validation.
+
+*Note that if an introspection URL is configured, remote validation will take precedence over a JWKs URI for local validation*
+
+Alternatively, if your Authorization Server (only) publishes key material on a JWKs URL you can use a more dynamic way of obtaining the verification keys for local validation: 
 
     # The JWKs URL on which the Authorization publishes the keys used to sign its JWT access tokens.
     # When not defined local validation of JWTs can still be done using statically configured keys,
     # by setting OIDCOAuthVerifyCertFiles and/or OIDCOAuthVerifySharedKeys.
     OIDCOAuthVerifyJwksUri <jwks_url>
+
 
 # Sample Integrations
 
