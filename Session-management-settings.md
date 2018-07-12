@@ -29,3 +29,7 @@ Fallback to "OIDCSessionType client-cookie" when "OIDCSessionType server-cache" 
 3. (prototype) functionality, since request_uri's won't work anymore
 
 When not defined the default is "Off".
+
+## See also
+You can find all configuration parameters here:
+https://github.com/zmartzone/mod_auth_openidc/blob/master/auth_openidc.conf
