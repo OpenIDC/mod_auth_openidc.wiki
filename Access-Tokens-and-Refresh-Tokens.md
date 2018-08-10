@@ -18,8 +18,7 @@ on the following hook:
     <redirect_uri>?refresh=<return_to>&access_token=<access_token>
 
 When called on this hook **mod_auth_openidc** will refresh the `access_token` using the stored
-`refresh_token` as described in the OpenID Connect specification in section [12. Using Refresh Tokens]
-(http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens).
+`refresh_token` as described in the OpenID Connect specification in section [12. Using Refresh Tokens](http://openid.net/specs/openid-connect-core-1_0.html#RefreshTokens).
 
 The `redirect_uri` URL value corresponds to the value set in the `OIDCRedirectUri`
 configuration primitive. The `return_to` value of the `refresh` parameter is the URL that the
