@@ -38,3 +38,10 @@
 
 ### Using mod_auth_openidc with LemonLDAP::NG
 - https://github.com/zmartzone/mod_auth_openidc/wiki/LemonLDAP::NG
+
+### Using mod_auth_openidc with Gitlab OAuth 2.0
+- https://github.com/zmartzone/mod_auth_openidc/wiki/GitLab-OAuth2
+
+### Setup mod_auth_openidc with NATS
+The Next-Generation Administration and Tracking System.
+- https://tmmwiki.com/index.php/Mod_auth_openidc
