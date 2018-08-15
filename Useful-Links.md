@@ -30,6 +30,7 @@
 - http://lifewithcode.blogspot.nl/2016/10/securing-apache-on-osx-using.html
 
 ### Using mod_auth_openidc with CA SSO / SiteMinder
+- https://communities.ca.com/docs/DOC-231177118-ca-sso-openid-connect-provider-with-apache-openid-client
 - https://communities.ca.com/servlet/JiveServlet/download/241778229-1-169321/CASSO_OIDC-to-Apache+Mod_Auth_OpenIDC-RunBook-v1.2.pdf
 - https://communities.ca.com/thread/241778229-ca-sso-openid-connect-provider-agentless-sso
 
