@@ -1,6 +1,6 @@
 # Toast
  
-Toast offers a restaurant point of sale cloud service in the U.S. The [Toast technical documentation site](https://doc.toasttab.com/) provides administrator and API developer documentation.
+Toast offers a [restaurant point of sale and management service](https://pos.toasttab.com/). The [Toast technical documentation site](https://doc.toasttab.com/) provides administrator and API developer documentation.
 
 > One challenge we have is that a large amount of our administration documentation is written for internal employees (our cloud service has important configuration done by external users and also important configuration done by internal employees). We need to make it as easy as possible for external readers to use our documentation, and we need to restrict the internal documentation to internal employees (but also make it easy to access and use).
 >  
