@@ -3,6 +3,7 @@
 - don't use `OIDCSessionType client-cookie` on versions older than 2.0.0 or minimize the number of claims obtained from the provider
 - protect Javascript paths with `OIDCUnAuthAction 401` or, if it is not possible to make a split between HTML and Javascript paths:
 - provide a `X-Requested-With: XMLHttpRequest` header in the Javascript call
+- provide a "Accept: application/json" header in the Javascript call
 
 ## Overview
 
@@ -30,6 +31,8 @@ The cookie path and cookie domain settings are shared between the "state" and "s
 
 ### State Cookie
 The "state" cookie is created when the user is redirected away to the OpenID Connect Provider for authentication. It is a cookie with unique name (prefixed with a constant `mod_auth_openidc_state_`) that is tied to the `state` parameter that is sent in the authentication request. It is deleted when the user returns to the Apache server with an authentication response (indicating either success or failure). It is (should be) short-lived and its lifetime can be configured with the `OIDCStateTimeout` configuration primitive for which the default is 5 minutes. Note that the lifetime is enforced at the server by **mod_auth_openidc**, not by the lifetime of the cookie.
+
+Since version 2.3.8 mod_auth_openidc limits the number of state cookies - i.e. the number of outstanding authentication request - to 7 by default, controlled by the `OIDCStateMaxNumberOfCookies` setting.
 
 ### Session Cookie
 The "session" cookie is created after the user returns from the OpenID Connect provider with a successful authentication response (note that the state cookie is deleted at the same time). The name of the session cookie can be configured with the `OIDCCookie` primitive, the default is `mod_auth_openidc_session`.
@@ -76,3 +79,5 @@ Version 2.0.0 adds chunked session cookies that give a lot more room for storing
 Since version 1.8.8rc4 **mod_auth_openidc** will look for a header with the name `X-Requested-With` and when that is present it will return a HTTP 401 response instead of creating a state cookie and redirecting the Javascript client to the OpenID Connect Provider (which will not terminate); the `X-Requested-With` header is set by default by JQuery; if your Javascript code doesn't set it, you can add it manually as described in: http://stackoverflow.com/questions/12533435/xmlhttprequest-not-adding-header-x-requested-with-xmlhttprequest
 
 Since version 2.1.6 the `X-Requested-With` header will need to have the specific value `XMLHttpRequest` to trigger the 401 behavior.
+
+Since version 2.3.8 the `Accept` header is also inspected for content types that are not HTML c.q. if it finds a value that has only `application/json` in it, it will assume it is a non-browser request and will return HTTP 401 by default.
