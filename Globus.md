@@ -23,14 +23,24 @@ OIDCRemoteUserClaim      preferred_username
 </Location>
 ```
 
-Globus provides the following OIDC claims. The `name`, `email`, and `organization` values are provided by the user's preferred identity provider. Although `preferred_username` is formatted like an email address, it is actually the userid reported by the identity provider (may or may not be the user's actual username depending on the IdP's policies) followed by the identity provider's internet domain. The actual email address is in the email field.
+Globus provides the following OIDC claims. The `name`, `email`, and `organization` values are provided by the user's preferred identity provider. 
 
 Claim | Value
 ----- | -----
 name                          |The user's full name                                     
 email                         |The user's email address                                 
 organization                  |The user's organization
-preferred_username            |userid@idp.domain; e.g., "harris@umich.edu"               
+preferred_username            |userid@idp.domain; e.g., "harris@umich.edu"; see note below              
 ​sub                           |Globus UUID for this user; will never change
 identity_provider_display_name|Human-readable name of the identity provider; e.g., "University of Michigan"    
 identity_provider             |Globus UUID of the identity provider; will never change  
+
+Note: Although `preferred_username` is formatted like an email address, it is actually the userid reported by the identity provider (may or may not be the user's actual username depending on the IdP's policies) followed by the identity provider's internet domain. The actual email address is in the email field.
+
+## Logout
+
+To allow a logged-in user to logout, use a link of the form below.
+
+```
+https://auth.globus.org/v2/web/logout?client_id=GLOBUS_CLIENT_ID&redirect_uri=https%3A%2F%2Fyour.hostname.here%2Fprotected%2Fredirect_uri%3Flogout%3Dhttps%3A%2F%2Fyour.hostname.here%2F&redirect_name=your.hostname.here
+```
