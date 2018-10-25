@@ -1,0 +1,44 @@
+Authenticating against your Azure AD is fairly straight-forward, but requires that you know a few things.
+
+1: Your `tenant id` which you can get from your [Azure Portal AD Settings Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties) where it will be referred to as the `Directory ID`
+
+```
+#LogLevel auth_openidc:debug
+OIDCProviderMetadataURL https://login.microsoftonline.com/TENANT_ID/v2.0/.well-known/openid-configuration
+OIDCProviderJwksUri https://login.microsoftonline.com/TENANT_ID/discovery/v2.0/keys
+OIDCRedirectURI https://your_apache_server_fqdn/secure/uri
+OIDCCookieDomain your_apache_server_fqdn
+OIDCClientID app_id
+OIDCClientSecret app_password
+OIDCCryptoPassphrase some_custom_passphrase
+OIDCScope "openid email"
+OIDCResponseType id_token
+OIDCResponseMode form_post
+
+OIDCSessionMaxDuration 0
+OIDCRemoteUserClaim email
+OIDCSessionType client-cookie:persistent
+```
+
+Then use your config in `Location` or `Directory` directives as follows:
+
+```
+DocumentRoot "/var/www/html"
+<Directory /var/www/html>
+    SSLRequireSSL
+    SSLOptions +StdEnvVars
+
+    AuthType openid-connect
+    require valid-user
+
+    Options Includes FollowSymLinks
+    AllowOverride AuthConfig Limit
+    Order allow,deny
+    Allow from all
+</Directory>
+
+<Location /secure/uri/>
+    AuthType openid-connect
+    Require valid-user
+</Location>
+```
