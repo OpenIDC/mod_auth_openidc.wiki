@@ -1,6 +1,9 @@
 Authenticating against your Azure AD is fairly straight-forward, but requires that you know a few things.
 
-1: Your `tenant id` which you can get from your [Azure Portal AD Settings Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties) where it will be referred to as the `Directory ID`
+1. Your `tenant_id` which you can get from your [Azure Portal AD Settings Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties) where it will be referred to as the `Directory ID`
+1. Your `app_id`. This you get when you create a new App in the [Azure Portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps)
+1. Your `app_password`. You'll get this when you go through setting up the rest of the newly registered App you just created.
+1. The `some_custom_passphrase` should be something you generate that's lengthy and specific to your server. Generally, this is some 32-character long thing, like: `ZasT5bgtwzA4RKcGPz68wvWVtBj8dzwV` or some such.
 
 ```
 #LogLevel auth_openidc:debug
