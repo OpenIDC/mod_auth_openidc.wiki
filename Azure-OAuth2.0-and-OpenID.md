@@ -18,14 +18,15 @@ We'll go over how to get the information you need here.
 You use the above pieces of information to create your OpenIDC configuration in your Apache config file (generally within a `VirtualHost` directive) like so:
 
 ```
-#LogLevel auth_openidc:debug
 OIDCProviderMetadataURL https://login.microsoftonline.com/TENANT_ID/v2.0/.well-known/openid-configuration
 OIDCProviderJwksUri https://login.microsoftonline.com/TENANT_ID/discovery/v2.0/keys
 OIDCRedirectURI https://your_apache_server_fqdn/secure/uri
 OIDCCookieDomain your_apache_server_fqdn
+
 OIDCClientID app_id
 OIDCClientSecret app_password
 OIDCCryptoPassphrase some_custom_passphrase
+
 OIDCScope "openid email"
 OIDCResponseType id_token
 OIDCResponseMode form_post
