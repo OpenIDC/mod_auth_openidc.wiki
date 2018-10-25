@@ -6,6 +6,7 @@
 
 ### OpenID Connect, Microsoft Accounts and Azure AD
 - http://geektravelling.blogspot.com/2015/09/getting-openid-connect-microsoft.html
+- The above is not at all useful. If anyone has more information, please list it.
 
 ### Setup OpenID Connect with OpenStack Keystone
 - http://docs.openstack.org/developer/keystone/extensions/openidc.html
