@@ -47,6 +47,21 @@ Providing a value of "0" will refresh the current `access_token`, but only when 
 
 Providing a value greater than "`0`" will not refresh the access token unless more than "`<seconds>`" have elapsed since the last refresh.
 
+#### Refresh Access Token Ahead of Expiry
+
+Since version 2.3.10rc0 mod_auth_openidc supports autonomous access token refresh (optionally) ahead of the access token expiry time by setting `OIDCRefreshAccessTokenBeforeExpiry`. This allows SPAs that (only) call into endpoints served through mod_auth_openidc, to use the session cookie on the calls only and to not care about the access token or its expiry. `OIDCRefreshAccessTokenBeforeExpiry` can be used/set on a per-path basis. The (now always fresh...) access token may be used on propagated requests to backend APIs e.g. by using `RequestHeader set Authorization "Bearer %{OIDC_access_token}e" env=OIDC_access_token` or using the (standard provided) `OIDC_access_token` header.
+
+```
+
+# Specify the minimum time-to-live for the access token stored in the OIDC session.
+# When the access token expiry timestamp (or at tleast the hint given to that) is less than this value,
+# an attempt will be made to refresh the access token using the refresh token grant type with the OP.
+# This only has effect if a refresh token was actually returned from the OP and an "expires_in" hint
+# was returned as part of the authorization response (and subsequent refresh token responses).
+# When not defined no attempt is made to refresh the access token (unless implicitly with OIDCUserInfoRefreshInterval)
+#OIDCRefreshAccessTokenBeforeExpiry <seconds>
+```
+
 ## UserInfo Refresh
 Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
 
