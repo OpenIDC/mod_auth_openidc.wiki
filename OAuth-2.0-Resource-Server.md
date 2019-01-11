@@ -4,8 +4,11 @@ The Resource Server behavior is triggered for a particular path by protecting it
 ```apache
 <Location /api>
   AuthType oauth20
+  Require [ valid-user | claim <value> ]
 </Location>
 ```
+Note you'll need to add a `Require` clause to effectively restrict access. `Require valid-user` will allow access to any Client that presents a valid access token issued by the Authorization Server. Most probably you want to restrict access a bit more based on claims such as `client_id`, `scope` or other information such as roles.
+
 The behavior is controlled with the configuration directives that start with `OIDCOAuth*`, see the section called "OAuth 2.0 Resource Server Settings" in the sample Apache configuration file that comes with the module.
 
 There are two modes for validation of access tokens, remote and local, described below.
