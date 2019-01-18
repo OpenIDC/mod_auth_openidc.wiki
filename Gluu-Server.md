@@ -11,7 +11,7 @@ The following provides a quick start guide for using `mod_auth_openidc` to send 
 
 - A working Gluu Server. [Installation guide](https://gluu.org/docs/ce/installation-guide)
 
-- A separate server with Apache HTTPD running and SSL enabled.
+- A separate server for `mod_auth_openidc` with Apache HTTPD running and SSL enabled.
 
 - All hostnames should be DNS resolvable, or entries should be added in the `/etc/hosts` file on both the web server and Gluu Server.
 
