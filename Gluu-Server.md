@@ -77,7 +77,7 @@ Now run the following commands:
 Configure `mod_auth_openidc` to protect the resource
 
  - `vim -N /etc/apache2/sites-available/default-ssl.conf`
- - Add below part:
+ - Add the following details, substituting your values for placeholders below:
 
 ```
 ....
