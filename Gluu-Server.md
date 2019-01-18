@@ -1,3 +1,5 @@
+# Using mod_auth_openidc with Gluu Server
+
 The Gluu Server is a container distribution of free open source software (FOSS) for identity and access management (IAM). To learn more, read the [official documentation](https://gluu.org/docs/ce). 
 
 ## Overview
