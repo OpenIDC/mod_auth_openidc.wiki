@@ -110,7 +110,7 @@ OIDCCryptoPassphrase something_you_want
  
 ## Test SSO
  
-Hit `https://[rp_hostname]/cgi-bin/printHeaders.cgi` and it should redirect to the Gluu Server for authentication. After successful authentication, a page displaying the "Environment Variables" from should be presented.  
+Hit `https://[rp_hostname]/cgi-bin/printHeaders.cgi` and it should redirect to the Gluu Server for authentication. After successful authentication, a page displaying the RPs "Environment Variables" should be presented.  
 
 ## Support
 Gluu offers VIP and community support via its [support portal](https://support.gluu.org). If you have questions or need help, just register and open an issue. 
