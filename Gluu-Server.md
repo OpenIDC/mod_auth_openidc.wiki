@@ -21,7 +21,10 @@ The following provides a quick start guide for using `mod_auth_openidc` to send 
 
 `apt-get install libjansson4` 
 
-Download and install the `mod_auth_openidc` and `libjose` packages from the [Release Page](https://github.com/zmartzone/mod_auth_openidc/releases). 
+Download and install the `mod_auth_openidc` and `libjose` packages from the [Release Page](https://github.com/zmartzone/mod_auth_openidc/releases) and then run the following commands:
+
+- `a2enmod auth_openidc`    
+- `service apache2 restart`   
 
 ## Add client in Gluu
 In the Gluu Server create an OpenID Connect client with at least the following values:
@@ -69,8 +72,9 @@ print "</BODY></HTML>"
 ```
 Now run the following commands: 
 
- - `chown www-data:www-data /usr/lib/cgi-bin/printHeaders.cgi`
- - `chmod ug+x /usr/lib/cgi-bin/printHeaders.cgi`
+ - `chown www-data:www-data /usr/lib/cgi-bin/printHeaders.cgi`   
+ - `chmod ug+x /usr/lib/cgi-bin/printHeaders.cgi`   
+ - `a2enmod cgid`     
 
 ### Configure Apache VirtualHost
 
