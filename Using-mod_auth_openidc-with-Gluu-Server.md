@@ -3,7 +3,7 @@ The Gluu Server is a container distribution of free open source software (FOSS) 
 ## Overview
 Web Server filters, like `mod_auth_openidc`, are a tried and true approach to achieving single sign-on (SSO) with server-side web applications. The web server filter enforces the presence of a token in an HTTP Request. If no token is present, the Web server may re-direct the person, or return a meaningful code or message to the application. 
 
-The following provides a quick start guide to using `mod_auth_openidc` to send users to the Gluu Server for sign in. 
+The following provides a quick start guide to using `mod_auth_openidc` to send users to the Gluu Server for sign in. For more detailed information, visit the [official documentation](https://gluu.org/docs/ce/3.1.5/integration/sswebapps/openidc-rp/).
 
 ## Pre-requirements
 
@@ -12,8 +12,6 @@ The following provides a quick start guide to using `mod_auth_openidc` to send u
 - A separate server with Apache HTTPD running and SSL enabled.
 
 - All hostnames should be DNS resolvable, or entries should be added in the `/etc/hosts` file on both the web server and Gluu Server.
-
-For more detailed information about setting up the `mod_auth_openidc` server, visit the official doc.
 
 ## Install mod_auth_openidc 
 
