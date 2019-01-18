@@ -86,8 +86,8 @@ Configure `mod_auth_openidc` to protect the resource
 
 
 OIDCProviderMetadataURL https://[your_gluu_hostname]/.well-known/openid-configuration
-OIDCClientID inum_of_registered_client
-OIDCClientSecret password_used_to_register_client
+OIDCClientID inum_of_your_client
+OIDCClientSecret your_client_secret
 OIDCResponseType code
 OIDCProviderTokenEndpointAuth client_secret_basic
 OIDCSSLValidateServer Off
