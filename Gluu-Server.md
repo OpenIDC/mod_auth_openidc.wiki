@@ -24,7 +24,7 @@ The following provides a quick start guide to using `mod_auth_openidc` to send u
 Download and install the `mod_auth_openidc` and `libjose` packages from the [Release Page](https://github.com/zmartzone/mod_auth_openidc/releases). 
 
 ## Add client in Gluu
-Create a client in the Gluu Server with the following values:
+In the Gluu Server create an OpenID Connect client with at least the following values:
 
 ```
 Client Name: mod_auth_oidc
@@ -40,7 +40,7 @@ Response Types: code
 Grant Types: authorization_code
 ```
 
-[Read the client creation docs](https://gluu.org/docs/ce/3.1.5/admin-guide/openid-connect/#manual-client-registration).
+For more details about creating clients in Gluu, [read the docs](https://gluu.org/docs/ce/3.1.5/admin-guide/openid-connect/#manual-client-registration).
 
 ## Configure mod_auth_openidc
 
