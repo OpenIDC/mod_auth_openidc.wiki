@@ -17,7 +17,7 @@ The following provides a quick start guide to using `mod_auth_openidc` to send u
 
 ## Install mod_auth_openidc 
 
-`mod_auth_openidc` requires on the Ubuntu package `libjansson4`. Install it using the following command:
+`mod_auth_openidc` requires the Ubuntu package `libjansson4`. Install it using the following command:
 
 `apt-get install libjansson4` 
 
