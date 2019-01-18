@@ -85,7 +85,7 @@ Configure `mod_auth_openidc` to protect the resource
                 BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
 
 
-OIDCProviderMetadataURL https://[Gluu_server_hostname]/.well-known/openid-configuration
+OIDCProviderMetadataURL https://[your_gluu_hostname]/.well-known/openid-configuration
 OIDCClientID inum_of_registered_client
 OIDCClientSecret password_used_to_register_client
 OIDCResponseType code
@@ -110,7 +110,7 @@ OIDCCryptoPassphrase something_you_want
  
 ## Test SSO
  
-Hit `https://[RP_hostname]/cgi-bin/printHeaders.cgi` and you should be redirected to the Gluu Server for authentication. After successful authentication, you should see the list of "Environment Variables" from RP aka. Resource Provider.  
+Hit `https://[rp_hostname]/cgi-bin/printHeaders.cgi` and it should redirect to the Gluu Server for authentication. After successful authentication, a page displaying the "Environment Variables" from should be presented.  
 
 ## Support
-Gluu offers community support via its [support portal](https://support.gluu.org). If you have questions or need help, just register and open an issue. 
+Gluu offers VIP and community support via its [support portal](https://support.gluu.org). If you have questions or need help, just register and open an issue. 
