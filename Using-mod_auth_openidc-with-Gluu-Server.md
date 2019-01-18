@@ -42,13 +42,14 @@ Grant Types: authorization_code
 
 [Read the client creation docs](https://gluu.org/docs/ce/3.1.5/admin-guide/openid-connect/#manual-client-registration).
 
+## Configure mod_auth_openidc
+
 ### Configure CGI script 
 
  - vim -N /usr/lib/cgi-bin/printHeaders.cgi
  - Then paste below code and save: 
 
 ```
-
 #!/usr/bin/python
 
 import os
@@ -66,12 +67,14 @@ for item in k:
 print "</BODY></HTML>"
 
 ```
+Now run the following commands: 
+
  - `chown www-data:www-data /usr/lib/cgi-bin/printHeaders.cgi`
  - `chmod ug+x /usr/lib/cgi-bin/printHeaders.cgi`
 
 ### Configure Apache VirtualHost
 
-We need to configure mod_auth_openidc to proctect our resource
+Configure `mod_auth_openidc` to protect the resource
 
  - `vim -N /etc/apache2/sites-available/default-ssl.conf`
  - Add below part:
@@ -102,6 +105,7 @@ OIDCCryptoPassphrase something_you_want
 ....
 
 ``` 
+
  - Restart apache2 
  
 ## Test SSO
