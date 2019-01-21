@@ -49,7 +49,7 @@ For more details about creating clients in Gluu, [read the docs](https://gluu.or
 
 ### Configure CGI script 
 
- - vim -N /usr/lib/cgi-bin/printHeaders.cgi
+ - `vim -N /usr/lib/cgi-bin/printHeaders.cgi`
  - Then paste below code and save: 
 
 ```
