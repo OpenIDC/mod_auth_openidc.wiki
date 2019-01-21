@@ -46,7 +46,7 @@ Grant Types: authorization_code
 For more details about creating clients in Gluu, [read the docs](https://gluu.org/docs/ce/3.1.5/admin-guide/openid-connect/#manual-client-registration).
 
 ## Configure mod_auth_openidc
-For the purpose of this tutorial, we will secure a simple CGI script with mod_auth_openidc that sends authentication requests to the Gluu Server. Details for setting up the sample CGI script and mod_auth_openidc are below. 
+For the purpose of this tutorial, we will secure a simple CGI script with mod_auth_openidc to send authentication requests to the Gluu Server. Details for setting up the sample CGI script and mod_auth_openidc are below. 
 
 ### Configure CGI script 
 
