@@ -243,3 +243,15 @@ A minimal example that posts error+detail to another webpage:
 </body></html>
 ```
 
+### 20. Why is my ticket closed as invalid?
+
+Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/zmartzone/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/zmartzone/mod_auth_openidc#community-support), the issue tracker is for bugs and feature requests related to mod_auth_openidc, the [mailing list](mod_auth_openidc@googlegroups.com) is for questions and discussions. This means that the issue tracker:
+- is **NOT** for questions in general, this includes questions about configuration, behavior, etc.
+- is **NOT** for questions about your specific setup, environment or operating system package manager
+- is **NOT** for questions about other products or interoperability with those
+- is **NOT** for remarks about how good or bad mod_auth_openidc is
+- is **NOT** remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
+
+If you have concluded that you've found a bug or a valid non-existing feature request, **most probably after confirming this on the e-mail list**, (or you're just really confident, brave or else) you can open an issue following the guidelines on how to provide exhaustive information about your setup.
+
+Anything else will be closed as invalid. 
