@@ -1,8 +1,8 @@
-# Azure OAuth2.0/OpenID with mod_auth_openidc
+# Azure OAuth 2.0/OpenID Connect with mod_auth_openidc
 
 Authenticating against your Azure AD is fairly straight-forward, but requires that you know a few things. Most of your URLs and other things you'll need can be found by hitting a JSON endpoint that's specific to your Azure AD Directory (**tenant**).
 
-`https://login.microsoftonline.com/TENANT_ID/v2.0/.well-known/openid-configuration`
+`https://sts.windows.net/[TENANT_ID]/.well-known/openid-configuration`
 
 We'll go over how to get the information you need here.
 
@@ -18,29 +18,22 @@ We'll go over how to get the information you need here.
 You use the above pieces of information to create your OpenIDC configuration in your Apache config file (generally within a `VirtualHost` directive) like so:
 
 ```
-OIDCProviderMetadataURL https://login.microsoftonline.com/TENANT_ID/v2.0/.well-known/openid-configuration
-OIDCProviderJwksUri https://login.microsoftonline.com/TENANT_ID/discovery/v2.0/keys
-OIDCRedirectURI https://your_apache_server_fqdn/secure/uri
-OIDCCookieDomain your_apache_server_fqdn
+OIDCProviderMetadataURL https://sts.windows.net/[TENANT_ID]/.well-known/openid-configuration
+OIDCRedirectURI https://[APACHE_FQDN]/secure/redirect_uri
 
-OIDCClientID app_id
-OIDCClientSecret app_password
-OIDCCryptoPassphrase some_custom_passphrase
+OIDCClientID [app_id]
+OIDCClientSecret [app_password]
+OIDCCryptoPassphrase [some_custom_passphrase]
 
 OIDCScope "openid email"
-OIDCResponseType id_token
-OIDCResponseMode form_post
 
-OIDCSessionMaxDuration 0
 OIDCRemoteUserClaim email
-OIDCSessionType client-cookie:persistent
 ```
 
 Then use your config in `Location` or `Directory` directives as follows:
 
 ```
-DocumentRoot "/var/www/html"
-<Directory /var/www/html>
+<Location /secure>
     SSLRequireSSL
     SSLOptions +StdEnvVars
 
@@ -51,10 +44,5 @@ DocumentRoot "/var/www/html"
     AllowOverride AuthConfig Limit
     Order allow,deny
     Allow from all
-</Directory>
-
-<Location /secure/uri/>
-    AuthType openid-connect
-    Require valid-user
 </Location>
 ```
