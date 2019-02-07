@@ -5,7 +5,7 @@
 - http://stackoverflow.com/questions/26215409/google-authentication-for-gerrit-and-jenkins/26215410#26215410
 
 ### OpenID Connect, Microsoft Accounts and Azure AD
-- https://github.com/zmartzone/mod_auth_openidc/wiki/Azure-OAuth2.0-and-OpenID
+- https://github.com/zmartzone/mod_auth_openidc/wiki/Azure-OAuth-2.0-and-OpenID-Connect
 - http://geektravelling.blogspot.com/2015/09/getting-openid-connect-microsoft.html
 
 ### Setup OpenID Connect with OpenStack Keystone
