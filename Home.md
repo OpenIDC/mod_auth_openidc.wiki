@@ -250,7 +250,7 @@ Because you neglected, did not read and deliberately deleted the text that showe
 - is **NOT** for questions about your specific setup, environment or operating system package manager
 - is **NOT** for questions about other products or interoperability with those
 - is **NOT** for remarks about how good or bad mod_auth_openidc is
-- is **NOT** remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
+- is **NOT** for remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
 
 If you have concluded that you've found a bug or a valid non-existing feature request, **most probably after confirming this on the e-mail list**, (or perhaps you're just really confident, brave or else) you can open an issue following the guidelines on how to provide exhaustive information about your setup.
 
