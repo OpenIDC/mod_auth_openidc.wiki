@@ -165,6 +165,10 @@ if ($handle = opendir($metadata_dir)) {
     ```
 Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Step-up-Authentication
 
+Since version 2.3.11rc1 one can pass on query parameters from the request to the authorization
+request by adding e.g. "foo=#" which which will dynamically pull in the query parameter value
+from the request query parameter and add it to the authentication request to the OP.
+
 ### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
 Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
