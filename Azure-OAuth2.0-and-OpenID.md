@@ -22,7 +22,7 @@ Save
 This will be used as `OIDCClientSecret`
 
 
-In a browser visit: https://login.microsoftonline.com/`<enter your domain here>`/v2.0/.well-known/openid-configuration
+In a browser visit: `https://login.microsoftonline.com/<enter your domain name here>/v2.0/.well-known/openid-configuration`
 
 The page will show how that domain name is translated to a GUID.
 
