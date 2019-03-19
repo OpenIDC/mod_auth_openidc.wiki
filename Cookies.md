@@ -42,6 +42,8 @@ Since version 2.3.8 mod_auth_openidc limits the number of state cookies - i.e. t
 
 Since version 2.3.10.1 mod_auth_openidc can also be configured to delete the oldest state cookie when overrunning the `OIDCStateMaxNumberOfCookies` limit by adding `true` after the size value e.g. `OIDCStateMaxNumberOfCookies 5 true`
 
+*Notice that the last option does not really fix anything (because the underlying problem lies within the application itself), it just implements a different type of erroneous situation handling: instead of aborting because the number of cookies gets too large, the browser will now get into a - possible endless - loop, depending on *what* triggers the unauthenticated requests...*
+
 ### Session Cookie
 The "session" cookie is created after the user returns from the OpenID Connect provider with a successful authentication response (note that the state cookie is deleted at the same time). The name of the session cookie can be configured with the `OIDCCookie` primitive, the default is `mod_auth_openidc_session`.
 
