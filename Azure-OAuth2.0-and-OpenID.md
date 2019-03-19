@@ -5,15 +5,16 @@ App registrations
 + New application registration
 
 Type: Web app / API
+Sign-on URL: ( This will be the first reply to url Azure will use to redirect back to your app )
 
 Hit button "Create"
 
 Application ID will be used as `OIDCClientID`
 
 
-Settings
+## Settings
 
-Keys
+### Keys
 
 Save
 
@@ -21,6 +22,11 @@ Save
 
 This will be used as `OIDCClientSecret`
 
+### Reply Url
+
+Add any other valid reply url
+
+## Translate names to GUIDs
 
 In a browser visit: `https://login.microsoftonline.com/<enter your domain name here>/v2.0/.well-known/openid-configuration`
 
