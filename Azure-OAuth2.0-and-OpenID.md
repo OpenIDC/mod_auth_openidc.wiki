@@ -1,0 +1,35 @@
+Login to https://aad.portal.azure.com
+
+App registrations
+
++ New application registration
+
+Type: Web app / API
+
+Hit button "Create"
+
+Application ID will be used as `OIDCClientID`
+
+
+Settings
+
+Keys
+
+Save
+
+*** Copy that key *** You will never see it again !!!
+
+This will be used as `OIDCClientSecret`
+
+
+In a browser visit: https://login.microsoftonline.com/`<enter your domain here>`/v2.0/.well-known/openid-configuration
+
+The page will show how that domain name is translated to a GUID.
+
+`OIDCProviderMetadataURL https://login.microsoftonline.com/<GUID>/v2.0/.well-known/openid-configuration`
+
+`OIDCProviderJwksUri https://login.microsoftonline.com/<GUID>/discovery/v2.0/keys`
+
+
+
+
