@@ -1,3 +1,7 @@
+# Authentication
+
+## Create new Application
+
 Login to https://aad.portal.azure.com
 
 App registrations
@@ -36,6 +40,10 @@ The page will show how that domain name is translated to a GUID.
 
 `OIDCProviderJwksUri https://login.microsoftonline.com/<GUID>/discovery/v2.0/keys`
 
+# Authorization
 
+## Customizing claims
+
+You may be able to customize claims returned by Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping
 
 
