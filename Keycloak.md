@@ -40,5 +40,19 @@ To add these claims to the user info endpoint, edit the mappings in the Client S
 This results in userinfo returning:
 
 ```
-{"sub":"e87ee895-e345-431e-8c94-2197655fc9d5","roles":["realm_role_1","realm_role_2","offline_access","uma_authorization"],"email_verified":false,"name":"Joe Blogs","preferred_username":"joe","given_name":"Joe","family_name":"Blogs","email":"joe@github.com"}
+{
+  "email": "joe@github.com",
+  "email_verified": false,
+  "family_name": "Blogs",
+  "given_name": "Joe",
+  "name": "Joe Blogs",
+  "preferred_username": "joe",
+  "roles": [
+    "realm_role_1",
+    "realm_role_2",
+    "offline_access",
+    "uma_authorization"
+  ],
+  "sub": "e87ee895-e345-431e-8c94-2197655fc9d5"
+}
 ```
