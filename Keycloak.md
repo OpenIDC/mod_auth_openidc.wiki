@@ -29,7 +29,7 @@ Single Sign On (SSO) works. Just duplicate your config in multiple `VirtualHost`
 
 To leverage `realm_access` or other roles defined in Keycloak, make sure that Keycloak returns those claims from the user info endpoint rather than associating them with the access token (or even putting them in the ID token). To make sure that role information is accurate and up-to-date you can use `OIDCUserInfoRefreshInterval`.
 
-To add these claims to the user info endpoint, edit the mappings in the Client Scopes settings of the realm, or in the mappers settings of individual clients in the realm. An example mapping for the realm access is roles is:
+To add these claims to the user info endpoint, edit the mappings in the Client Scopes settings of the realm, or in the mappers settings of individual clients in the realm. An example mapping for the realm access roles is:
 * name: roles
 * mapper type: user realm role
 * multivalued: on
