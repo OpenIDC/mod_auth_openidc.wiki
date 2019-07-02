@@ -4,12 +4,12 @@ Frequently Asked Questions
 ### 1. How do I configure **mod_auth_openidc**?
 
 Take a look at the (simple) examples in the `README.md` first:  
-https://github.com/pingidentity/mod_auth_openidc/blob/master/README.md  
+https://github.com/zmartzone/mod_auth_openidc/blob/master/README.md  
 For an exhaustive overview of all configuration options, see:  
-https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf
+https://github.com/zmartzone/mod_auth_openidc/blob/master/auth_openidc.conf
 
 Here are some walkthrough articles on the web for a configuration against Google:  
-https://github.com/pingidentity/mod_auth_openidc/wiki/Useful-Links
+https://github.com/zmartzone/mod_auth_openidc/wiki/Useful-Links
 
 ### 2. After authentication with my Provider there's an error on return.
 
@@ -17,11 +17,11 @@ This is usually a problem with the Cookie settings. Make sure that your `OIDCRed
 
 ### 3. What about sessions and caching?
 
-See: https://github.com/pingidentity/mod_auth_openidc/wiki/Caching
+See: https://github.com/zmartzone/mod_auth_openidc/wiki/Caching
 
 ### 4. How can I use the Access Token and Refresh Tokens?
 
-See: https://github.com/pingidentity/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
+See: https://github.com/zmartzone/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
 
 ### 5. How can I get more claims from the OpenID Connect Provider?
 
@@ -54,7 +54,7 @@ You can kill the session from your application by redirecting the user to the `O
 ```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
-If the OP supports [Session Management](https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the Provider for logout as well. 
+If the OP supports [Session Management](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management) then the user will be redirected to the Provider for logout as well. 
 
 If the OP supports [Front Channel Logout](http://openid.net/specs/openid-connect-session-1_0.html#OpenID.FrontChannel) **mod_auth_openidc** can respond to Logout request initiated by the Provider. In that case the `frontchannel_logout_uri` for the **mod_auth_openidc** Client should have been set to `<OIDCRedirectURI>?logout=get`.
 
@@ -76,7 +76,7 @@ Here's a minimal PHP sample application:
 
 ### 11. Where can I get binary packages?
 
-You can download binary .deb packages for the latest release for Debian/Ubuntu, CentOS/Redhat and Windows from the Github [Releases](https://github.com/pingidentity/mod_auth_openidc/releases) pages.
+You can download binary .deb packages for the latest release for Debian/Ubuntu, CentOS/Redhat and Windows from the Github [Releases](https://github.com/zmartzone/mod_auth_openidc/releases) pages.
 
 **mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
 
@@ -163,7 +163,7 @@ if ($handle = opendir($metadata_dir)) {
     ```apache
     OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
     ```
-Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Step-up-Authentication
+Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Step-up-Authentication
 
 Since version 2.3.11rc1 one can pass on query parameters from the request to the authorization
 request by adding e.g. "foo=#" which which will dynamically pull in the query parameter value
@@ -171,11 +171,11 @@ from the request query parameter and add it to the authentication request to the
 
 ### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
-Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/pingidentity/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
+Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/zmartzone/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
 
 ### 15. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
-Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/pingidentity/mod_auth_openidc/wiki/Session-Management.
+Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management.
 
 ### 16. What does a minimal Apache configuration file look like?
 ```apache
@@ -225,11 +225,11 @@ You might need to explicitly configure Apache to use these in your vhost configu
 SetEnv https_proxy "http://proxy.example.com"
 ```
 
-You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/pingidentity/mod_auth_openidc/blob/master/auth_openidc.conf#L651
+You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/zmartzone/mod_auth_openidc/blob/master/auth_openidc.conf#L651
 
 ### 18. How do the `state` and `session` cookies work?
 
-See: https://github.com/pingidentity/mod_auth_openidc/wiki/Cookies
+See: https://github.com/zmartzone/mod_auth_openidc/wiki/Cookies
 
 ### 19. How do I customize the user-facing error pages?
 
