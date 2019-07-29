@@ -8,7 +8,7 @@ That solutions has a number of drawbacks (described [here](https://hanszandbelt.
 
 *Available since version 2.2.0*
 
-For Single Page Applications (SPAs) and other Clients that require access to the `access_token` or other information related to an authenticated user session, **mod_auth_openidc** has the ability to return "session info" to the caller when a valid session cookie is presented on an HTTP request to the following endpoint:
+For Single Page Applications (SPAs) and other Clients that require access to the `access_token` or other information related to an authenticated user session, **mod_auth_openidc** has the ability to return "session info" to the caller when a valid session cookie is presented on a HTTP request to the following endpoint:
 
 ```
 <redirect_uri>?info=json
@@ -84,14 +84,14 @@ A secure configuration would be:
 ````
 Where the first `Require` directive restricts the (Javascript) OAuth 2.0 Client having access to this path and the second `Require` directive ensures that browsers have to present a session cookie issued by this Relying Party instance of mod_auth_openidc.
 
-Note that just including `Require valid-user` for the latter would defeat the first `Require`. Hence you must identify sessions more specifically based on the claims in the `id_token` or obtained from the UserInfo endpoint. In multi-provider setups you may need to add multiple `Require claim aud:xxx" directives since typically different `client_id`'s would be used with different Providers. Alternatively you can base it on a claim that is issued by all Providers but is NOT part of Access Tokens issued to other Clients than your SPA's Javascript client.
+Note that just including `Require valid-user` for the latter would defeat the first `Require`. Hence you must identify sessions more specifically based on the claims in the `id_token` or obtained from the UserInfo endpoint. In multi-provider setups you may need to add multiple `Require claim aud:xxx` directives since typically different `client_id`'s would be used with different Providers. Alternatively you can base it on a claim that is issued by all Providers but is NOT part of Access Tokens issued to other Clients than your SPA's Javascript client.
 
 _**Caveat:** Also note that due to the nature of the "mixed mode" you should take care that overlapping claims in the `id_token/userinfo` and the `access_token` have the same semantics!_
 
 ## Advanced
 
 #### Session Info Authorization
-By default all Clients presenting an valid session cookie will receive the information configured in `OIDCInfoHook`. Further refinement of that can be done by using `Require` directives on the hook itself, i.e. the `OIDCRedirectURI`, e.g. restricting it to the module's Client identifier for a specific Provider when multiple Providers are used:
+By default all Clients presenting a valid session cookie will receive the information configured in `OIDCInfoHook`. Further refinement of that can be done by using `Require` directives on the hook itself, i.e. the `OIDCRedirectURI`, e.g. restricting it to the module's Client identifier for a specific Provider when multiple Providers are used:
 
 ```apache
 <Location /redirect_uri>
