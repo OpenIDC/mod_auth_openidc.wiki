@@ -160,6 +160,13 @@ Entries that can be included in the `.conf` file are:
 
     Indicates whether an issuer specific redirect URI will be used to mitigate the IDP mixup attack; see https://github.com/pingidentity/mod_auth_openidc/issues/291; when enabled, a query parameter "iss" will be added dynamically to the redirect URI with the value of the url-encoded issuer identifier (boolean) [since version 2.3.2rc6).
 
+* `keys`
+
+    (only in multi-provider setups, since version 2.4.0)
+
+    A set of JWKs that is used to sign, encrypt and decrypt tokens exchanged with the OpenID Connect Provider. See [RFC 7517](https://tools.ietf.org/html/rfc7517#appendix-A.1) for syntax and examples.
+
+
 ## Sample
 
 Below is sample client metadata for issuer `https://localhost:9031`, so the *mod_auth_openidc*
