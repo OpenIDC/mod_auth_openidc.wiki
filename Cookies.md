@@ -3,6 +3,7 @@
 - **protect Javascript paths with `OIDCUnAuthAction 401`** _(really, no really...)_ or, if it is not possible to make a split between HTML and Javascript paths
 - provide a `X-Requested-With: XMLHttpRequest` header in the Javascript call
 - provide an `Accept: application/json` header in the Javascript call
+- set `OIDCStateMaxNumberOfCookies 7 true` so the oldest state cookie is deleted
 - don't use `OIDCSessionType client-cookie` on versions older than 2.0.0 or minimize the number of claims obtained from the provider
 
 ## Overview
