@@ -1,5 +1,5 @@
 ### Quickstart Workflow using Google Accounts
-- http://www.boxever.com/using-google-apps-openid-connect-with-apache
+- https://web.archive.org/web/20150310073203/http://www.boxever.com/using-google-apps-openid-connect-with-apache
 - http://cloudavail.com/2014/06/07/apache-auth-oidc-google-apps-2/
 - https://github.com/brownplt/admiral-edu/tree/master/server
 - http://stackoverflow.com/questions/26215409/google-authentication-for-gerrit-and-jenkins/26215410#26215410
