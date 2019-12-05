@@ -9,3 +9,40 @@ Note:
   - Session Management refresh with per-path authn request params & scopes is not possible (yet)
   - Apache 2.4 does the authorization-based redirect with a HTML page with a meta refresh tag;   
     depending on your Apache version/environment you may need to set `ErrorDocument 401 " "`
+
+Sample configuration using `acr_values` and the `acr` claim:
+```apache
+<Location /user>
+  AuthType openid-connect
+  Require claim acr:1factor
+  Require claim acr:2factor
+  Require valid-user
+</Location>
+
+<Location /admin>
+  AuthType openid-connect
+  Require claim acr:2factor
+  OIDCUnAutzAction auth
+  OIDCPathAuthRequestParams acr_values=2factor
+  Require valid-user
+</Location>
+```
+
+Sample using `scope`:
+
+```apache
+<Location /user>
+  AuthType openid-connect
+  Require claim scope:1factor
+  Require claim scope:2factor
+  Require valid-user
+</Location>
+
+<Location /admin>
+  AuthType openid-connect
+  Require claim scope:2factor
+  OIDCUnAutzAction auth
+  OIDCPathScope 2factor
+  Require valid-user
+</Location>
+```
