@@ -48,7 +48,7 @@ Yes, you may have to fiddle (or not) with the module loading order but it will w
 
 ### 9. How do I logout users?
 
-You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the (URL-encoded) URL where the user will be redirected to after the session has been killed. For example, a logout link on the protected HTML page could look like:
+You can kill the session from your application by redirecting the user to the `OIDCRedirectURI` with a parameter named `logout`. The value of that parameter contains the (URL-encoded) URL where the user will be redirected to after the session has been killed. In case of a front channel logout the browser is redirected to the end_session_endpoint of the OP with the post_logout_redirect_uri being set to the given URI. For example, a logout link on the protected HTML page could look like:
 ```html
 <a href="/protected/redirect_uri?logout=https%3A%2F%2Flocalhost%2Floggedout.html">Logout</a>
 ```
