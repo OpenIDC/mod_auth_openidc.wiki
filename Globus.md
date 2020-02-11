@@ -16,6 +16,9 @@ OIDCScope                "openid email profile"
 # maps the prefered_username claim to the REMOTE_USER environment variable
 OIDCRemoteUserClaim      preferred_username
 
+# Following line is needed for mod_oauth_openidc version >=2.4
+OIDCProviderTokenEndpointAuth client_secret_post
+
 # Specify the part of your server space that will require the user to login
 <Location /protected>
    AuthType openid-connect
