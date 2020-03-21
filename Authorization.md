@@ -62,6 +62,18 @@ Support for complex authorization expressions that combine several claims in one
 Require claims_expr '.aud == "ac_oic_client" and (.scope | index("profile") != null)'
 ```
 
+##### Expressions in Require statements
+
+(Since version 2.4.2) Expressions in Require statements allows for creating e.g. a simple dynamic proxy where the request path dictates what backend a request is proxied to, and also dictates the role the user requires to access that backend. For example:
+```Apache
+  ProxyPassMatch "^/(.*)-backend/(.*)$" "https://$1/$2"
+  <LocationMatch "^/(?<backend>.*)-backend/">
+    Require claim "roles:%{env:MATCH_BACKEND}"
+    AuthType openid-connect
+  </LocationMatch>
+```
+With this configuration, if someone sends a request to https://myproxy/foo-backend/bar/baz then the request will be proxied to https://foo/bar/baz if and only if the authenticated user has the foo role. Instead of needing to make a block for each backend defined like this, it is useful to have a generic way to do it. This also alleviates the need to reload the Apache2 config when a new backend is brought up, which is very useful if backends are spun up and down somewhat rapidly.
+
 ### 2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
 
