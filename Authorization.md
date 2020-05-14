@@ -55,6 +55,27 @@ Require claim "claims.name~\w+ Jones$"
 Require claim claims.address.region:CA
 ```
 
+##### Claims as nested Array
+
+Suppose the following claims.
+
+```json
+{  "realm_access": 
+  {
+    "roles": [
+      "offline_access",
+      "uma_authorization",
+    ]
+  }
+}
+```
+
+You can match a claim in a nested Array/List with the ":" as in:
+
+```apache
+Require claim realm_access.roles:uma_authorization
+```
+
 ##### Complex Expressions
 
 Support for complex authorization expressions that combine several claims in one expression is available since version 2.3.0 but only when compiled from source. [JQ](https://stedolan.github.io/jq/)-based claims expression matching can be compiled in when compiled from source with `--with-jq=<dir>` where `<dir>` points to a `libjq` installation directory. Expressions can then be defined with `Require claims_expr <expression>`, e.g.:
