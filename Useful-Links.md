@@ -28,7 +28,7 @@
 - http://126kr.com/article/5ermbo4ofp1
 
 ### Build/install on Mac OS X with Homebrew
-- http://lifewithcode.blogspot.nl/2016/10/securing-apache-on-osx-using.html
+- https://lifewithcode.blogspot.com/2016/10/securing-apache-on-osx-using.html
 
 ### Using mod_auth_openidc with CA SSO / SiteMinder
 - https://communities.ca.com/docs/DOC-231177118-ca-sso-openid-connect-provider-with-apache-openid-client
