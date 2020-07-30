@@ -30,6 +30,13 @@ The cookie path and cookie domain settings are shared between the "state" and "s
     # application. When not defined the default is the server name.
     #OIDCCookieDomain <cookie-domain>
 
+#### SameSite
+The default `SameSite=None` cookie appendix on `Set-Cookie` response headers (configured by `OIDCCookieSameSite`) can be overridden using an environment variable as in:
+```
+SetEnvIf User-Agent ".*IOS.*" OIDC_SET_COOKIE_APPEND=;
+```
+(since version 2.4.1)
+
 ### State Cookie
 The "state" cookie is created when the user is redirected away to the OpenID Connect Provider for authentication and is used to correlate (possibly parallel) outgoing authentication requests and incoming authentication responses. It is a cookie with unique name (prefixed with a constant `mod_auth_openidc_state_`) that is tied to the `state` parameter that is sent in the authentication request. It is deleted when the user returns to the Apache server with an authentication response (indicating either success or failure). It is (should be) short-lived and its lifetime can be configured with the `OIDCStateTimeout` configuration primitive for which the default is 5 minutes. This timeout effectively denotes how much time the user is given to authenticate, i.e. the interval between initialing a login request and actually logging in and returning with an(y) authentication response.
 
