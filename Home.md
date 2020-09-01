@@ -76,7 +76,7 @@ Here's a minimal PHP sample application:
 
 ### 11. Where can I get binary packages?
 
-You can download binary .deb packages for the latest release for Debian/Ubuntu, CentOS/Redhat and Windows from the Github [Releases](https://github.com/zmartzone/mod_auth_openidc/releases) pages.
+You can download pre-built binary packages for common recent releases of Debian/Ubuntu and CentOS/Redhat from the Github [Releases](https://github.com/zmartzone/mod_auth_openidc/releases) pages.
 
 **mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
 
