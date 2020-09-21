@@ -4,16 +4,17 @@
 
 *Once you have configured the SAP-CDC as an OpenID Provider you can use mod_auth_openidc as an OpenID Connect Relying Party as described hereafter.*
 
-Create an `RP` type "client" under your SAP-CDC site's `Open Id Connect Provider` configuration there are [instructions here](https://developers.gigya.com/display/GD/OpenID+Provider+Setup#OpenIDProviderSetup-RegisteraRelyingParty(RP)).  Make a note of:  
+Create an `RP` type "client" under your SAP-CDC site's `Open Id Connect Provider` configuration there are [instructions here](https://developers.gigya.com/display/GD/OpenID+Provider+Setup#OpenIDProviderSetup-RegisteraRelyingParty(RP)).  Make a note of your site: 
 
-* Your site's API Key 
+* Data center (eu1, us1, etc)
+* API Key 
 * ClientID 
 * Client Secret 
 
 include them in your configuration as follows:
 
 ```
-	OIDCProviderMetadataURL https://fidm.eu1.gigya.com/oidc/op/v1.0/{yourAPIKey}/.well-known/openid-configuration
+	OIDCProviderMetadataURL https://fidm.{yourDataCenter}.gigya.com/oidc/op/v1.0/{yourAPIKey}/.well-known/openid-configuration
 	OIDCRedirectURI https://myserver.example.not/oauth2callback
 	OIDCCryptoPassphrase 0123456789
 	OIDCClientID {yourClientID}
