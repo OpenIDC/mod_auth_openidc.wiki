@@ -2,7 +2,9 @@
 
 The canonical solution for using OpenID Connect with Single Page Applications (SPAs) is to use the Implicit grant type and have an `access_token` and an `id_token` delivered to the SPA in the hash fragment of a URL (i.e. the Redirect URI). The SPA will then use the `access_token` to access resources protected by `mod_auth_openidc` configured as an [OAuth 2.0 Resource Server](https://github.com/pingidentity/mod_auth_openidc/wiki/OAuth-2.0-Resource-Server)
 
-That solutions has a number of drawbacks (described [here](https://hanszandbelt.wordpress.com/2017/02/24/openid-connect-for-single-page-applications/)) which is why `mod_auth_openidc` offers an alternative and arguably more secure way of handling OpenID Connect for Single Page Applications, described below.
+However, the Implicit Grant type has been deprecated in recent [OAuth 2.0 best practices](https://oauth.net/2/grant-types/implicit/) and security guidelines.
+
+It has a number of drawbacks (described [here](https://hanszandbelt.wordpress.com/2017/02/24/openid-connect-for-single-page-applications/)) which is why `mod_auth_openidc` offers an alternative and arguably more secure way of handling OpenID Connect for Single Page Applications, described below.
 
 # Session Info
 
