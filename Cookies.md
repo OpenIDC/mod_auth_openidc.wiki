@@ -62,19 +62,19 @@ Multiple state cookies can be created in the same browser when multiple (unauthe
 
 For example, in the case where a user hits the login page 10x in different browser tabs but never actually logs in. This can lead to an HTTP header size overflow and often occurs for Single Page Applications that automatically refresh pages when not (yet) authenticated. When dealing with an SPA, the first counter measure would be to use `OIDCUnAuthAction 401` on those paths that are only ever accessed through XHR requests (which would never be able to complete a login flow anyhow).
 
-Recent versions of **mod_auth_openidc** implement an auto-detection algorithm so that non-browser requests are automatically responded to with a 401 without redirecting them to a Provider and creating a state cookie. Them module will look for a header with the name `X-Requested-With` and when that is present it will return a HTTP 401 response instead of creating a state cookie and redirecting the Javascript client to the OpenID Connect Provider (which will not terminate); the `X-Requested-With` header is set by default by JQuery; if your Javascript code doesn't set it, you can add it manually as described in: http://stackoverflow.com/questions/12533435/xmlhttprequest-not-adding-header-x-requested-with-xmlhttprequest
+Recent versions of **mod_auth_openidc** implement an auto-detection algorithm so that non-browser requests are automatically responded to with a 401 without redirecting them to a Provider and creating a state cookie. The module will look for a header with the name `X-Requested-With` and when that is present it will return a HTTP 401 response instead of creating a state cookie and redirecting the Javascript client to the OpenID Connect Provider (which will not terminate); the `X-Requested-With` header is set by default by JQuery; if your Javascript code doesn't set it, you can add it manually as described in: http://stackoverflow.com/questions/12533435/xmlhttprequest-not-adding-header-x-requested-with-xmlhttprequest
 
 Since version 2.1.6 the `X-Requested-With` header will need to have the specific value `XMLHttpRequest` to trigger the 401 behavior.
 
-Since version 2.3.8 the `Accept` header is also inspected for content types that are not HTML c.q. if it finds a value that has only `application/json` in it, it will assume it is a non-browser request and will return HTTP 401 by default.
+Since version 2.3.8 the `Accept` header is also inspected for content types that are not HTML i.e. if it finds a value that has only `application/json` in it, it will assume it is a non-browser request and will return HTTP 401 by default.
 
 Since version 2.3.8 mod_auth_openidc limits the number of state cookies - i.e. the number of outstanding authentication request - to 7 by default, controlled by the `OIDCStateMaxNumberOfCookies` setting.
 
-Since version 2.4.4 mod_auth_openidc allows more flexibility and control over the action to be taken upon unauthenticated requests by adding an (optional) expression parameter to the `OIDCUnAuthAction` primitive that specifies a matching filter for clients. See: https://github.com/zmartzone/mod_auth_openidc/blob/265132297d6ac1ab3489b0c0ecbcd80be732937a/auth_openidc.conf#L761-L793
+Since version 2.4.4 mod_auth_openidc allows more flexibility and control over the action to be taken upon unauthenticated requests by adding an (optional) expression parameter to the `OIDCUnAuthAction` primitive that specifies a matching filter for clients. See: https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.4/auth_openidc.conf#L771-L793
 
 **Fixes**
 
-- Protect Javascript/XML Request/non-browser paths with `OIDCUnAuthAction 401` instead of redirecting users away to the OpenID Connect provider with the default `OIDCUnAuthAction auth`.
+- Configure Javascript/XML Request/XHR/non-browser paths with `OIDCUnAuthAction 401` instead of redirecting users away to the OpenID Connect provider with the default `OIDCUnAuthAction auth`.
 
 - Since version 2.3.10.1 mod_auth_openidc can also be configured to delete the oldest state cookie when overrunning the `OIDCStateMaxNumberOfCookies` limit by adding `true` after the size value e.g. `OIDCStateMaxNumberOfCookies 5 true`
 
