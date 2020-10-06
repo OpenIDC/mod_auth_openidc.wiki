@@ -114,3 +114,10 @@ Or a more advanced example using the Apache 2.4 "\<If\>" primitive to apply fine
   </Else>
 </Location>
 ```
+
+#### Avoid state cookie overload
+
+When an SPA fires off an XHR requests that is unauthenticated - i.e. no session cookie is presented or the associated session has expired - the default action for the module is to send the Client off to the OpenID Connect Provider with a redirect. However, for SPAs this is pointless since such an XHR request can never authenticate to the OP on its own without user interaction (unless an SSO session exists, but that only defers the real problem until the SSO session expires!). Yet a state cookie is created for each such request, and since the caller never returns from the redirect with an authentication response, the state cookie is never cleaned up. This easily leads to an overload of state cookies and at a certain point the browser or server may refuse to process the request because of size overload.
+
+For a detailed description of this problem and solutions, see:
+https://github.com/zmartzone/mod_auth_openidc/wiki/Cookies#state-cookies-are-piling-up
