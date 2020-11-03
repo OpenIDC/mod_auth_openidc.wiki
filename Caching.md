@@ -11,7 +11,8 @@ one of the following options:
    across different memcache servers living on different machines
 3. *Redis*  
    shared across multiple Apache processes and/or servers, with
-   an option for persistency across reboots and upgrades
+   an option for persistency across reboots and upgrades; support for
+   Redis (TLS) Cluster is available under a commercial license
 4. *file storage*  
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
