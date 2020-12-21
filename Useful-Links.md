@@ -48,5 +48,8 @@
 The Next-Generation Administration and Tracking System.
 - https://tmmwiki.com/index.php/Mod_auth_openidc
 
-### NGINX as an OpenID Connect RP with WSO2 Identity Server — Part 1
-- https://medium.com/@technospace/nginx-as-an-openid-connect-rp-with-wso2-identity-server-part-1-b9a63f9bef0a
+### NGINX as an OpenID Connect RP with WSO2 Identity Server
+- Part 1 https://medium.com/@technospace/nginx-as-an-openid-connect-rp-with-wso2-identity-server-part-1-b9a63f9bef0a
+- Part 2 https://medium.com/@technospace/nginx-as-an-openid-connect-rp-with-wso2-identity-server-part-2-492ab6bf5cc9
+
+
