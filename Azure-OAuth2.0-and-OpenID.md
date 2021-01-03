@@ -2,33 +2,49 @@
 
 ## Create new Application
 
-Login to https://aad.portal.azure.com
+Login to https://aad.portal.azure.com (or https://portal.azure.com)
 
 App registrations
 
 + New application registration
 
-Type: Web app / API
-Sign-on URL: ( This will be the first reply to url Azure will use to redirect back to your app )
+* Choose any name that fits for your
+* Choose the account type for your environment
+* Reply URI
+  * Web
+  * The URI must be the OIDCRedirectUri you configure in mod_auth_openidc
 
-Hit button "Create"
+Hit button "Register"
 
-Application ID will be used as `OIDCClientID`
+### Overview
 
+* **Application ID** will be used as `OIDCClientID` in module configuration
+* **Directory (tenant) ID** will be needed for your module configuration 
 
-## Settings
+### Manage > Certificates & secrets
 
-### Keys
++ New Client Secret
 
-Save
+* Enter a description
+* Choose a expiration duration
 
-*** Copy that key *** You will never see it again !!!
+Hit button "Add"
 
-This will be used as `OIDCClientSecret`
+*** Copy that value (key) *** You will never see it again !!!
+This will be used as `OIDCClientSecret` in module configuration later
 
-### Reply Url
+### Manage > Token configuration
 
-Add any other valid reply url
++ Add optional claim
+
+* Token Type: ID
+* Select `upn`
+
+Click button "Add"
+
+* Confirm `Turn on the Microsoft Graph profile permission (required for claims to appear in token).`
+
+Click button "Add"
 
 ## Translate names to GUIDs
 
@@ -44,6 +60,12 @@ The page will show how that domain name is translated to a GUID.
 
 ## Customizing claims
 
-You may be able to customize claims returned by Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping
+You may be able to customize claims returned by Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping to add additional information.
 
+### Example: Adding groups to claims
 
+1. Open app registration created earlier
+2. Go to Manager > Token configuration
+3. + Add groups claims
+4. Select the groups you want to add and select format (Group Id, sAMAccoutName, ...).
+5. Click on "Add" button
