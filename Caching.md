@@ -26,7 +26,6 @@ The following information is cached:
 - validated OAuth 2.0 access tokens
 - JWK sets that have been retrieved from jwk_uri's (to validate ID tokens)
 - resolved OP metadata when using `OIDCProviderMetadataUrl`
-- JWT ID claims (jti) when using OP-init-SSO [draft-bradley-oauth-jwt-encoded-state](https://tools.ietf.org/html/draft-bradley-oauth-jwt-encoded-state)
 - temporary state associated with [Request URI](http://openid.net/specs/openid-connect-core-1_0.html#RequestUriParameter)'s
 
 ## Cache Configuration
