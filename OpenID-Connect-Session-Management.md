@@ -47,3 +47,12 @@ Session Management has been tested against Azure AD after the GA release of Open
 - register a new client under "Applications", of type "Web Application" and enter your **mod_auth_openidc** Redirect URI as the Sign-On URL, the App ID URL, and the Reply URL.
 - copy the generated client_id and generate a new client_secret under "keys" in to the **mod_auth_openidc** config
 - get the OP endpoints from `https://sts.windows.net/<tenantid>/.well-known/openid-configuration`
+
+### Back-channel Logout
+See [spec](https://openid.net/specs/openid-connect-backchannel-1_0.html)
+
+If the OP supports back-channel logout, it will provide a way to specify the back-channel logout URL. This URL can be specified as described above with the addition of a `logout=backchannel` query parameter. For example:
+
+```
+https://www.example.com/protected/redirect_uri?logout=backchannel
+```
