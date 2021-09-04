@@ -256,6 +256,6 @@ Because you neglected, did not read and deliberately deleted the text that showe
 - is **NOT** for remarks about how good or bad mod_auth_openidc is
 - is **NOT** for remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
 
-If you have concluded that you've found a bug or a valid non-existing feature request, **most probably after confirming this on the e-mail list**, (or perhaps you're just really confident, brave or else) you can open an issue following the guidelines on how to provide exhaustive information about your setup.
+If you have concluded that you've found a bug or a valid non-existing feature request, **most probably after confirming this on the [Discussons](https://github.com/zmartzone/mod_auth_openidc/discussions) forum**, (or perhaps you're just really confident, brave or else) you can open an issue following the guidelines on how to provide exhaustive information about your setup.
 
 Anything else will be closed as invalid. 
