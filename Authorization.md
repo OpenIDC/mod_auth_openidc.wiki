@@ -10,7 +10,7 @@ Using the functionality provided by **mod_auth_openidc** you can authorize users
 ```apache
 Require claim <expression>
 ```
-If multiple `Require claim <expression` statements are specified for a single path they will be evaluated as a logical `or`. An example that uses exact matching of a claim value follows below:
+If multiple `Require claim <expression>` statements are specified for a single path they will be evaluated as a logical `or`. An example that uses exact matching of a claim value follows below:
 ```apache
 Require claim sub:joe
 ```
