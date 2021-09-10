@@ -12,7 +12,7 @@ one of the following options:
 3. *Redis*  
    shared across multiple Apache processes and/or servers, with
    an option for persistency across reboots and upgrades  
-   (Note: support for Redis Cluster (TLS) is available under a commercial license)
+   (Note: support for Redis over TLS, Redis Sentinel (TLS) and Redis Cluster (TLS) is available under a commercial license)
 4. *file storage*  
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
