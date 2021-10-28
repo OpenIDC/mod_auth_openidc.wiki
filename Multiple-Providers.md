@@ -199,3 +199,6 @@ may also contain a "login_hint" parameter with the login identifier the user mig
 An additional *mod_auth_openidc* specific parameter named `auth_request_params` may also be passed
 in, see the [Wiki](https://github.com/pingidentity/mod_auth_openidc/wiki#13-how-can-i-add-custom-parameters-to-the-authorization-request)
 for its usage.
+
+## Authorization
+If you need to restrict certain Locations to a single provider and you want to skip the Discovery page for those locations, immediately redirecting the the appropriate Provider, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#3-access-to-different-url-paths-on-a-per-provider-basis
