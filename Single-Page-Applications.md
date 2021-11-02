@@ -1,14 +1,14 @@
 # Implicit Client Profile
 
-The canonical solution for using OpenID Connect with Single Page Applications (SPAs) is to use the Implicit grant type and have an `access_token` and an `id_token` delivered to the SPA in the hash fragment of a URL (i.e. the Redirect URI). The SPA will then use the `access_token` to access resources protected by `mod_auth_openidc` configured as an [OAuth 2.0 Resource Server](https://github.com/pingidentity/mod_auth_openidc/wiki/OAuth-2.0-Resource-Server)
+The (now deprecated) canonical solution for using OpenID Connect with Single Page Applications (SPAs) is to use the Implicit grant type and have an `access_token` and an `id_token` delivered to the SPA in the hash fragment of a URL (i.e. the Redirect URI). The SPA will then use the `access_token` to access resources protected by `mod_auth_openidc` configured as an [OAuth 2.0 Resource Server](https://github.com/pingidentity/mod_auth_openidc/wiki/OAuth-2.0-Resource-Server)
 
 However, the Implicit Grant type has been deprecated in recent [OAuth 2.0 best practices](https://oauth.net/2/grant-types/implicit/) and security guidelines.
 
-It has a number of drawbacks (described [here](https://hanszandbelt.wordpress.com/2017/02/24/openid-connect-for-single-page-applications/)) which is why `mod_auth_openidc` offers an alternative and arguably more secure way of handling OpenID Connect for Single Page Applications, described below.
+It has a number of drawbacks (described [here](https://hanszandbelt.wordpress.com/2017/02/24/openid-connect-for-single-page-applications/)) which is why `mod_auth_openidc` offers an alternative and arguably more secure way of handling OpenID Connect for Single Page Applications, described below. This approach makes the module serve as a secure backend for the SPA, where all OAuth 2.0 protocol handling is done in the backend and the SPA communicates with a backend using a traditional plain session cookie, without requiring any knowledge of OAuth 2.0.
+
+_Update Nov 2021: this approach started in 2017 is nowadays more universally accepted under the name "OAuth 2.0 Backend For Frontend" and expected to be published as a standardize guideline, possibly with standardized protocol interactions and endpoints._
 
 # Session Info
-
-*Available since version 2.2.0*
 
 For Single Page Applications (SPAs) and other Clients that require access to the `access_token` or other information related to an authenticated user session, **mod_auth_openidc** has the ability to return "session info" to the caller when a valid session cookie is presented on a HTTP request to the following endpoint:
 
@@ -68,8 +68,6 @@ Since version 2.3.10rc0 mod_auth_openidc supports autonomous access token refres
 Note that the update frequency of the information returned from the UserInfo endpoint at the OpenID Connect Provider can be configured through the [`OIDCUserInfoRefreshInterval`](https://github.com/pingidentity/mod_auth_openidc/blob/feature/auth_openidc.conf#L682) configuration primitive and that accessing that endpoint may in itself lead to a refresh of the `access_token` and possibly the `refresh_token`.
 
 ## Allowing both OAuth 2.0 and OpenID Connect
-
-*Available since version 2.2.0*
 
 In certain SPA use cases content may be served to browsers (as HTML) and to Javascript clients (as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
 
