@@ -2,13 +2,9 @@
 
 If your state cookies are piling up:
 
-- **protect Javascript paths with `OIDCUnAuthAction 401`** _(really, no really...)_ or, if it is not possible to make a split between HTML and Javascript paths:
-- provide a `X-Requested-With: XMLHttpRequest` or `Accept: application/json` header in the XML HTTP Requests and Javascript calls
-- configure a customized expression/algorithm to `OIDCUnAuthAction` to detect requests that will never complete a full authentication flow such as iframes and images, see: https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.9.4/auth_openidc.conf#L802-L835
-
-and:
-
-- don't use `OIDCSessionType client-cookie` on versions older than 2.0.0 or minimize the number of claims obtained from the provider
+- upgrade to version >= 2.4.10
+- protect Javascript paths with `OIDCUnAuthAction 401`
+- configure a customized expression/algorithm to `OIDCUnAuthAction` to detect requests that will never complete a full authentication flow
 
 ## Overview
 
@@ -17,7 +13,7 @@ and:
 1. a short-lived "state" cookie that correlates the authentication request and response
 2. a long-lived "session" cookie that maintains session state after successful authentication
 
-Both cookies are non-persistent session cookies since version 1.8.8rc4 (in versions before that, the "state" cookie was a persistent cookie with a limited expiry time).
+Both cookies are non-persistent session cookies that will be discarded on a browser restart.
 
 ### Common Settings
 
@@ -39,7 +35,6 @@ The default `SameSite=None` cookie appendix on `Set-Cookie` response headers (co
 ```
 SetEnvIf User-Agent ".*IOS.*" OIDC_SET_COOKIE_APPEND=;
 ```
-(since version 2.4.1)
 
 ### State Cookie
 The "state" cookie is created when the user is redirected away to the OpenID Connect Provider for authentication and is used to correlate (possibly parallel) outgoing authentication requests and incoming authentication responses.
