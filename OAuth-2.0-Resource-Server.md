@@ -1,3 +1,5 @@
+*Note that this functionality is deprecated since version 2.4.0 in favour of using [mod_auth2](https://github.com/zmartzone/mod_oauth2)*
+
 In addition to its OpenID Connect RP capabilities, **mod_auth_openidc** can also function as an OAuth 2.0 Resource Server, validating bearer access tokens sent by OAuth 2.0 clients. This can be used to protect static content, hosted APIs or applications or protected content running behind the Apache server when Apache operates as a reverse proxy in front of origin servers, APIs or applications and as such make those resources OAuth 2.0 enabled. 
 
 The Resource Server behavior is triggered for a particular path by protecting it with:
