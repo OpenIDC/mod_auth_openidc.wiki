@@ -52,6 +52,28 @@ If no port is specified, the default port `11211` will be used. Notice that if y
 ```apache
     OIDCMemCacheServers "memcache-server1 memcache-server2 memcache-server3"
 ```
+
+Since version 2.4.11.4 the following advanced Memcache options are available:
+
+```apache
+# Minimum number of connections to each Memcache server per process. Defaults to
+# OIDCMemCacheConnectionsHMax.
+#OIDCMemCacheConnectionsMin <number>
+
+# All connections above this limit will be closed if they have been idle for
+# more than OIDCMemCacheConnectionsTTL. Defaults to OIDCMemCacheConnectionsHMax.
+#OIDCMemCacheConnectionsSMax <number>
+
+# Maximum number of connections to each Memcache server per process. Defaults to
+# ThreadsPerChild or if mod_http2 is loaded to ThreadsPerChild - 1 + H2MaxWorkers.
+#OIDCMemCacheConnectionsHMax <number>
+
+# Maximum time in seconds a connection to a Memcache server can be idle before
+# being closed. Defaults to 60 seconds.
+# Only for Apache >= 2.4.x: By adding a postfix of ms, the timeout can be also
+# set in milliseconds. Defaults to 60 seconds.
+#OIDCMemCacheConnectionsTTL <seconds>
+```
 #### Redis
 
 For Redis based caching you'll need to point the module to the Redis server that you want to use, as in:
