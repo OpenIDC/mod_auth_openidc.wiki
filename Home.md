@@ -91,7 +91,7 @@ FreeBSD users can use one of the following two options to install mod_auth_openi
 
 ### 12. How can I customize the IDP Discovery (or: initial login) page?
 
-Basically the answer is in the README.md (see `OIDCDiscoveryURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
+Basically the answer is in the README.md (see `OIDCDiscoverURL`). Below is a simple example of a custom static discovery page in plain HTML where metadata for the (2) providers has been preconfigured in `OIDCMetadataDir` and a static deep link target (/protected/index.html) is used:
 
 ```html
 <html><body>
