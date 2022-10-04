@@ -63,7 +63,7 @@ If the OP supports [Session Management](https://github.com/zmartzone/mod_auth_op
 
 If the OP supports [Front Channel Logout](https://openid.net/specs/openid-connect-frontchannel-1_0.html) **mod_auth_openidc** can respond to Logout request initiated by the Provider. In that case the `frontchannel_logout_uri` for the **mod_auth_openidc** Client should be configured to `<OIDCRedirectURI>?logout=get`.
 
-If the OP supports [Back Channel Logout)(https://openid.net/specs/openid-connect-backchannel-1_0.html) the `backchannel_logout_uri` for the **mod_auth_openidc** Client should be configured to `<OIDCRedirectURI>?logout=backchannel`.
+If the OP supports [Back Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) the `backchannel_logout_uri` for the **mod_auth_openidc** Client should be configured to `<OIDCRedirectURI>?logout=backchannel`.
 
 If the OP is PingFederate and the "OpenID Connects Settings" in the "Authorization Server Settings" have been configured with "Track User Sessions for Logout", then the "Logout URIs" for the ***mod_auth_openidc** Client should be set to `<OIDCRedirectURI>?logout=img`.
 
