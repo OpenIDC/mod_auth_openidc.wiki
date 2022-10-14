@@ -38,6 +38,9 @@ Sample using `scope`:
   Require valid-user
 </Location>
 ```
+Limitations:
+
+_**Be aware that using `OIDCUnAuthzAction` will only work when combined with single Require statements, so using `RequireAll`, `RequireAny` and multiple `Require` statements is not supported!**_
 
 Notes:
   - this setup can lead to infinite redirect loops
