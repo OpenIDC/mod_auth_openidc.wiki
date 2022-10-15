@@ -85,6 +85,10 @@ When the port is not specified, the Redis default port `6379` will be used. If y
 ```apache
     OIDCRedisCachePassword <password>
 ```
+Since version 2.4.11.4 the following option is available for setting the username with Redis >= 6 ACLs:
+```apache
+   OIDCRedisCacheUsername <username>
+```
 #### File
 
 For file based caching you'll need to specify the path where the (temporary) files are stored. If it is not specified, the default `/tmp` will be used. You can also specify the cache clean interval, which defines the minimum interval between cache writes that will be used to go through the cache directory and clean expired cache entries. The default for the cache clean interval is 60 seconds.
