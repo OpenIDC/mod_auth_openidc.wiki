@@ -38,7 +38,7 @@ Sample using `scope`:
   Require valid-user
 </Location>
 ```
-Limitations:
+### Limitations:
 
 _**Be aware that using `OIDCUnAuthzAction` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny` and multiple `Require` statements is not supported!**_
 
