@@ -19,17 +19,22 @@ For Single Page Applications (SPAs) and other Clients that require access to the
 The session info is returned as a JSON object and the information returned in that is configurable through `OIDCInfoHook`:
 
 ```apache
-# (Optional)
-# Define the data that will be returned upon calling the info hook (i.e. <redirect_uri>?info=json)
+# Define the data that will be returned upon calling the info hook.
+# The data can be JSON formatted using <redirect_uri>?info=json, or HTML formatted, using <redirect_uri>?info=html.
 #   iat (int)                  : Unix timestamp indicating when this data was created
 #   access_token (string)      : the access token
 #   access_token_expires (int) : the Unix timestamp which is a hint about when the access token will expire (as indicated by the OP)
 #   id_token (object)          : the claims presented in the ID token
 #   userinfo (object)          : the claims resolved from the UserInfo endpoint
 #   refresh_token (string)     : the refresh token (if returned by the OP)
+#   exp (int)                  : the maximum session lifetime (Unix timestamp in seconds)
+#   timeout (int)              : the session inactivity timeout (Unix timestamp in seconds)
+#   remote_user (string)       : the remote user name
 #   session (object)           : (for debugging) mod_auth_openidc specific session data such as "remote user", "session expiry", "session id" and a "state" object
+# Note that when using ProxyPass / you may have to add a proxy exception for the Redirect URI 
+# for this to work, e.g. ProxyPass /redirect_uri !
 # When not defined the session hook will not return any data but a HTTP 404
-OIDCInfoHook [iat|access_token|access_token_expires|id_token|userinfo|refresh_token|session]+
+#OIDCInfoHook [iat|access_token|access_token_expires|id_token|userinfo|refresh_token|exp|timeout|remote_user|session]+
 ```
 
 Calling this hook will also reset the session inactivity timer.
