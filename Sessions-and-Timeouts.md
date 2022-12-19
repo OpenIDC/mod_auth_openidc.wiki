@@ -48,7 +48,7 @@ The Access Token has an associated timeout after which calls using it will fail.
 
 ### 4. Refresh Token Timeout
 
-If a refresh token was returned by the Provider, it is stored as part of the module's session and may be used to obtain new access tokens until it expires, see previous bullet.
+If a refresh token was returned by the Provider, it is stored as part of the module's session and may be used to obtain new access tokens until it expires, see previous bullet. Upon expiry, a new authentication roundtrip will be triggered, a new session will be created and a new refresh token is also obtained.
 
 ## Session Timeout and Forms
 
