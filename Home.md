@@ -15,9 +15,10 @@ https://github.com/zmartzone/mod_auth_openidc/wiki/Useful-Links
 
 This is usually a problem with the Cookie settings. Make sure that your `OIDCRedirectURI` is a path that is protected by **mod_auth_openidc**, also make sure that the target URL that you access matches the `<proto>://<host>/<path>` setting of `OIDCRedirectURI` and (when in use) make sure you align the `OIDCCookiePath` and/or `OIDCCookieDomain` settings with both the `OIDCRedirectURI` and the target application URL as well.
 
-### 3. What about sessions and caching?
+### 3. What about sessions, timeouts and caching?
 
-See: https://github.com/zmartzone/mod_auth_openidc/wiki/Caching
+See: https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts  
+and: https://github.com/zmartzone/mod_auth_openidc/wiki/Caching
 
 ### 4. How can I use the Access Token and Refresh Tokens?
 
