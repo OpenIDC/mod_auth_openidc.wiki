@@ -42,9 +42,13 @@ After successful authentication at the Provider, an ID Token is generated that i
 
 After successful authentication at the Provider, an Access Token is generated that is sent back and stored by the module. Note that the Access Token represents an access grant, it is not a session in itself, nor is related to any session. The access token is used for two purposes:
 - for calling the OpenID Connect UserInfo endpoint to obtain information about the authenticated user that is stored in the session; see [here](https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L154-L160) to (optionally) keep this information up to date during the time that the session lives
-- for passing it to a application that can use it to call (application specific) OAuth 2.0 protected APIs
+- for passing it to a application that can use it to call (application specific) OAuth 2.0 protected APIs, see also [here](https://github.com/zmartzone/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens)
 
-The Access Token has an associated timeout. The Provider may return a hint about the access token expiry, and if it does, that hint is available to applications in the `OIDC_access_token_expires` header.
+The Access Token has an associated timeout after which calls using it will fail. If a refresh token was also returned by the Provider, one can optionally configure the module to obtain a new access token when needed, see https://github.com/zmartzone/mod_auth_openidc/wiki/Single-Page-Applications#refresh-access-token-ahead-of-expiry
+
+### 4. Refresh Token Timeout
+
+If a refresh token was returned by the Provider, it is stored as part of the module's session and may be used to obtain new access tokens until it expires, see previous bullet.
 
 ## Session Timeout and Forms
 
