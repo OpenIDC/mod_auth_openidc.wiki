@@ -6,12 +6,12 @@ Upon return to the Apache server after successful authentication at the Provider
 
 ### 1. mod_auth_openidc session
 
-mod_auth_openidc creates a session for the user that is tracked by a cookie. This session holds information about the user, the OpenID Connect tokens that have been created, session timeouts etc. This information can be stored [client side or server side](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-management-settings#oidcsessiontype-server-cachepersistentclient-cookiepersistent). The session will expire after:
-- the user is inactive for [a specified time](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-management-settings#oidcsessioninactivitytimeout-seconds) (default: 5 minutes), or
-- the [maximum duration of the session](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-management-settings#oidcsessionmaxduration-seconds) has been reached (default: 8 hours), or
+mod_auth_openidc creates a session for the user that is tracked by a cookie. This session holds information about the user, the OpenID Connect tokens that have been created, session timeouts etc. This information can be stored [client side or server side](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management-Settings#session-type). The session will expire after:
+- the user is inactive for [a specified time](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management-Settings#session-inactivity-timeout) (default: 5 minutes), or
+- the [maximum duration of the session](https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management-Settings#session-maximum-duration) has been reached (default: 8 hours), or
 - the user explicitly [logs out](https://github.com/zmartzone/mod_auth_openidc/wiki#9-how-do-i-logout-users)
 
-For more information on how to configure parameters for the mod_auth_openidc session, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Session-management-settings
+For more information on how to configure parameters for the mod_auth_openidc session, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management-Settings
 
 ### 2. Provider Session
 
