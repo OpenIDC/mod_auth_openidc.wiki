@@ -69,8 +69,16 @@ The module's session timeout and behaviour can cause inconvenience for applicati
 ## Single Page Applications
 
 SPAs may call endpoints/APIs in two ways:
-- endpoints protected by mod_auth_openidc i.e. the same instance served the SPA itself, in which case the session cookie is automatically sent with the XHR request
-- endpoints protected by OAuth 2.0 Resource Server functionality
+- endpoints protected by mod_auth_openidc i.e. the same instance served the SPA itself, in which case the session cookie is automatically sent with the XHR request.
 
+  a timeout occurs when the mod_auth_openidc session expires as described [above](https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts/_edit#1-mod_auth_openidc-session) 
+
+- endpoints protected by OAuth 2.0 Resource Server functionality, typically in a different domain or protected by mod_auth_openidc in Resource Server or Mixed mode.
+
+  a timeout occurs when the Access Token expires as described [above](https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts/_edit#3-access-token-timeout), also for a description on now to refresh the Access Token before it expires
+
+_Note that an XHR request can never be used to reliably authenticate the user since there is no user interface that can be presented to the end-user. One should not rely on application/session/SSO cookies as a workaround, nor should one try to authenticate in iframes or in other non-interactive ways, which would defeat the point of trying to get the user to re-authenticate anyhow._
+
+In case a timeout occurs, a 401 is returned to the SPA. This behaviour can be configured with [`OIDCUnAuthAction`](https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L840-L886). Upon receiving the 401, the SPA should reload the application by refreshing the parent window, after which an authentication roundtrip will occur and a new session with new tokens is created.
 
 https://github.com/zmartzone/mod_auth_openidc/wiki/Single-Page-Applications
