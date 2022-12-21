@@ -81,4 +81,4 @@ _Note that an XHR request can never be used to reliably authenticate the user si
 
 In case a timeout occurs, a 401 is returned to the SPA. This behaviour can be configured with [`OIDCUnAuthAction`](https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L840-L886). Upon receiving the 401, the SPA should reload the application by refreshing the parent window, after which an authentication roundtrip will occur and a new session with new tokens is created.
 
-https://github.com/zmartzone/mod_auth_openidc/wiki/Single-Page-Applications
+See also: https://github.com/zmartzone/mod_auth_openidc/wiki/Single-Page-Applications
