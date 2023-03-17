@@ -123,6 +123,8 @@ OIDCSessionType server-cache[:persistent]|client-cookie[:persistent]
 OIDCSessionCookieChunkSize 4000
 ```
 ## Session Revocation
+*Available since version 2.4.11*
+
 To revoke a user session from an external application (without sending the user's browser through a logout flow) one can call the `<redirect_uri>` handler with the session identifier of the session that needs to be terminated as follows:
 ```
 <redirect_uri>?revoke_session=<uuid>
