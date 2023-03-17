@@ -122,3 +122,9 @@ OIDCSessionType server-cache[:persistent]|client-cookie[:persistent]
 # When not defined the default chunk size is 4000 bytes
 OIDCSessionCookieChunkSize 4000
 ```
+## Session Revocation
+To revoke a user session from an external application (without sending the user's browser through a logout flow) one can call the `<redirect_uri>` handler with the session identifier of the session that needs to be terminated as follows:
+```
+<redirect_uri>?revoke_session=<uuid>
+```
+Note that this only works for server side cached session i.e. `OIDCSessionType server-cache` (`shm`, `memcache`, `redis`, `file`)
