@@ -79,6 +79,7 @@ OIDCClientID [app_id]
 OIDCClientSecret [app_password]
 OIDCCryptoPassphrase [some_custom_passphrase]
 
+OIDCScope "openid profile"
 OIDCRemoteUserClaim upn
 ```
 
