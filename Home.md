@@ -175,7 +175,11 @@ Since version 2.3.0 there is also an option to add custom parameters to the auth
 
 Since version 2.3.11rc1 one can pass on query parameters from the request to the authorization
 request by adding e.g. "foo=#" which which will dynamically pull in the query parameter value
-from the request query parameter and add it to the authentication request to the OP.
+from the request query parameter and add it to the authentication request to the OP, as in:
+
+    ```apache
+    OIDCAuthRequestParams "login_hint=#&kc_action=#"
+    ```
 
 ### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
