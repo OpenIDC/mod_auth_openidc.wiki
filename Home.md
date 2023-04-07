@@ -245,7 +245,10 @@ See: https://github.com/zmartzone/mod_auth_openidc/wiki/Cookies
 
 ### 19. How do I customize the user-facing error pages?
 
-You can use the `OIDCHTMLErrorTemplate` configuration directive to do that. The template must be prepared to take two strings, an error title and a more detailed error description, both HTML encoded values, in that order and referenced by (C-style) `"%s"`, e.g.
+Note: since 2.4.14rc0 you use standard Apache ErrorDocument directives (https://httpd.apache.org/docs/2.4/custom-error.html) to handle the errors that come in as environment variables, see:
+https://github.com/OpenIDC/mod_auth_openidc/blob/996cc085bad8329a4d44d2eaf4c9cd1c6e2a1f42/ChangeLog#L1-L4
+
+On older versions you can use the `OIDCHTMLErrorTemplate` configuration directive to do that. The template must be prepared to take two strings, an error title and a more detailed error description, both HTML encoded values, in that order and referenced by (C-style) `"%s"`, e.g.
 ```
 <p>Message:%s</p><p>Description:%s</p>
 ```
