@@ -40,7 +40,7 @@ Sample using `scope`:
 ```
 ### Limitations
 
-_**Be aware that using `OIDCUnAuthzAction` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny` and multiple `Require` statements is not supported! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions**_
+_**Be aware that using `OIDCUnAuthzAction` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny` and multiple `Require` statements is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions**_
 
 Notes:
   - this setup can lead to infinite redirect loops
