@@ -10,6 +10,8 @@ Authenticating against your Azure AD is fairly straight-forward, but requires th
 Most of your URLs and other things you'll need can be found by hitting a JSON endpoint that's specific to your Azure AD Directory (**tenant**):
 `https://sts.windows.net/[TENANT_GUID]/.well-known/openid-configuration`
 
+*Edit: it seems there's also (more recent?, or for other subscriptions?) you'd need `https://login.microsoftonline.com/[TENANT_BUID]/v2.0/.well-known/openid-configuration`*
+
 We'll go over how to get the information you need here.
 
 1. Your `tenant_id` can be found in your [Azure Portal AD Settings Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties). It will be referred to as the `Directory ID`
