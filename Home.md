@@ -4,12 +4,12 @@ Frequently Asked Questions
 ### 1. How do I configure **mod_auth_openidc**?
 
 Take a look at the (simple) examples in the `README.md` first:  
-https://github.com/zmartzone/mod_auth_openidc/blob/master/README.md  
+https://github.com/OpenIDC/mod_auth_openidc/blob/master/README.md  
 For an exhaustive overview of all configuration options, see:  
-https://github.com/zmartzone/mod_auth_openidc/blob/master/auth_openidc.conf
+https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf
 
 Here are some walkthrough articles on the web for a configuration against Google:  
-https://github.com/zmartzone/mod_auth_openidc/wiki/Useful-Links
+https://github.com/OpenIDC/mod_auth_openidc/wiki/Useful-Links
 
 ### 2. After authentication with my Provider there's an error on return.
 
@@ -17,12 +17,12 @@ This is usually a problem with the Cookie settings. Make sure that your `OIDCRed
 
 ### 3. What about sessions, timeouts and caching?
 
-See: https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts  
-and: https://github.com/zmartzone/mod_auth_openidc/wiki/Caching
+See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Sessions-and-Timeouts  
+and: https://github.com/OpenIDC/mod_auth_openidc/wiki/Caching
 
 ### 4. How can I use the Access Token and Refresh Tokens?
 
-See: https://github.com/zmartzone/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
+See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens
 
 ### 5. How can I get more claims from the OpenID Connect Provider?
 
@@ -60,7 +60,7 @@ You can kill the session from your application by redirecting the user to the `O
 ```
 Note: make sure that the (URL-encoded) callback URL passed in the logout parameter points to a location that is not protected by **mod_auth_openidc** or else the login process will be started again... (and most likely SSO will occur).
 
-If the OP supports [Session Management](https://github.com/zmartzone/mod_auth_openidc/wiki/OpenID-Connect-Session-Management) then the user will be redirected to the Provider for logout as well. 
+If the OP supports [Session Management](https://github.com/OpenIDC/mod_auth_openidc/wiki/OpenID-Connect-Session-Management) then the user will be redirected to the Provider for logout as well. 
 
 If the OP supports [Front Channel Logout](https://openid.net/specs/openid-connect-frontchannel-1_0.html) **mod_auth_openidc** can respond to Logout request initiated by the Provider. In that case the `frontchannel_logout_uri` for the **mod_auth_openidc** Client should be configured to `<OIDCRedirectURI>?logout=get`.
 
@@ -84,7 +84,7 @@ Here's a minimal PHP sample application:
 
 ### 11. Where can I get binary packages?
 
-You can download pre-built binary packages for common recent releases of Debian/Ubuntu and CentOS/Redhat from the Github [Releases](https://github.com/zmartzone/mod_auth_openidc/releases) pages.
+You can download pre-built binary packages for common recent releases of Debian/Ubuntu and CentOS/Redhat from the Github [Releases](https://github.com/OpenIDC/mod_auth_openidc/releases) pages.
 
 **mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
 
@@ -171,7 +171,7 @@ if ($handle = opendir($metadata_dir)) {
     ```apache
     OIDCProviderAuthorizationEndpoint https://accounts.google.com/o/oauth2/auth?hd=example.com&approval_prompt=force
     ```
-Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Step-up-Authentication
+Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication
 
 Since version 2.3.11rc1 one can pass on query parameters from the request to the authorization
 request by adding e.g. "foo=#" which which will dynamically pull in the query parameter value
@@ -183,11 +183,11 @@ OIDCAuthRequestParams "login_hint=#&kc_action=#"
 
 ### 14. Does **mod_auth_openidc** provide migration of Google's OpenID 2.0 identifiers to OpenID Connect?
 
-Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/zmartzone/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
+Yes, by using a custom parameter in the authentication request as described in the previous question. For Google accounts one can add the "openid.realm" parameter to the authentication request with the value of your OpenID realm to obtain OpenID 2.0 identifiers for migration purposes as described in [#29](https://github.com/OpenIDC/mod_auth_openidc/issues/29). The OpenID 2.0 identifier will be returned in the `openid_id` claim and it will be passed in the HTTP header `OIDC_CLAIM_openid_id`. For Google documentation on the migration, see: https://developers.google.com/accounts/docs/OpenID#openid-connect
 
 ### 15. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
-Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Session-Management.
+Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/Session-Management.
 
 ### 16. What does a minimal Apache configuration file look like?
 ```apache
@@ -237,38 +237,28 @@ You might need to explicitly configure Apache to use these in your vhost configu
 SetEnv https_proxy "http://proxy.example.com"
 ```
 
-You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.12.3/auth_openidc.conf#L839-L842
+You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.3/auth_openidc.conf#L839-L842
 
 ### 18. How do the `state` and `session` cookies work?
 
-See: https://github.com/zmartzone/mod_auth_openidc/wiki/Cookies
+See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Cookies
 
 ### 19. How do I customize the user-facing error pages?
 
-Note: since 2.4.14rc0 you use standard Apache ErrorDocument directives (https://httpd.apache.org/docs/2.4/custom-error.html) to handle the errors that come in as environment variables, see:
-https://github.com/OpenIDC/mod_auth_openidc/blob/996cc085bad8329a4d44d2eaf4c9cd1c6e2a1f42/ChangeLog#L1-L4
+Since release 2.4.14 you should use standard Apache [ErrorDocument](https://httpd.apache.org/docs/2.4/custom-error.html) directives to handle the errors that come in as environment variables. The following variables are available:
+- `REDIRECT_OIDC_ERROR` contains the error message
+- `REDIRECT_OIDC_ERROR_DESC` contains a description of the error
+- `REDIRECT_ OIDC_AUTHZ_ERROR` contains a description of the scopes that did not match in case of a `Require claim` authorization error
 
-On older versions you can use the `OIDCHTMLErrorTemplate` configuration directive to do that. The template must be prepared to take two strings, an error title and a more detailed error description, both HTML encoded values, in that order and referenced by (C-style) `"%s"`, e.g.
-```
-<p>Message:%s</p><p>Description:%s</p>
-```
-A minimal example that posts error+detail to another webpage:
-```
-<html><body onload="document.forms[0].submit()">
-  <form method="post" action="http://example.org/error">
-    <input name="error" value="%s">
-    <input name="description" value="%s">
-  </form>
-</body></html>
-```
+Use of the `OIDCHTMLErrorTemplate` configuration directive is deprecated since version 2.4.14.
 
 ### 20. Why is my ticket closed as invalid?
 
-Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/zmartzone/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/zmartzone/mod_auth_openidc#community-support), the issue tracker is not for end users, the [Discussons](https://github.com/zmartzone/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
+Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/OpenDC/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/OpenIDC/mod_auth_openidc#community-support), the issue tracker is not for end users, the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
 - is **NOT** for questions in general, this includes questions about configuration, behavior, etc.
 - is **NOT** for questions about your specific setup, environment or operating system package manager
 - is **NOT** for questions about other products or interoperability with those
 - is **NOT** for remarks about how good or bad mod_auth_openidc is
 - is **NOT** for remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
 
-If you have concluded that you've found a bug or a valid non-existing feature request, **you must confirm this on the [Discussons](https://github.com/zmartzone/mod_auth_openidc/discussions) forum**, and provide exhaustive information about your setup.
+If you have concluded that you've found a bug or a valid non-existing feature request, **you must confirm this on the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum**, and provide exhaustive information about your setup.
