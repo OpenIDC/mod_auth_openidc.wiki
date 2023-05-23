@@ -248,7 +248,7 @@ See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Cookies
 Since release 2.4.14 you should use standard Apache [ErrorDocument](https://httpd.apache.org/docs/2.4/custom-error.html) directives to handle the errors that come in as environment variables. The following variables are available:
 - `REDIRECT_OIDC_ERROR` contains the error message
 - `REDIRECT_OIDC_ERROR_DESC` contains a description of the error
-- `REDIRECT_ OIDC_AUTHZ_ERROR` contains a description of the scopes that did not match in case of a `Require claim` authorization error
+- `REDIRECT_OIDC_AUTHZ_ERROR` contains a description of the scopes that did not match in case of a `Require claim` authorization error resulting in a `HTTP 403 Forbidden` response
 
 Use of the `OIDCHTMLErrorTemplate` configuration directive is deprecated since version 2.4.14.
 
