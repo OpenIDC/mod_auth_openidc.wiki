@@ -1,4 +1,4 @@
-Since version version 2.3.0rc0 the new directive `OIDCUnAutzAction` enables step-up authentication scenarios when combined with the following:
+Since version version 2.3.0 the directive `OIDCUnAutzAction` enables step-up authentication scenarios when combined with the following:
 - add `OIDCPathAuthRequestParams` that is configurable on a per-path basis and use `OIDCAuthRequestParams` for the static per-provider value
 - add `OIDCPathScope` that is configurable on a per-path basis and concatenate with `OIDCScope` as static per-provider value
 
@@ -40,9 +40,8 @@ Sample using `scope`:
 ```
 ### Limitations
 
-_**Be aware that using `OIDCUnAuthzAction` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny` and multiple `Require` statements is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions**_
+_**Be aware that for versions <= 2.4.14.1 using `OIDCUnAuthzAction auth` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny`, multiple `Require claim` statements or `Require not claim` is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions, or upgrade to a version >= 2.4.14.1.**_
 
 Notes:
-  - this setup can lead to infinite redirect loops
-  - Session Management refresh with per-path authn request params & scopes is not possible (yet)
- 
+  - this setup can lead to infinite redirect loops when the requested scope/acr_value is not granted
+  - OpenID Connect Session Management does not work with per-path authn request params & scopes
