@@ -37,7 +37,7 @@ The session info is returned as a JSON object and the information returned in th
 #OIDCInfoHook [iat|access_token|access_token_expires|id_token|userinfo|refresh_token|exp|timeout|remote_user|session]+
 ```
 
-Calling this hook will also reset the session inactivity timer.
+Calling this hook will also reset the session inactivity timer unless (since 2.4.14.2rc0) `extend_session=false` is passed as a query parameter.
 
 For restricting access to this information see: [Session Info Authorization](#session-info-authorization) in the "Advanced" section below.
 
