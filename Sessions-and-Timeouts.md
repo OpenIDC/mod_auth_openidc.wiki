@@ -71,11 +71,11 @@ The module's session timeout and behaviour can cause inconvenience for applicati
 SPAs may call endpoints/APIs in two ways:
 - endpoints protected by mod_auth_openidc i.e. the same instance served the SPA itself, in which case the session cookie is automatically sent with the XHR request.
 
-  a timeout occurs when the mod_auth_openidc session expires as described [above](https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts/_edit#1-mod_auth_openidc-session) 
+  a timeout occurs when the mod_auth_openidc session expires as described [above](https://github.com/OpenIDC/mod_auth_openidc/wiki/Sessions-and-Timeouts#1-mod_auth_openidc-session) 
 
 - endpoints protected by OAuth 2.0 Resource Server functionality, typically in a different domain or protected by mod_auth_openidc in Resource Server or Mixed mode.
 
-  a timeout occurs when the Access Token expires as described [above](https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts/_edit#3-access-token-timeout), also for a description on now to refresh the Access Token before it expires
+  a timeout occurs when the Access Token expires as described [above](https://github.com/zmartzone/mod_auth_openidc/wiki/Sessions-and-Timeouts#3-access-token-timeout), also for a description on now to refresh the Access Token before it expires
 
 _Note that an XHR request can never be used to reliably authenticate the user since there is no user interface that can be presented to the end-user. One should not rely on application/session/SSO cookies as a workaround, nor should one try to authenticate in iframes or in other non-interactive ways, which would defeat the point of trying to get the user to re-authenticate anyhow._
 
