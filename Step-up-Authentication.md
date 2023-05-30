@@ -40,7 +40,7 @@ Sample using `scope`:
 ```
 ### Limitations
 
-_**Be aware that for versions <= 2.4.14.1 using `OIDCUnAuthzAction auth` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny`, multiple `Require claim` statements or `Require not claim` is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions, or upgrade to a version >= 2.4.14.1.**_
+_**Be aware that using `OIDCUnAuthzAction auth` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny`, multiple `Require claim` statements or `Require not claim` is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions.**_
 
 Notes:
   - this setup can lead to infinite redirect loops when the requested scope/acr_value is not granted
