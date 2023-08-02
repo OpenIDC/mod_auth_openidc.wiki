@@ -45,6 +45,7 @@ _**Be aware that using `OIDCUnAuthzAction auth` will only work when combined wit
 _**Sometimes it may also be possible to use regular expressions to achieve OR semantics with a single Require statement e.g:**_
 ```
 Require claim acr~L[234]
+OIDCUnAutzAction auth
 OIDCPathAuthRequestParams acr_values=L2
 ```
 
