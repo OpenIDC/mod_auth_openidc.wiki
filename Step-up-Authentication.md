@@ -42,7 +42,7 @@ Sample using `scope`:
 
 _**Be aware that using `OIDCUnAuthzAction auth` will only work when combined with a single Require statement or `RequireAll`, so using `RequireAny`, multiple `Require claim` statements or `Require not claim` is not supported (since the first failing condition will start re-authentication)! You may be able to get around this by using a single JQ-based complex expression as documented in https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#complex-expressions.**_
 
-_**Sometimes it may also be possible to use regular expressions e.g:**_
+_**Sometimes it may also be possible to use regular expressions to achieve OR semantics with a single Require statement e.g:**_
 ```
 Require claim acr~L[234]
 OIDCPathAuthRequestParams acr_values=L2
