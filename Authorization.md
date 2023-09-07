@@ -85,7 +85,7 @@ Require claims_expr '.aud == "ac_oic_client" and (.scope | index("profile") != n
 
 ##### Expressions in Require statements
 
-(Since version 2.4.2) Expressions in Require statements allows for creating e.g. a simple dynamic proxy where the request path dictates what backend a request is proxied to, and also dictates the role the user requires to access that backend. For example:
+(Since version 2.4.2) Expressions in Require statements allow for creating e.g. a simple dynamic proxy where the request path dictates what backend a request is proxied to, and also dictates the role the user requires to access that backend. For example:
 ```Apache
   ProxyPassMatch "^/(.*)-backend/(.*)$" "https://$1/$2"
   <LocationMatch "^/(?<backend>.*)-backend/">
@@ -93,7 +93,7 @@ Require claims_expr '.aud == "ac_oic_client" and (.scope | index("profile") != n
     AuthType openid-connect
   </LocationMatch>
 ```
-With this configuration, if someone sends a request to https://myproxy/foo-backend/bar/baz then the request will be proxied to https://foo/bar/baz if and only if the authenticated user has the foo role. Instead of needing to make a block for each backend defined like this, it is useful to have a generic way to do it. This also alleviates the need to reload the Apache2 config when a new backend is brought up, which is very useful if backends are spun up and down somewhat rapidly.
+With this configuration, if someone sends a request to https://myproxy/foo-backend/bar/baz then the request will be proxied to https://foo/bar/baz if and only if the authenticated user has the `foo` role. Instead of needing to make a block for each backend defined like this, it is useful to have a generic way to do it. This also alleviates the need to reload the Apache2 config when a new backend is brought up, which is very useful if backends are spun up and down somewhat rapidly.
 
 ### 2. mod_authnz_ldap
 As provided by Nishad Sankaranarayanan:
@@ -101,7 +101,7 @@ As provided by Nishad Sankaranarayanan:
 Authenticate users via **mod_auth_openidc** and then authorize them accordingly via **mod_authnz_ldap**.
 Using the `OIDCRemoteUserClaim` parameter in httpd.conf configuration, the claim value is set it as `REMOTE_USER` header variable. This `REMOTE_USER` is then leveraged by **mod_authnz_ldap** for performing ldap queries to identify the user. 
 
-In the example below, email is used as the `REMOTE_USER` claim value. 'REMOTE_USER' value is used to find the user in LDAP, and later 'Require ldap-group <groupname>' is used to validate the group membership of the user to grant access.
+In the example below, email is used as the `REMOTE_USER` claim value. The 'REMOTE_USER' value is used to find the user in LDAP, and later 'Require ldap-group <groupname>' is used to validate the group membership of the user to grant access.
 
 You will be able to leverage all `Require <options>` available in **[mod_authnz_ldap](http://httpd.apache.org/docs/2.4/mod/mod_authnz_ldap.html#requiredirectives)** to authorize the logged in user.
 ```apache
@@ -111,8 +111,8 @@ OIDCClientSecret <client_secret>
 OIDCRedirectURI http://example.com/example/redirect_uri
 OIDCScope "openid email profile"
 
-# Set REMOTE_USER to the email address.
-# this is the value that mod_authnz_ldap leverages as the first parameter after basedn. 
+# Set `REMOTE_USER` to the email address.
+# this is the value that **mod_authnz_ldap** leverages as the first parameter after basedn. 
 # in the example below, REMOTE_USER = email = mail attribute in LDAP.
 
 OIDCRemoteUserClaim email
@@ -125,7 +125,7 @@ OIDCRemoteUserClaim email
 ```
 ### 3. Access to different URL paths on a per-Provider basis
 
-This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a recent version of mod_auth_openidc > 1.8.2)
+This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a version of **mod_auth_openidc** > 1.8.2)
 
 But when initial logon is triggered, the users would still get a (single) Discovery page that lists all of the configured Providers. Since 1.8.1rc5 it is possible to specify the `OIDCDiscoverURL` in `Location` and `Directory` primitives which implies that you can skip Discovery by pointing to the "callback" URL of the Discovery page directly (which is equal to the `OIDCRedirectURI`, see also: https://github.com/pingidentity/mod_auth_openidc/wiki#12-how-can-i-customize-the-idp-discovery-or-initial-login-page), with an `iss` query parameter that contains the selected Provider. Example (partial) configuration:
 ```apache
