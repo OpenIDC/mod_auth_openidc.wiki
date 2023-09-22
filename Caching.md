@@ -25,8 +25,11 @@ The following information is cached:
 - nonce values from authorization requests (to prevent replay attacks)
 - validated OAuth 2.0 access tokens
 - JWK sets that have been retrieved from jwk_uri's (to validate ID tokens)
-- resolved OP metadata when using `OIDCProviderMetadataUrl`
+- resolved OP metadata when using `OIDCProviderMetadataUrl` and/or `OIDCOAuthServerMetadataURL`
+- `jti` values from `logout_token` when receiving Backchannel Logout requests
 - temporary state associated with [Request URI](http://openid.net/specs/openid-connect-core-1_0.html#RequestUriParameter)'s
+- signed JWTs when using `OIDCPassUserInfoAs signed_jwt` and environment variable `OIDC_USERINFO_SIGNED_JWT_CACHE_TTL`
+- JQ filter results when using `OIDCFilterClaimsExpr` and/or `OIDCUserInfoClaimsExpr` and/or `Require claims_expr`
 
 ## Cache Configuration
 
