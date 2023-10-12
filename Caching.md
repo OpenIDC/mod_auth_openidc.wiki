@@ -24,6 +24,7 @@ The following information is cached:
 - authenticated user session state
 - nonce values from authorization requests (to prevent replay attacks)
 - validated OAuth 2.0 access tokens
+- refresh tokens during their usage in a refresh token request i.e. refreshing an access token and possible the refresh token itself
 - JWK sets that have been retrieved from jwk_uri's (to validate ID tokens)
 - resolved OP metadata when using `OIDCProviderMetadataUrl` and/or `OIDCOAuthServerMetadataURL`
 - `jti` values from `logout_token` when receiving Backchannel Logout requests
