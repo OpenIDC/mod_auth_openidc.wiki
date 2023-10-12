@@ -4,7 +4,7 @@ Requests originating from the same user/session reaching different Apache proces
 
 ### POST Data Preservation
 
-Preservation of POST data with `OIDCPreservePost On` over session timeouts and newly initiated sessions is only supported with simple name/value pairs, not arbitrary POST data.
+Preservation of POST data with `OIDCPreservePost On` over session timeouts and newly initiated sessions is only supported with simple name/value pairs i.e. using `Content-Type: application/x-www-form-urlencoded`, not arbitrary (streamed) POST data.
 
 ### Global Provider Configuration
 
