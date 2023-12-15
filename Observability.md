@@ -1,16 +1,22 @@
-Since version 2.4.15rc8 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
+Since version 2.4.15rc9 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
 ### Measurements
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1022) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
 
 - `authtype`  
   the authentication handler type split out per `AuthType`: `openid-connect`, `oauth20` and `auth-openidc`
-- `redirect_uri`  
-  requests to the Redirect URI
 - `authn`  
   authentication request generation and response processing
+- `authz`  
+  authorization errors
+- `requests`  
+  requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests)
 - `session`  
   existing session handling
+- `cache`  
+  cache read/write/errors
+- `redirect_uri`  
+  requests to the Redirect URI
 - `content`  
   requests to the content handler, split out per types of request (`info`, `metrics`, `jwks`, etc.)
 
