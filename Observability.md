@@ -9,8 +9,8 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/
   authentication request generation and response processing
 - `authz`  
   authorization errors per `OIDCUnAuthzAction` (per Require statement, not overall)
-- `require.claim` 
-  `Require claim` matches/errors (per Require statement, not overall)
+- `require.claim`  
+  matches/errors count of `Require claim` directives (per Require statement, not overall)
 - `requests`  
   requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests)
 - `session`  
