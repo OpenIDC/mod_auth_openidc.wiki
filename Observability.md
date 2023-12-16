@@ -8,7 +8,9 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/
 - `authn`  
   authentication request generation and response processing
 - `authz`  
-  authorization errors
+  authorization errors per `OIDCUnAuthzAction` (per Require statement, not overall)
+- `require.claim` 
+  `Require claim` matches/errors (per Require statement, not overall)
 - `requests`  
   requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests)
 - `session`  
@@ -20,9 +22,11 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/
 - `content`  
   requests to the content handler, split out per types of request (`info`, `metrics`, `jwks`, etc.)
 
-Two types of metrics exists, counters, recorded a simple number and timings, recorded as a histogram.
-
 [*The detailed list of all metrics with their description will be included here when ready for final release in 2.4.15*]
+
+### Types
+
+Two types of metrics exists, counters, recorded a simple number and timings, recorded as a histogram.
 
 ### Process
 
@@ -38,3 +42,6 @@ The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/mast
 </VirtualHost>
 ```
 Data can be retrieved configured in Prometheus format (the default) or (internal) JSON format e.g. `https://localhost/_mod_auth_openidc/metrics?format=json`
+
+### Advanced
+Use `RequireAny` with `Require claim <sub>` for user specific access count.
