@@ -2,33 +2,24 @@ Since version 2.4.15 mod_auth_openidc allows for collection and retrieval of a n
 
 ### Measurements
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1022) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
-
-- `authtype`  
-  the authentication handler type split out per `AuthType`: `openid-connect`, `oauth20` and `auth-openidc`
-- `authn`  
-  authentication request generation and response processing
-- `authz`  
-  authorization errors per `OIDCUnAuthzAction` (per Require statement, not overall)
-- `require.claim`  
-  matches/errors count of `Require claim` directives (per Require statement, not overall)
-- `requests`  
-  requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests)
-- `session`  
-  existing session handling
-- `cache`  
-  cache read/write/errors
-- `redirect_uri`  
-  requests to the Redirect URI
-- `content`  
-  requests to the content handler, split out per types of request (`info`, `metrics`, `jwks`, etc.)
-
-### Types
-
-Two types of metrics exists, counters, recorded as a simple number and timings, recorded as a histogram.
+```
+authtype        The authentication handler type split out per AuthType: openid-connect, oauth20 and auth-openidc.
+authn           Authentication request generation and response processing.
+authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
+require.claim   Matches/errors count of Require claim directives (per Require statement, not overall).
+requests        Requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests).
+session         Existing session handling.
+cache           Cache read/write/errors.
+redirect_uri    Requests to the Redirect URI.
+content         Requests to the content handler, split out per types of request (info, metrics, jwks, etc.).
+```
 
 ### Metrics
 
-Supported metrics recorded and published per defined `VirtualHost`:
+Two types of metrics exists:
+- counters: recorded as a simple number
+- timings: recorded as a histogram
+Supported metrics recorded and published per defined virtual host in Apache:
 ```
 Timer:    <vhost>.authtype.handler     A histogram of the overall authz+authz processing time.
 Timer:    <vhost>.authn.request        A histogram of authentication requests.
