@@ -1,4 +1,4 @@
-Since version 2.4.15rc9 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
+Since version 2.4.15 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
 ### Measurements
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1022) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
@@ -26,7 +26,7 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/
 
 ### Types
 
-Two types of metrics exists, counters, recorded a simple number and timings, recorded as a histogram.
+Two types of metrics exists, counters, recorded as a simple number and timings, recorded as a histogram.
 
 ### Process
 
@@ -41,7 +41,19 @@ The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/mast
   Require ip 192.168
 </VirtualHost>
 ```
-Data can be retrieved configured in Prometheus format (the default) or (internal) JSON format e.g. `https://localhost/_mod_auth_openidc/metrics?format=json`
+Data can be retrieved in a number of formats (see below), using the `format` query parameter. The format-specific default setting whether or not counters/timings are reset on retrieval can be overruled using the parameter `reset` with values `true`|`false`.
+
+### Formats
+
+The URL configured in `OIDCMetricsData` returns the collected metrics data in a specified format, passed in the `format=<value>` query parameter. The folowing formats are supported, listed with their reset setting default:
+- `format=prometheus&reset=true` (default)  
+   the [Prometheus](#prometheus) [text-based exposition](https://github.com/prometheus/docs/blob/main/content/docs/instrumenting/exposition_formats.md) format
+- `format=json&reset=true`  
+  [JSON](#json) a custom extended JSON format with descriptions and labels
+- `format=status&reset=false`  
+   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to "OK: <value" by retrieving a specific counter in the provided `server=<vhost>&counter=<name>` parameters.
+- `format=internal&reset=false`  
+  [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
 
 ### Advanced
 Use `RequireAny` with `Require claim <sub>` for user specific access count.
