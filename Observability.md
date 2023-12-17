@@ -22,7 +22,13 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/
 - `content`  
   requests to the content handler, split out per types of request (`info`, `metrics`, `jwks`, etc.)
 
+### Types
+
+Two types of metrics exists, counters, recorded as a simple number and timings, recorded as a histogram.
+
 ### Metrics
+
+Supported metrics recorded and published per defined `VirtualHost`:
 ```
 Timer:    <vhost>.authtype.handler     A histogram of the overall authz+authz processing time.
 Timer:    <vhost>.authn.request        A histogram of authentication requests.
@@ -50,8 +56,8 @@ Counter:    <vhost>.authz.action.401                       The number of 401 aut
 Counter:    <vhost>.authz.action.403                       The number of 403 authorization errors.
 Counter:    <vhost>.authz.action.302                       The number of 302 authorization errors.
 Counter:    <vhost>.authz.error.oauth20                    The number of AuthType oauth20 authorization errors 401.
-Counter:    <vhost>.require.claim.match.require            The number of require authorization matches.
-Counter:    <vhost>.require.claim.error.require            The number of require authorization errors.
+Counter:    <vhost>.require.claim.match.require.<value>    The number of per-require claim authorization matches.
+Counter:    <vhost>.require.claim.error.require.<value>    The number of per-require claim authorization errors.
 Counter:    <vhost>.requests.provider.metadata.error       The number of errors retrieving provider discovery document.
 Counter:    <vhost>.requests.provider.token.error          The number of errors making a token request to the provider.
 Counter:    <vhost>.requests.provider.refresh.error        The number of errors refreshing the access token.
@@ -83,10 +89,6 @@ Counter:    <vhost>.content.request.discovery              The number of discove
 Counter:    <vhost>.content.request.post-preserve          The number of HTTP POST preservation requests to the content handler.
 Counter:    <vhost>.content.request.unknown                The number of unknown requests to the content handler.
 ```
-
-### Types
-
-Two types of metrics exists, counters, recorded as a simple number and timings, recorded as a histogram.
 
 ### Process
 
