@@ -3,15 +3,15 @@ Since version 2.4.15 mod_auth_openidc allows for collection and retrieval of a n
 ### Measurements
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1022) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
 ```
-authtype        The authentication handler type split out per AuthType: openid-connect, oauth20 and auth-openidc.
-authn           Authentication request generation and response processing.
-authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
-require.claim   Matches/errors count of Require claim directives (per Require statement, not overall).
-requests        Requests to the provider endpoints (metadata retrieval, token request, refresh requests and userinfo requests).
-session         Existing session handling.
-cache           Cache read/write/errors.
-redirect_uri    Requests to the Redirect URI.
-content         Requests to the content handler, split out per types of request (info, metrics, jwks, etc.).
+#   authtype        Request counter, overall and per AuthType: openid-connect, oauth20 and auth-openidc.
+#   authn           Authentication request creation and response processing.
+#   authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
+#   require.claim   Match/failure count of Require claim directives (per Require statement, not overall).
+#   requests        Requests to the provider endpoints: metadata retrieval, token request, refresh requests and userinfo requests.
+#   session         Existing session processing.
+#   cache           Cache read/write timings and errors.
+#   redirect_uri    Requests to the Redirect URI, per type.
+#   content         Requests to the content handler, per type of request: info, metrics, jwks, etc.
 ```
 
 ### Metrics
