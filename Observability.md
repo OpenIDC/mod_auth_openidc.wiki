@@ -108,7 +108,7 @@ The URL configured in `OIDCMetricsData` returns the collected metrics data in a 
 - `format=json&reset=true`  
   [JSON](#json) a custom extended JSON format with descriptions and labels
 - `format=status&reset=false`  
-   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to "OK: <value" by retrieving a specific counter in the provided `server=<vhost>&counter=<name>` parameters.
+   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to "OK: <value" by retrieving a specific counter in the provided `vhost=<vhost>&counter=<name>` parameters.
 - `format=internal&reset=false`  
   [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
 
