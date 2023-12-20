@@ -1,7 +1,9 @@
-Since version 2.4.15rc11 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
+Since version 2.4.15rc12 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
-### Measurements
-The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1025) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
+### Metrics
+The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1026) primitive configures the top level classes of metrics that will be collected.
+
+#### Classes
 ```
 authtype        Request counter, overall and per AuthType: openid-connect, oauth20 and auth-openidc.
 authn           Authentication request creation and response processing.
@@ -14,13 +16,11 @@ redirect_uri    Requests to the Redirect URI, per type.
 content         Requests to the content handler, per type of request: info, metrics, jwks, etc.
 ```
 
-### Metrics
-
 Metrics are recorded and published per defined virtual host in Apache. Two types of metrics exists:
 - timers: recorded as a histogram: count, sum and (10) buckets [5000ms-0.1ms]
 - counters: recorded as a cumulative total
 
-Timers:
+#### Timers
 ```
 <vhost>.authtype.handler     Histogram of the overall authz+authz processing time.
 <vhost>.authn.request        Histogram of authentication requests.
@@ -33,7 +33,7 @@ Timers:
 <vhost>.cache.read           Histogram of cache read requests.
 <vhost>.cache.write          Histogram of cache write requests.
 ```
-Counters:
+#### Counters
 ```
 <vhost>.authtype.handler.mod_auth_openidc      Nr of requests handled by mod_auth_openidc.
 <vhost>.authtype.handler.openid-connect        Nr of requests handled by AuthType openid-connect.
@@ -87,16 +87,15 @@ Counters:
 <vhost>.content.request.unknown                Nr of unknown requests to the content handler.
 ```
 
-### Process
+### Collection
 
 The measurements are recorded per virtual host in a local in-memory hash table for performance reasons. The local data is flushed to shared memory in a dedicated thread that runs every 5 seconds per virtual host. Notice that any data consumed on `OIDCMetricsPublish` is therefore max 5 seconds behind. The shared memory is shared between all of the virtual hosts configured on the same Apache instance. Retrieval of the data on `OIDCMetricsPublish` returns and resets the counters/timings for all virtual hosts.
 
 ### Retrieval
-The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1024-L1029) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20)`. This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
+The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1028-L1037) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20)`. This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
 ```apache
-<VirtualHost _default_:8443>
-  SSLEngine on	
-  OIDCMetricsPublish  /_mod_auth_openidc/metrics
+<VirtualHost 192.168.0.200:8080>
+  OIDCMetricsPublish  /metrics
   Require ip 192.168
 </VirtualHost>
 ```
@@ -115,4 +114,4 @@ The URL configured in `OIDCMetricsData` returns the collected metrics data in a 
   [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
 
 ### Advanced
-Use `RequireAny` on `/` with `Require claim sub:<value>` for user specific access count in `<vhost>.require.claim.match.require.sub:<value> `
+Use `RequireAny` on `/` with `Require claim sub:<value>` for user specific access count in `<vhost>_require_claim_match[claim="value"]`
