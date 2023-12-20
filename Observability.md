@@ -114,4 +114,4 @@ The URL configured in `OIDCMetricsData` returns the collected metrics data in a 
   [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
 
 ### Advanced
-Use `RequireAny` on `/` with `Require claim sub:<value>` for user specific access count in `<vhost>_require_claim_match[claim="value"]`
+Use `RequireAny` on `/` with `Require claim sub:<value>` for user specific access count in `<vhost>_require_claim_match[claim="sub:value"]`
