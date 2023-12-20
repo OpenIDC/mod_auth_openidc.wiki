@@ -1,4 +1,4 @@
-Since version 2.4.15 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
+Since version 2.4.15rc11 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
 ### Measurements
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1025) primitive configures the top level classes of metrics that will be collected. Supported metric classes are:
@@ -7,7 +7,7 @@ authtype        Request counter, overall and per AuthType: openid-connect, oauth
 authn           Authentication request creation and response processing.
 authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
 require.claim   Match/failure count of Require claim directives (per Require statement, not overall).
-requests        Requests to the provider endpoints: metadata retrieval, token request, refresh requests and userinfo requests.
+provider        Requests to the provider [token, userinfo, metadata] endpoints.
 session         Existing session processing.
 cache           Cache read/write timings and errors.
 redirect_uri    Requests to the Redirect URI, per type.
@@ -26,10 +26,10 @@ Timers:
 <vhost>.authn.request        Histogram of authentication requests.
 <vhost>.authn.response       Histogram of authentication responses.
 <vhost>.session.valid        Histogram of successfully validated existing sessions.
-<vhost>.requests.metadata    Histogram of provider discovery document requests.
-<vhost>.requests.token       Histogram of provider token requests.
-<vhost>.requests.refresh     Histogram of provider refresh token requests.
-<vhost>.requests.userinfo    Histogram of provider userinfo requests.
+<vhost>.provider.metadata    Histogram of provider discovery document requests.
+<vhost>.provider.token       Histogram of provider token requests.
+<vhost>.provider.refresh     Histogram of provider refresh token requests.
+<vhost>.provider.userinfo    Histogram of provider userinfo requests.
 <vhost>.cache.read           Histogram of cache read requests.
 <vhost>.cache.write          Histogram of cache write requests.
 ```
@@ -51,12 +51,14 @@ Counters:
 <vhost>.authz.action.403                       Nr of 403 authorization errors.
 <vhost>.authz.action.302                       Nr of 302 authorization errors.
 <vhost>.authz.error.oauth20                    Nr of AuthType oauth20 (401) authorization errors.
-<vhost>.require.claim.match.require.<value>    Nr of (per-) Require claim authorization matches.
-<vhost>.require.claim.error.require.<value>    Nr of (per-) Require claim authorization errors.
-<vhost>.requests.provider.metadata.error       Nr of errors retrieving a provider discovery document.
-<vhost>.requests.provider.token.error          Nr of errors making a token request to a provider.
-<vhost>.requests.provider.refresh.error        Nr of errors refreshing the access token at the token endpoint.
-<vhost>.requests.provider.userinfo.error       Nr of errors calling a provider userinfo endpoint.
+<vhost>.require.claim.match.<value>            Nr of (per-) Require claim authorization matches.
+<vhost>.require.claim.error.<value>            Nr of (per-) Require claim authorization errors.
+<vhost>.provider.metadata.error                Nr of errors retrieving a provider discovery document.
+<vhost>.provider.token.error                   Nr of errors making a token request to a provider.
+<vhost>.provider.refresh.error                 Nr of errors refreshing the access token at the token endpoint.
+<vhost>.provider.userinfo.error                Nr of errors calling a provider userinfo endpoint.
+<vhost>.provider.connect.<value>               Nr of (libcurl) provider/network connectivity errors.
+<vhost>.provider.http.response.code.<value>    Nr of HTTP response code calling a provider endpoint.
 <vhost>.session.error.cookie-domain            Nr of cookie domain validation errors for existing sessions.
 <vhost>.session.error.expired                  Nr of sessions that exceeded the maximum duration.
 <vhost>.session.error.refresh-access-token     Nr of errors refreshing the access token before expiry in existing sessions.
