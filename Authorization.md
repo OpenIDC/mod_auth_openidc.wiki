@@ -127,7 +127,7 @@ OIDCRemoteUserClaim email
 
 This is an advanced example of a configuration where you have configured multiple OpenID Connect Providers and you want to be able to restrict certain URL paths to users from certain Providers. In older releases of **mod_auth_openidc** it is already possible to restrict access to URL paths on a per-provider basis by using the `Require claim iss:<issuer>` directive (one or more times). (if your OP does not return the `iss` claim from the user info endpoint then you need a version of **mod_auth_openidc** > 1.8.2)
 
-But when initial logon is triggered, the users would still get a (single) Discovery page that lists all of the configured Providers. Since 1.8.1rc5 it is possible to specify the `OIDCDiscoverURL` in `Location` and `Directory` primitives which implies that you can skip Discovery by pointing to the "callback" URL of the Discovery page directly (which is equal to the `OIDCRedirectURI`, see also: https://github.com/pingidentity/mod_auth_openidc/wiki#12-how-can-i-customize-the-idp-discovery-or-initial-login-page), with an `iss` query parameter that contains the selected Provider. Example (partial) configuration:
+But when initial logon is triggered, the users would still get a (single) Discovery page that lists all of the configured Providers. Since 1.8.1rc5 it is possible to specify the `OIDCDiscoverURL` in `Location` and `Directory` primitives which implies that you can skip Discovery by pointing to the "callback" URL of the Discovery page directly (which is equal to the `OIDCRedirectURI`, see also: https://github.com/OpenIDC/mod_auth_openidc/wiki#12-how-can-i-customize-the-idp-discovery-or-initial-login-page), with an `iss` query parameter that contains the selected Provider. Example (partial) configuration:
 ```apache
 OIDCRedirectURI https://www.example.com/example/redirect_uri
 
@@ -143,4 +143,4 @@ OIDCRedirectURI https://www.example.com/example/redirect_uri
   Require claim iss:https://p2.example.com
 </Location>
 ```
-Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in the last paragraph of https://github.com/pingidentity/mod_auth_openidc/#openid-connect-sso-with-google-sign-in and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
+Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in the last paragraph of https://github.com/OpenIDC/mod_auth_openidc/#openid-connect-sso-with-google-sign-in and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
