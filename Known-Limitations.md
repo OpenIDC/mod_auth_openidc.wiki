@@ -1,8 +1,10 @@
 ### Parallel Refresh Token Grants
 
-Requests originating from the same user/session reaching different Apache processes simultaneously may lead to execution of several refresh token grants in parallel which could lead to issuance of overlapping/invalidated refresh tokens when used with rolling refresh tokens. The last issued refresh token may be overwritten in the session with an earlier one and as such may lead to an unrecoverable situation. Mitigations have been added since 2.4.15 to avoid this.
+When using `OIDCRefreshAccessTokenBeforeExpiry` and/or `OIDCUserInfoRefreshInterval` requests originating from the same user/session reaching different Apache processes simultaneously may lead to execution of several refresh token grants in parallel which could lead to issuance of overlapping/invalidated refresh tokens when used with rolling refresh tokens. The last issued refresh token may be overwritten in the session with an earlier one and as such may lead to an unrecoverable situation. A mitigation has been added since 2.4.15.3 to avoid this by caching and re-using the result of the first token refresh grant request. This also avoids the situation with persistent refresh tokens as previously these requests would lead to multiple access tokens and ID tokens being issued for the same session (with the last one winning).
 
-When rolling refresh tokens are used across different Apache processes, a "best effort distributed parallel refresh prevention" mechanism can be enabled with the environment variable `OIDC_PARALLEL_REFRESH_NOT_ALLOWED` (i.e. `SetEnvIfExpr true OIDC_PARALLEL_REFRESH_NOT_ALLOWED=true`) since 2.4.15. This pushes a "best effort" lock to the shared cache for the duration of `OIDCHTTPTimeoutLong`. When another refresh request is initiated with the same refresh token during that time, a HTTP 500 will be returned. Note that this is not failsafe, so the advice is still to not use rolling refresh tokens with multiple Apache instances.
+A "best effort distributed parallel refresh prevention" is applied that is especially important when rolling refresh tokens are used across different Apache processes. Note that this is not 100% failsafe, so the advice is still to not use rolling refresh tokens with multiple Apache instances.
+
+Rolling refresh tokens *must* not be used together with `OIDCSessionType client-cookie` when there is no shared caching mechanism in use between the Apache instances.
 
 ### POST Data Preservation (1)
 
