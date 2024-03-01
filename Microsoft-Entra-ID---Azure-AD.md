@@ -1,4 +1,4 @@
-This page describes basically how to configure Azure Active Directory and mod_auth_openidc.
+This page describes basically how to configure Microsoft Entra ID - previously known as Azure Active Directory - and mod_auth_openidc.
 
 _However, some details depend on your application served by your Apache2._
 
@@ -8,9 +8,9 @@ _However, some details depend on your application served by your Apache2._
 Authenticating against your Azure AD is fairly straight-forward, but requires that you know a few things.
 
 Most of your URLs and other things you'll need can be found by hitting a JSON endpoint that's specific to your Azure AD Directory (**tenant**):
-`https://sts.windows.net/[TENANT_GUID]/.well-known/openid-configuration`
+`https://login.microsoftonline.com/[TENANT_GUID]/v2.0/.well-known/openid-configuration`
 
-*Edit: it seems there's also (more recent?, or for other subscriptions?) you'd need `https://login.microsoftonline.com/[TENANT_BUID]/v2.0/.well-known/openid-configuration`*
+*Note that using older URLs like `sts.windows.net` and without the `v2.0` is not recommended because they lack features or interoperability*
 
 We'll go over how to get the information you need here.
 
@@ -73,7 +73,8 @@ Click button "Add"
 You use the above pieces of information to create your OpenIDC configuration in your Apache config file (generally within a `VirtualHost` directive) like so:
 
 ```
-OIDCProviderMetadataURL https://sts.windows.net/[TENANT_ID]/.well-known/openid-configuration
+OIDCProviderMetadataURL https://login.microsoftonline.com/[TENANT_ID]/v2.0/.well-known/openid-configuration
+
 OIDCRedirectURI https://[APACHE_FQDN]/secure/redirect_uri
 # This must match the Redirect URI of Azure configuration above
 
@@ -81,7 +82,7 @@ OIDCClientID [app_id]
 OIDCClientSecret [app_password]
 OIDCCryptoPassphrase [some_custom_passphrase]
 
-OIDCScope "openid profile"
+OIDCScope "openid profile" // add offline_access for a refresh token
 OIDCRemoteUserClaim upn
 ```
 
@@ -116,5 +117,5 @@ You may be able to customize claims returned by Azure https://docs.microsoft.com
 1. Open app registration created earlier
 2. Go to Manager > Token configuration
 3. + Add groups claims
-4. Select the groups you want to add and select format (Group Id, sAMAccoutName, ...).
+4. Select the groups you want to add and select format (Group Id, sAMAccountName, ...).
 5. Click on "Add" button
