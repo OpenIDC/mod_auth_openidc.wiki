@@ -34,7 +34,7 @@ The following information is cached:
 
 ## Cache Configuration
 
-#### Shared Memory
+### Shared Memory
 
 For shared memory caching you can configure the number of fixed size slots that are available for caching. As you'll note from the previous section, these slots are used for caching 6 different pieces of information, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 10000. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
 ```apache
@@ -45,7 +45,7 @@ The size of the cache key is a compiled in setting of 512 bytes. The cache value
 ```apache
     OIDCCacheShmEntrySizeMax <bytes>
 ```
-#### Memcache
+### Memcache
 
 For memcache based caching you'll need to point the module to the memcache servers that you want to use, as in:
 ```apache
@@ -78,7 +78,7 @@ Since version 2.4.11.4 the following advanced Memcache options are available:
 # set in milliseconds. Defaults to 60 seconds.
 #OIDCMemCacheConnectionsTTL <seconds>
 ```
-#### Redis
+### Redis
 
 For Redis based caching you'll need to point the module to the Redis server that you want to use, as in:
 ```apache
@@ -93,7 +93,55 @@ Since version 2.4.11.4 the following option is available for setting the usernam
 ```apache
    OIDCRedisCacheUsername <username>
 ```
-#### File
+The following option is available for setting the database to be selected on the Redis server:
+```apache
+    OIDCRedisCacheDatabase 2
+```
+
+### Redis Cluster / Sentinel / TLS
+
+_(commercial only)_
+
+This secton documents the configration options for the commercially licensed binaries for Redis Cluster, Redis Sentinel and Redis TLS.
+
+Sample config for Redis Cluster:
+```apache
+    OIDCCacheType redis-cluster
+    OIDCRedisCacheServer 172.23.1.10:6379,172.23.1.20:6379,172.23.1.30:6379,172.23.1.40:6379,172.23.1.50:6379,172.23.1.60:6379
+```
+
+Sample config for Redis Sentinel:
+```apache
+    OIDCCacheType redis-sentinel
+    OIDCRedisCacheServer 172.23.1.10:26379,172.23.1.20:26379,172.23.1.30:26379
+    OIDCRedisCacheSentinelServiceName my_redis_master
+```
+
+Sample config for Redis TLS, possibly combined with Redis Cluster, Sentinel or standalone:
+```apache
+    OIDCRedisCacheKey /etc/redis.key
+    OIDCRedisCacheCert /etc/redis.crt
+    OIDCRedisCacheCA /etc/ca.crt
+```
+The TLS configuration options are described below:
+```apache
+# The filename of the PEM-encoded private key of the client certificate used to
+# authenticate mod_auth_openidc to the Redis Server with Mutual TLS.
+# When not defined, no client certificate is used to authenticate.
+#OIDCRedisCacheKey <filename>
+
+# The filename of the PEM-encoded client certificate with the public key corresponding to the
+# private key above, ie. used by mod_auth_openidc to authenticate to Redis over Mutual TLS.
+# When not defined, no client certificate is used to authenticate.
+#OIDCRedisCacheCert <filename>
+
+# The filename of the PEM-encoded Root certificate of the Certificate Authority that issued the
+# TLS certificate presented by the Redis Server. May contain a chain or multiple certificates as
+# long as the Root CA is included.
+#OIDCRedisCacheCA <filename>
+```
+
+### File
 
 For file based caching you'll need to specify the path where the (temporary) files are stored. If it is not specified, the default `/tmp` will be used. You can also specify the cache clean interval, which defines the minimum interval between cache writes that will be used to go through the cache directory and clean expired cache entries. The default for the cache clean interval is 60 seconds.
 ```apache
