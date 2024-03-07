@@ -93,9 +93,9 @@ Since version 2.4.11.4 the following option is available for setting the usernam
 ```apache
    OIDCRedisCacheUsername <username>
 ```
-The following option is available for setting the database to be selected on the Redis server:
+If required you can specify the database to be selected on the Redis server as follows:
 ```apache
-    OIDCRedisCacheDatabase 2
+    OIDCRedisCacheDatabase <index>
 ```
 
 ### Redis Cluster / Sentinel / TLS
