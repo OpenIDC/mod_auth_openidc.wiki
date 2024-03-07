@@ -98,7 +98,7 @@ If required you can specify the database to be selected on the Redis server as f
     OIDCRedisCacheDatabase <index>
 ```
 
-### Redis Cluster / Sentinel / TLS
+### Redis TLS / Redis Cluster (TLS) / Redis Sentinel (TLS)
 
 _(commercial only)_
 
