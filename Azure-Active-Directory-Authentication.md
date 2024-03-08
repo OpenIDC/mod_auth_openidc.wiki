@@ -9,7 +9,7 @@ Create an App in Entra ID:
 1. If desired click Add groups claim, and add Security groups; select the group token types for ID, Access and SAML (here we use sAMAccountName as they are AD-synced groups).
 1. Go to API permissions and click on Grant admin consent and accept it.
 1. Go to Authentication, add platform and select Web.
-1. Enter a unqiue URL to your Apache server to be used only for the authentication redirect. For example, I am protecting the root of my site, so I will use https://<hostname>/auth/. The URL MUST NOT contain content! This is a 'vanity URL' pubished by the OpenIDC plugin and just used as an endpoint for the auth.
+1. Enter a unqiue URL to your Apache server to be used only for the authentication redirect. For example, I am protecting the root of my site, so I will use https://{hostname}/auth/. The URL MUST NOT contain content! This is a 'vanity URL' pubished by the OpenIDC plugin and just used as an endpoint for the auth.
 1. Select Access token and ID tokens.
 Save everything.
 
@@ -24,7 +24,7 @@ Add the following to the vhost you wish to protect:
         OIDCClientSecret <Insert the client secret created earlier>
 
         # OIDCRedirectURI is a vanity URL that must point to a path protected by this module but must NOT point to any content
-        # This can be adjusted to anything, but make sure the app in Entra matches!
+        # This can be adjusted to anything, but make sure the app in Entra matches! It can be absolute or relative (as here)
         OIDCRedirectURI /auth/
 
         # Change this to something else
