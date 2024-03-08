@@ -19,7 +19,7 @@ Now in Apache:
 
 Add the following to the vhost you wish to protect:
 
-`         OIDCProviderMetadataURL <Insert the OpenID Connect metadata document endpoint>
+        OIDCProviderMetadataURL <Insert the OpenID Connect metadata document endpoint>
         OIDCClientID <Insert the Application (Client) ID>
         OIDCClientSecret <Insert the client secret created earlier>
 
@@ -41,4 +41,3 @@ Add the following to the vhost you wish to protect:
            AuthType openid-connect
            Require valid-user
         </Location>
-`
