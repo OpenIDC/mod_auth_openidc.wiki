@@ -1,4 +1,4 @@
-Create an App in Entra ID:
+## Create an App in Entra ID:
 
 1. Go to App registrations, New registration an application
 ![image](https://github.com/OpenIDC/mod_auth_openidc/assets/8320802/c1c9cef7-1e05-433c-95de-04f850af84ab)
@@ -15,7 +15,7 @@ Save everything.
 
 Go to the Overview, and copy the Applicatino (client) ID and note it. Next, click on Endpoints (at the top). Copy the OpenID Connect metadata document endpoint and note this too. 
 
-Now in Apache:
+## Apache
 
 Add the following to the vhost you wish to protect:
 
@@ -41,3 +41,14 @@ Add the following to the vhost you wish to protect:
            AuthType openid-connect
            Require valid-user
         </Location>
+
+### Group authorisation
+
+If you added groups to the claim, you can use these to control access by modifying a Location section to suit:
+
+        <Location />
+           AuthType openid-connect
+           Require claim groups:mygroup
+        </Location>
+
+The group name is the sAmAccountName. Of course this can be adjusted in the claim as needed.
