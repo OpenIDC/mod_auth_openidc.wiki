@@ -25,8 +25,18 @@ You need to register mod_auth_openidc as OIDC RP in LemonLDAP::NG, this can be d
 
 For example:
 ```
-# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey oidcRPMetaDataExportedVars/testrp email mail oidcRPMetaDataExportedVars/testrp family_name sn oidcRPMetaDataExportedVars/testrp name cn
-# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsClientID openidc oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsClientSecret secret
-# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsRedirectUris 'http://openidc.example.com/redirect_uri' oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsPostLogoutRedirectUris 'http://openidc.example.com/'
-# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey oidcRPMetaDataOptions/testrp  oidcRPMetaDataOptionsIDTokenSignAlg RS512 oidcRPMetaDataOptions/testrp  oidcRPMetaDataOptionsIDTokenExpiration 3600 oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsAccessTokenExpiration 3600
+# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey \
+    oidcRPMetaDataExportedVars/testrp email mail \
+    oidcRPMetaDataExportedVars/testrp family_name sn \
+    oidcRPMetaDataExportedVars/testrp name cn
+# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsClientID openidc \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsClientSecret secret
+# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsRedirectUris 'http://openidc.example.com/redirect_uri' \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsPostLogoutRedirectUris 'http://openidc.example.com/'
+# /usr/share/lemonldap-ng/bin/lemonldap-ng-cli -yes 1 addKey \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsIDTokenSignAlg RS512 \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsIDTokenExpiration 3600 \
+    oidcRPMetaDataOptions/testrp oidcRPMetaDataOptionsAccessTokenExpiration 3600
 ```
