@@ -9,10 +9,10 @@ one of the following options:
 2. *memcache*  
    shared across multiple Apache processes and/or servers, possibly
    across different memcache servers living on different machines
-3. *Redis*  
+3. *Redis / Valkey*  
    shared across multiple Apache processes and/or servers, with
    an option for persistency across reboots and upgrades  
-   *Note: support for Redis over TLS, Redis Sentinel (TLS) and Redis Cluster (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redis-tls--redis-cluster-tls--redis-sentinel-tls) below*
+   *Note: support for Redis/Valkey over TLS, Redis Sentinel (TLS) and Redis Cluster (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redisvalkey-tls--redis-cluster-tls--redis-sentinel-tls) below*
 4. *file storage*  
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
@@ -78,27 +78,27 @@ Since version 2.4.11.4 the following advanced Memcache options are available:
 # set in milliseconds. Defaults to 60 seconds.
 #OIDCMemCacheConnectionsTTL <seconds>
 ```
-### Redis
+### Redis/Valkey
 
-For Redis based caching you'll need to point the module to the Redis server that you want to use, as in:
+For Redis/Valkey  based caching you'll need to point the module to the Redis/Valkey server that you want to use, as in:
 ```apache
     OIDCCacheType redis
     OIDCRedisCacheServer <hostname>[:<port>]
 ```
-When the port is not specified, the Redis default port `6379` will be used. If your Redis server requires a password then you can use:
+When the port is not specified, the Redis default port `6379` will be used. If your Redis/Valkey server requires a password then you can use:
 ```apache
     OIDCRedisCachePassword <password>
 ```
-Since version 2.4.11.4 the following option is available for setting the username with Redis >= 6 ACLs:
+Since version 2.4.11.4 the following option is available for setting the username with Redis/Valkey >= 6 ACLs:
 ```apache
    OIDCRedisCacheUsername <username>
 ```
-If required you can specify the database to be selected on the Redis server as follows:
+If required you can specify the database to be selected on the Redis/Valkey server as follows:
 ```apache
     OIDCRedisCacheDatabase <index>
 ```
 
-### Redis TLS / Redis Cluster (TLS) / Redis Sentinel (TLS)
+### Redis/Valkey TLS / Redis/ Cluster (TLS) / Redis Sentinel (TLS)
 
 _(commercial only)_
 
@@ -117,7 +117,7 @@ Sample config for Redis Sentinel:
     OIDCRedisCacheSentinelServiceName my_redis_master
 ```
 
-Sample config for Redis TLS, possibly combined with Redis Cluster, Sentinel or standalone:
+Sample config for Redis/Valkey over TLS, possibly combined with Redis Cluster, Sentinel or standalone:
 ```apache
     OIDCRedisCacheKey /etc/redis.key
     OIDCRedisCacheCert /etc/redis.crt
@@ -126,17 +126,17 @@ Sample config for Redis TLS, possibly combined with Redis Cluster, Sentinel or s
 The TLS configuration options are described below:
 ```apache
 # The filename of the PEM-encoded private key of the client certificate used to
-# authenticate mod_auth_openidc to the Redis Server with Mutual TLS.
+# authenticate mod_auth_openidc to the Redis/Valkey Server with Mutual TLS.
 # When not defined, no client certificate is used to authenticate.
 #OIDCRedisCacheKey <filename>
 
 # The filename of the PEM-encoded client certificate with the public key corresponding to the
-# private key above, ie. used by mod_auth_openidc to authenticate to Redis over Mutual TLS.
+# private key above, ie. used by mod_auth_openidc to authenticate to Redis/Valkey over Mutual TLS.
 # When not defined, no client certificate is used to authenticate.
 #OIDCRedisCacheCert <filename>
 
 # The filename of the PEM-encoded Root certificate of the Certificate Authority that issued the
-# TLS certificate presented by the Redis Server. May contain a chain or multiple certificates as
+# TLS certificate presented by the Redis/Valkey Server. May contain a chain or multiple certificates as
 # long as the Root CA is included.
 #OIDCRedisCacheCA <filename>
 ```
