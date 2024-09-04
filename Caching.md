@@ -85,7 +85,7 @@ For Redis/Valkey  based caching you'll need to point the module to the Redis/Val
     OIDCCacheType redis
     OIDCRedisCacheServer <hostname>[:<port>]
 ```
-When the port is not specified, the Redis default port `6379` will be used. If your Redis/Valkey server requires a password then you can use:
+When the port is not specified, the Redis/Valkey default port `6379` will be used. If your Redis/Valkey server requires a password then you can use:
 ```apache
     OIDCRedisCachePassword <password>
 ```
@@ -102,7 +102,7 @@ If required you can specify the database to be selected on the Redis/Valkey serv
 
 _(commercial only)_
 
-This secton documents the configration options for the commercially licensed binaries for Redis Cluster, Redis Sentinel and Redis TLS.
+This secton documents the configuration options for the commercially licensed binaries for Redis Cluster, Redis Sentinel and Redis/Valkey over TLS.
 
 Sample config for Redis Cluster:
 ```apache
