@@ -254,7 +254,7 @@ Use of the `OIDCHTMLErrorTemplate` configuration directive was deprecated in ver
 
 ### 20. Why is my ticket closed as invalid?
 
-Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/OpenDC/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/OpenIDC/mod_auth_openidc#community-support), the issue tracker is not for end users, the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
+Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/OpenDC/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/OpenIDC/mod_auth_openidc?tab=readme-ov-file#community), the issue tracker is not for end users, the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
 - is **NOT** for questions in general, this includes questions about configuration, behavior, etc.
 - is **NOT** for questions about your specific setup, environment or operating system package manager
 - is **NOT** for questions about other products or interoperability with those
