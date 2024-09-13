@@ -250,7 +250,7 @@ Since release 2.4.14 you should use standard Apache [ErrorDocument](https://http
 - `REDIRECT_OIDC_ERROR_DESC` contains a description of the error
 - `REDIRECT_OIDC_AUTHZ_ERROR` contains a description of the scopes that did not match in case of a `Require claim` authorization error resulting in a `HTTP 403 Forbidden` response
 
-Use of the `OIDCHTMLErrorTemplate` configuration directive was deprecated in versions >= 2.4.14 on and removed since version 2.4.16.2.
+Use of the `OIDCHTMLErrorTemplate` configuration directive was deprecated in versions >= 2.4.14 and removed since version 2.4.16.2.
 
 ### 20. Why is my ticket closed as invalid?
 
