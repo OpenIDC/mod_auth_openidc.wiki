@@ -12,7 +12,7 @@ one of the following options:
 3. *Redis / Valkey*  
    shared across multiple Apache processes and/or servers, with
    an option for persistency across reboots and upgrades  
-   *Note: support for Redis/Valkey over TLS, Redis Sentinel (TLS) and Redis Cluster (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redisvalkey-tls--redis-cluster-tls--redis-sentinel-tls) below*
+   *Note: support for Redis/Valkey over TLS, Redis/Valkey Sentinel (TLS) and Redis/Valkey Cluster (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redisvalkey-tls--redisvalkey-cluster-tls--redisvalkey-sentinel-tls) below*
 4. *file storage*  
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
@@ -98,26 +98,26 @@ If required you can specify the database to be selected on the Redis/Valkey serv
     OIDCRedisCacheDatabase <index>
 ```
 
-### Redis/Valkey TLS / Redis/ Cluster (TLS) / Redis Sentinel (TLS)
+### Redis/Valkey TLS / Redis/Valkey Cluster (TLS) / Redis/Valkey Sentinel (TLS)
 
 _(commercial only)_
 
-This secton documents the configuration options for the commercially licensed binaries for Redis Cluster, Redis Sentinel and Redis/Valkey over TLS.
+This secton documents the configuration options for the commercially licensed binaries for Redis/Valkey Cluster, Redis/Valkey Sentinel and Redis/Valkey over TLS.
 
-Sample config for Redis Cluster:
+Sample config for Redis/Valkey Cluster:
 ```apache
     OIDCCacheType redis-cluster
     OIDCRedisCacheServer 172.23.1.10:6379,172.23.1.20:6379,172.23.1.30:6379,172.23.1.40:6379,172.23.1.50:6379,172.23.1.60:6379
 ```
 
-Sample config for Redis Sentinel:
+Sample config for Redis/Valkey Sentinel:
 ```apache
     OIDCCacheType redis-sentinel
     OIDCRedisCacheServer 172.23.1.10:26379,172.23.1.20:26379,172.23.1.30:26379
     OIDCRedisCacheSentinelServiceName my_redis_master
 ```
 
-Sample config for Redis/Valkey over TLS, possibly combined with Redis Cluster, Sentinel or standalone:
+Sample config for Redis/Valkey over TLS, possibly combined with Redis/Valkey Cluster, Sentinel or standalone:
 ```apache
     OIDCRedisCacheKey /etc/redis.key
     OIDCRedisCacheCert /etc/redis.crt
