@@ -5,7 +5,7 @@ _However, some details depend on your application served by your Apache2._
 ***
 
 # TL;DR
-Authenticating against your Azure AD is fairly straight-forward, but requires that you know a few things.
+Authenticating against your Microsoft Entra ID / Azure AD is fairly straight-forward, but requires that you know a few things.
 
 Most of your URLs and other things you'll need can be found by hitting a JSON endpoint that's specific to your Azure AD Directory (**tenant**):
 `https://login.microsoftonline.com/[TENANT_GUID]/v2.0/.well-known/openid-configuration`
@@ -20,7 +20,7 @@ We'll go over how to get the information you need here.
 4. The `some_custom_passphrase` should be something you generate that's lengthy and specific to your server. Generally, this is some 32-character long thing, like: `ZasT5bgtwzA4RKcGPz68wvWVtBj8dzwV` or some such.
 5. Add `upn` to your `Token configuration`. We will need it for `OIDCRemoteUserClaim` in module configuration.
 
-# Configure Azure
+# Configure Entra ID / Azure
 
 ## Create new Application
 
@@ -108,11 +108,22 @@ Then use your config in `Location` or `Directory` directives as follows:
 This is even more depending on your application, Azure environment, ... 
 Thus it is hard to describe a generic valid approach...
 
-## Customizing claims
+## Group Authorization
 
-You may be able to customize claims returned by Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping to add additional information.
+If you added groups to the claim, you can use these to control access by modifying a `Location` section to suit:
 
-### Example: Adding groups to claims in Azure
+        <Location />
+           AuthType openid-connect
+           Require claim groups:mygroup
+        </Location>
+
+The group name is the `sAmAccountName`. Of course this can be adjusted in the claim as needed.
+
+## Customizing Claims
+
+You may be able to customize claims returned by Entra ID / Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping to add additional information.
+
+### Example: Adding groups to claims in Entra ID / Azure
 
 1. Open app registration created earlier
 2. Go to Manager > Token configuration
