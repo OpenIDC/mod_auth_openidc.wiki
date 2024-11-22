@@ -4,9 +4,8 @@
 - https://github.com/brownplt/admiral-edu/blob/master/Run.md
 - http://stackoverflow.com/questions/26215409/google-authentication-for-gerrit-and-jenkins/26215410#26215410
 
-### OpenID Connect, Microsoft Accounts and Azure AD
-- https://github.com/zmartzone/mod_auth_openidc/wiki/Azure-OAuth-2.0-and-OpenID-Connect
-- http://geektravelling.blogspot.com/2015/09/getting-openid-connect-microsoft.html
+### OpenID Connect, Microsoft Accounts and Entra ID / Azure AD
+- https://github.com/OpenIDC/mod_auth_openidc/wiki/Microsoft-Entra-ID--(Azure-AD)
 
 ### Setup OpenID Connect with OpenStack Keystone
 - http://docs.openstack.org/developer/keystone/extensions/openidc.html
@@ -37,10 +36,10 @@
 - https://wiki.evolveum.com/display/midPoint/Midpoint+and+SSO+using+Gluu+HOWTO
 
 ### Using mod_auth_openidc with LemonLDAP::NG
-- https://github.com/zmartzone/mod_auth_openidc/wiki/LemonLDAP::NG
+- https://github.com/OpenIDC/mod_auth_openidc/wiki/LemonLDAP::NG
 
 ### Using mod_auth_openidc with Gitlab OAuth 2.0
-- https://github.com/zmartzone/mod_auth_openidc/wiki/GitLab-OAuth2
+- https://github.com/OpenIDC/mod_auth_openidc/wiki/GitLab-OAuth2
 
 ### Setup mod_auth_openidc with NATS
 The Next-Generation Administration and Tracking System.
