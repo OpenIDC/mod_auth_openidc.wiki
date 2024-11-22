@@ -30,10 +30,8 @@
 ### Build/install on Mac OS X with Homebrew
 - https://lifewithcode.blogspot.com/2016/10/securing-apache-on-osx-using.html
 
-### Using mod_auth_openidc with CA SSO / SiteMinder
-- https://communities.ca.com/docs/DOC-231177118-ca-sso-openid-connect-provider-with-apache-openid-client
-- https://communities.ca.com/servlet/JiveServlet/download/241778229-1-169321/CASSO_OIDC-to-Apache+Mod_Auth_OpenIDC-RunBook-v1.2.pdf
-- https://communities.ca.com/thread/241778229-ca-sso-openid-connect-provider-agentless-sso
+### Using mod_auth_openidc with Broadcom / CA SSO / SiteMinder
+- https://community.broadcom.com/enterprisesoftware/communities/community-home/librarydocuments/viewdocument?DocumentKey=3b13e642-3743-46b7-9895-ab319d15cd44&CommunityKey=f9d65308-ca9b-48b7-915c-7e9cb8fc3295&tab=librarydocuments
 
 ### Midpoint and GLUU
 - https://wiki.evolveum.com/display/midPoint/Midpoint+and+SSO+using+Gluu+HOWTO
