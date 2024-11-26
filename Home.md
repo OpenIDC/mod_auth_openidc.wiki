@@ -262,3 +262,21 @@ Because you neglected, did not read and deliberately deleted the text that showe
 - is **NOT** for remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
 
 If you have concluded that you've found a bug or a valid non-existing feature request, **you must confirm this on the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum**, and provide exhaustive information about your setup.
+
+### 21. How can I identify mod_auth_openidc?
+
+An external entity (user, provider) can observe the protocol flow to find out that it is interacting through mod_auth_openidc in the following ways:
+- client side: by inspecting the state cookie(s) in the browser,  
+  their name is prefixed with `mod_auth_openidc_state_` unless the default is modified with `OIDCStateCookiePrefix`
+
+- client side: by inspecting the session cookie(s) in the browser,  
+  named mod_auth_openidc_session unless the default is modified with `OIDCCookie`
+
+- client/provider side: by inspecting the fixed order of the parameters in an authentication request:  
+ `response_type, scope, client_id, state, redirect_uri, nonce, code_challenge, code_challenge_method, response_mode, login_hint, id_token_hint, <extra-configured-parameters>`
+
+- provider side: by inspecting the fixed order of the parameters in the token request:  
+ `grant_type=authorization_code, code, redirect_uri, code_verifier, <extra-configured-parameters>`
+
+- provider side: by inspecting the `User-Agent` header in backchannel interactions (i.e. token request, userinfo request) with the provider. 
+  set to `[<ip-address>:<port>:<process-id>] <mod_auth_openidc-version> <curl-version> <openssl-version>` e.g. `[172.17.0.3:443:16] mod_auth_openidc-2.4.16.5 libcurl-7.81.0 openssl-3.0.2`
