@@ -47,9 +47,13 @@ Yes, you may have to fiddle (or not) with the module loading order but it will w
 
 **mod_auth_openidc** can be deployed behind a proxy by having that proxy pass in the `X-Forwarded-Proto` and `X-Forwarded-Port` headers to make **mod_auth_openidc** aware of the external protocol (`http`/`https`) and `port` that browsers use to access the protected application. The proxy also needs to preserve the Host header that is sent by the browser, e.g. in an Apache Proxy one would use `ProxyPreserveHost` configuration primitive to do that. Alternatively the proxy can send the original hostname in the `X-Forwarded-Host` header. 
 
-Since version 2.4.11rc0 the module needs to be explicitly configured to interpret the headers above e.g. with:
+Since version 2.4.11 the module needs to be explicitly configured to interpret the headers with:
 ```
-   OIDCXForwardedHeaders X-Forwarded-Host
+    OIDCXForwardedHeaders [X-Forwarded-Host | X-Forwarded-Port | X-Forwarded-Proto | Forwarded ]+
+```
+For example:
+```
+   OIDCXForwardedHeaders X-Forwarded-Host X-Forwarded-Port 
 ```
 
 ### 9. How do I logout users?
