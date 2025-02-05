@@ -154,11 +154,11 @@ Entries that can be included in the `.conf` file are:
 
     An access_token that will be used on client registration calls for the associated OP.
 
-* `issuer_specific_redirect_uri`
+* `response_require_iss`
 
     (only in multi-provider setups)
 
-    Indicates whether an issuer specific redirect URI will be used to mitigate the IDP mixup attack; see https://github.com/pingidentity/mod_auth_openidc/issues/291; when enabled, a query parameter "iss" will be added dynamically to the redirect URI with the value of the url-encoded issuer identifier (boolean) [since version 2.3.2rc6).
+    Indicates whether the Provider is required to add an "iss" parameter to Authentication Response to mitigate the IDP mixup attack (boolean) [since version 2.4.15.x).
 
 * `keys`
 
