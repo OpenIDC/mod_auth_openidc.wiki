@@ -201,4 +201,4 @@ in, see the [Wiki](https://github.com/OpenIDC/mod_auth_openidc/wiki#13-how-can-i
 for its usage.
 
 ## Authorization
-If you need to restrict certain Locations to a single provider and you want to skip the Discovery page for those locations, immediately redirecting the the appropriate Provider, see: https://github.com/zmartzone/mod_auth_openidc/wiki/Authorization#3-access-to-different-url-paths-on-a-per-provider-basis
+If you need to restrict certain Locations to a single provider and you want to skip the Discovery page for those locations, immediately redirecting the the appropriate Provider, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/Authorization#3-access-to-different-url-paths-on-a-per-provider-basis
