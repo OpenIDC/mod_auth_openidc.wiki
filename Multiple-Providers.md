@@ -1,7 +1,7 @@
 ## Apache Configuration
 
 Sample configuration for multiple OpenID Connect providers, which triggers OpenID
-Connect [Discovery](https://github.com/pingidentity/mod_auth_openidc/wiki/Multiple-Providers#discovery) first to find the user's OP. `OIDCMetadataDir` points to a directory that contains files that contain per-provider
+Connect [Discovery](https://github.com/OpenIDC/mod_auth_openidc/wiki/Multiple-Providers#discovery) first to find the user's OP. `OIDCMetadataDir` points to a directory that contains files that contain per-provider
 configuration data.
 
 ```apache
@@ -197,7 +197,7 @@ to a specific provider when multiple OPs have been configured. In that case the 
 may also contain a "login_hint" parameter with the login identifier the user might use to log in.
 
 An additional *mod_auth_openidc* specific parameter named `auth_request_params` may also be passed
-in, see the [Wiki](https://github.com/pingidentity/mod_auth_openidc/wiki#13-how-can-i-add-custom-parameters-to-the-authorization-request)
+in, see the [Wiki](https://github.com/OpenIDC/mod_auth_openidc/wiki#13-how-can-i-add-custom-parameters-to-the-authorization-request)
 for its usage.
 
 ## Authorization
