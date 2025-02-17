@@ -1,7 +1,7 @@
 Since version 2.4.15.1 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
 ### Metrics
-The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1014-L1026) primitive configures the top level classes of metrics that will be collected.
+The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.16.8/auth_openidc.conf#L1079-L1092) primitive configures the top level classes of metrics that will be collected.
 
 #### Classes
 ```
@@ -95,7 +95,7 @@ content.request.unknown                Nr of unknown requests to the content han
 The measurements are recorded per virtual host in a local in-memory hash table for performance reasons. The local data is flushed to shared memory in a dedicated thread that runs every 5 seconds per virtual host. Notice that any data consumed on `OIDCMetricsPublish` is therefore max 5 seconds behind. The shared memory is shared between all of the virtual hosts configured on the same Apache instance. Retrieval of the data on `OIDCMetricsPublish` returns and resets the counters/timings for all virtual hosts.
 
 ### Retrieval
-The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf#L1028-L1037) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20)`. This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
+The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.16.8/auth_openidc.conf#L1094-L1103) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20)`. This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
 ```apache
 <VirtualHost 192.168.0.200:8080>
   OIDCMetricsPublish  /metrics
