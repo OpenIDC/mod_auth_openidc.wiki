@@ -9,6 +9,7 @@ authtype        Request counter, overall and per AuthType: openid-connect, oauth
 authn           Authentication request creation and response processing.
 authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
 require.claim   Match/failure count of Require claim directives (per Require statement, not overall).
+claim.*.        Claims per value (added in 2.4.16.8).
 provider        Requests to the provider [token, userinfo, metadata] endpoints.
 session         Existing session processing.
 cache           Cache read/write timings and errors.
@@ -53,6 +54,8 @@ authz.action.302                       Nr of 302 authorization errors.
 authz.error.oauth20                    Nr of AuthType oauth20 (401) authorization errors.
 require.claim.match.<claim-value>      Nr of (per-) Require claim authorization matches.
 require.claim.error.<claim-value>      Nr of (per-) Require claim authorization errors.
+claim.id_token.<claim-name>            Nr of claim values in the ID Token (added in 2.4.16.8).
+claim.userinfo.<claim-name>            Nr of claim values returned from the Userinfo Endpoint (added in 2.4.16.8).
 provider.metadata.error                Nr of errors retrieving a provider discovery document.
 provider.token.error                   Nr of errors making a token request to a provider.
 provider.refresh.error                 Nr of errors refreshing the access token at the token endpoint.
@@ -104,14 +107,11 @@ Data can be retrieved in a number of formats (see below), using the `format` que
 ### Formats
 
 The URL configured in `OIDCMetricsData` returns the collected metrics data in a specified format, passed in the `format=<value>` query parameter. The folowing formats are supported, listed with their reset setting default:
-- `format=prometheus&reset=true` (default)  
+- `format=prometheus&reset=false` (default)  
    the [Prometheus](#prometheus) [text-based exposition](https://github.com/prometheus/docs/blob/main/content/docs/instrumenting/exposition_formats.md) format
 - `format=json&reset=true`  
   [JSON](#json) a custom extended JSON format with descriptions and labels
 - `format=status&reset=false`  
-   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to `OK: <counter-value>` by retrieving a specific counter in the provided `server_name=<vhost>&counter=<name>[&spec=<value>]` parameters.
+   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to `OK: <counter-value>` by retrieving a specific counter in the provided `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]` parameters.
 - `format=internal&reset=false`  
   [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
-
-### Advanced
-Use `RequireAny` on `/` with `Require claim sub:<value>` for user specific access count in `oidc_require_claim_match[value="sub:<value>"]`
