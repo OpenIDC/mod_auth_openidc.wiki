@@ -52,3 +52,4 @@ OIDCPathAuthRequestParams acr_values=L2
 Notes:
   - this setup can lead to infinite redirect loops when the requested scope/acr_value is not granted
   - OpenID Connect Session Management does not work with per-path authn request params & scopes
+  - using SSI `.shtml` pages in `ErrorDocument` settings on Locations that use step up authentication may lead to inconsistencies in the step up HTML responses produced by Apache (i.e. containing "excessive HTML" in the form of 2 HTML bodies and a misaligned `Content-Length` header)
