@@ -102,7 +102,7 @@ If required you can specify the database to be selected on the Redis/Valkey serv
 
 _(commercial only)_
 
-This secton documents the configuration options for the commercially licensed binaries for Redis/Valkey Cluster, Redis/Valkey Sentinel and Redis/Valkey over TLS.
+This section documents the configuration options for the commercially licensed binaries for Redis/Valkey Cluster, Redis/Valkey Sentinel and Redis/Valkey over TLS.
 
 Sample config for Redis/Valkey Cluster:
 ```apache
@@ -131,7 +131,7 @@ The TLS configuration options are described below:
 #OIDCRedisCacheKey <filename>
 
 # The filename of the PEM-encoded client certificate with the public key corresponding to the
-# private key above, ie. used by mod_auth_openidc to authenticate to Redis/Valkey over Mutual TLS.
+# private key above, i.e. used by mod_auth_openidc to authenticate to Redis/Valkey over Mutual TLS.
 # When not defined, no client certificate is used to authenticate.
 #OIDCRedisCacheCert <filename>
 
