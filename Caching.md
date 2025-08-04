@@ -139,6 +139,9 @@ The TLS configuration options are described below:
 # TLS certificate presented by the Redis/Valkey Server. May contain a chain or multiple certificates as
 # long as the Root CA is included.
 #OIDCRedisCacheCA <filename>
+
+# The TLS Server Name Indication (SNI) used in the TLS connection to the Redis server (available since 2.4.17.2-2)
+#OIDCRedisCacheSNI <servername>
 ```
 
 ### File
