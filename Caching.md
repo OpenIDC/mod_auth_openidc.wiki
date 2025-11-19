@@ -17,6 +17,8 @@ one of the following options:
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
 
+Note that all nodes in a cluster need to use the same `OIDCCryptoPassphrase` to access the encrypted cache contents (unless encryption is tunred off for the cache).
+
 ## Cache Contents
 
 The following information is cached:
