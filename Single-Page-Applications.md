@@ -95,6 +95,8 @@ Note that just including `Require valid-user` for the latter would defeat the fi
 
 _**Caveat:** Also note that due to the nature of the "mixed mode" you should take care that overlapping claims in the `id_token/userinfo` and the `access_token` have the same semantics!_
 
+In addition to the regular OpenID Connect RP setup, configuration for the OAuth 2.0 Resource Server directives is required as documented in https://github.com/OpenIDC/mod_auth_openidc/wiki/OAuth-2.0-Resource-Server.
+
 ## Advanced
 
 #### Session Info Authorization
