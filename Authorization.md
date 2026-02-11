@@ -144,3 +144,36 @@ OIDCRedirectURI https://www.example.com/example/redirect_uri
 </Location>
 ```
 Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in the last paragraph of https://github.com/OpenIDC/mod_auth_openidc/#openid-connect-sso-with-google-sign-in and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
+
+### 4. Advanced
+
+This is an advanced example of a configuration where you return a 401 unauthorized when user does not get the required permission from the userinfo. But request a new authentication, when the user is not authenticated or when their authentication level is insufficient. The proposal is to create two location with the "AuthMerging And" directive. In this example, the module must be compiled with JQ for parsing a json containing the permissions, and the module mod_authn_core.so must be loaded.
+
+Example (partial) configuration:
+```apache
+
+#This will create the claim permission, can have the value Granted or Denied. leave the rest of the Json untouched
+OIDCFilterClaimsExpr '. + { permission: ((.user_authorization | any(.resource == "name_of_the_ressource" and ((.permissions // []) | any(.name == "admin perm")))) | if . then "Granted" else "Denied" end) }'
+ 
+<Location /requiring_admin_permission>
+      AuthType openid-connect
+#Requested authentication level
+      OIDCPathAuthRequestParams acr_values=L2
+      <RequireAll>
+        Require valid-user
+#Check the claim auth_level is L2 L3 or L4
+        Require claim auth_level~L[234]
+      </RequireAll>
+</Location>
+ 
+<Location /requiring_admin_permission>
+  AuthMerging And
+  AuthzSendForbiddenOnFailure Off
+  Require claim permission:Granted
+</Location>
+```
+An example of the json returning a success
+```json
+"user_authorization":[{"resource":"name_of_the_ressource","permissions":[{"name":"admin perm"},{"name":"audit perm"}]}]
+```
+
