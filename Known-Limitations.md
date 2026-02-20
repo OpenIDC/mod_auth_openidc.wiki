@@ -28,4 +28,4 @@ It is not possible to specify OpenID Connect Provider and Client primitives (`OI
 
 ### Authorization with `Require user` using `OIDCProviderAuthRequestMethod POST`
 
-Using `Require user` with `OIDCProviderAuthRequestMethod POST` does not work. In this case you are advised to use `Require claim:sub <value>` or any other claim that identifies the user uniquely to achieve the same.
+Using `Require user` with `OIDCProviderAuthRequestMethod POST` does not work. In this case you are advised to use `Require claim:sub <value>` or any other claim that identifies the user uniquely to achieve the same. Alternatively you can switch back to the default `OIDCProviderAuthRequestMethod  GET`.
