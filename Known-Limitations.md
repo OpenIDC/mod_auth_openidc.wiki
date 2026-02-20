@@ -26,3 +26,6 @@ Preservation of POST data combined with `OIDCPreservePost On` and [Authorization
 
 It is not possible to specify OpenID Connect Provider and Client primitives (`OIDCProvider*` / `OIDCClient*`) on a on a per-directory/location basis, those primitives are only supported on the global/vhost level. Per-location access restrictions should be handled by requesting and enforcing different scopes and claims i.e. using `OIDCPathScope`/`OIDCPathAuthRequestParams`, with `Require claim scope:*` etc., assuming the Provider returns "scope" in the `id_token` or `userinfo` claims.
 
+### Authorization with `Require user` using `OIDCProviderAuthRequestMethod POST`
+
+Using `Require user` with `OIDCProviderAuthRequestMethod POST` does not work. In this case you are advised to use `Require claim:sub <value>` or any other claim that identifies the user uniquely to achieve the same.
