@@ -20,7 +20,7 @@ Preservation of POST data with `OIDCPreservePost On` over session timeouts and n
 
 ### POST Data Preservation (2) and Authorization / Step-Up Authentication
 
-Preservation of POST data combined with `OIDCPreservePost On` and [Authorization](https://github.com/OpenIDC/mod_auth_openidc/wiki/Authorization#1-mod_auth_openidc) using `Require claim` directives or [Step-Up Authentication](https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication) don't work together over plain HTTP, running over HTTPs does seem to avoid this limitation. See also other limitations associated with Step-Up Authentication here: https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication#limitations
+Preservation of POST data combined with `OIDCPreservePost On` and [Authorization](https://github.com/OpenIDC/mod_auth_openidc/wiki/Authorization#1-mod_auth_openidc) using `Require claim` directives or [Step-Up Authentication](https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication) does not work. See also other limitations associated with Step-Up Authentication here: https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication#limitations
 
 ### Global Provider Configuration
 
