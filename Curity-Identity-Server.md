@@ -44,7 +44,7 @@ More details on configuring an Authenticator in Curity is outlined in this tutor
 
 ## Configure the mod_auth_openidc module
 
-Install Apache httpd with the [mod_auth_openidc module](https://github.com/zmartzone/mod_auth_openidc) according to the documentation. The [readme](https://github.com/zmartzone/mod_auth_openidc/blob/master/README.md) is a good start.
+Install Apache httpd with the [mod_auth_openidc module](https://github.com/OpenIDC/mod_auth_openidc) according to the documentation. The [readme](https://github.com/OpenIDC/mod_auth_openidc/blob/master/README.md) is a good start.
 
 ### `auth_openidc.conf` example snippet
 

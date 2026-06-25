@@ -56,7 +56,7 @@ Multiple state cookies can be created in the same browser when multiple (unauthe
 
 For example, in the case where a user hits the login page 10x in different browser tabs but never actually logs in. This can lead to an HTTP header size overflow and often occurs for Single Page Applications that automatically refresh pages when not (yet) authenticated. When dealing with an SPA, the first counter measure would be to use `OIDCUnAuthAction 401` on those paths that are only ever accessed through XHR requests (which would never be able to complete a login flow anyhow).
 
-Recent versions of **mod_auth_openidc** implement an auto-detection algorithm so that non-browser requests are automatically responded to with a 401 without redirecting them to a Provider and creating a state cookie.  Since version 2.4.4 mod_auth_openidc allows complete flexibility and control over the action to be taken upon unauthenticated requests by adding an (optional) expression parameter to the `OIDCUnAuthAction` primitive that specifies a matching filter for clients. See: https://github.com/zmartzone/mod_auth_openidc/blob/v2.4.9.4/auth_openidc.conf#L802-L835
+Recent versions of **mod_auth_openidc** implement an auto-detection algorithm so that non-browser requests are automatically responded to with a 401 without redirecting them to a Provider and creating a state cookie.  Since version 2.4.4 mod_auth_openidc allows complete flexibility and control over the action to be taken upon unauthenticated requests by adding an (optional) expression parameter to the `OIDCUnAuthAction` primitive that specifies a matching filter for clients. See: https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.9.4/auth_openidc.conf#L802-L835
 
 **Fixes**
 

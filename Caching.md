@@ -28,7 +28,7 @@ The following information is cached:
 - validated OAuth 2.0 access tokens
 - refresh tokens during their usage in a refresh token request i.e. refreshing an access token and possible the refresh token itself
 - JWK sets that have been retrieved from jwk_uri's (to validate id_token, logout_token, JWT access_token and JWT userinfo response)
-- resolved OP metadata when using `OIDCProviderMetadataUrl` and/or `OIDCOAuthServerMetadataURL`
+- resolved OP metadata when using `OIDCProviderMetadataURL` and/or `OIDCOAuthServerMetadataURL`
 - `jti` values from `logout_token` when receiving Backchannel Logout requests
 - temporary state associated with [Request URI](http://openid.net/specs/openid-connect-core-1_0.html#RequestUriParameter)'s
 - signed JWTs when using `OIDCPassUserInfoAs signed_jwt` and environment variable `OIDC_USERINFO_SIGNED_JWT_CACHE_TTL`

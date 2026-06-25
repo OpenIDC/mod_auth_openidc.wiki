@@ -34,7 +34,7 @@ App registrations
 * Choose the account type for your environment
 * Reply URI
   * Web
-  * The URI **must** match the `OIDCRedirectUri` you configure in mod_auth_openidc later
+  * The URI **must** match the `OIDCRedirectURI` you configure in mod_auth_openidc later
 
 Hit button "Register"
 

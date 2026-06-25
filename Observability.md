@@ -7,7 +7,7 @@ The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.16
 ```
 authtype        Request counter, overall and per AuthType: openid-connect, oauth20 and auth-openidc.
 authn           Authentication request creation and response processing.
-authz           Authorization errors per OIDCUnAuthzAction (per Require statement, not overall).
+authz           Authorization errors per OIDCUnAutzAction (per Require statement, not overall).
 require.claim   Match/failure count of Require claim directives (per Require statement, not overall).
 claim.*.        Claims per value (added in 2.4.16.8).
 provider        Requests to the provider [token, userinfo, metadata] endpoints.

@@ -21,7 +21,7 @@ The following provides a quick start guide for using `mod_auth_openidc` to secur
 
 `apt-get install libjansson4` 
 
-Download and install the `mod_auth_openidc` and `libjose` packages from the [Release Page](https://github.com/zmartzone/mod_auth_openidc/releases) and then run the following commands:
+Download and install the `mod_auth_openidc` and `libcjose` packages from the [Release Page](https://github.com/OpenIDC/mod_auth_openidc/releases) and then run the following commands:
 
 - `a2enmod auth_openidc`    
 - `service apache2 restart`   

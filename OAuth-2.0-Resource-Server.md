@@ -1,4 +1,4 @@
-*Note that this functionality is deprecated since version 2.4.0 in favour of using [mod_oauth2](https://github.com/zmartzone/mod_oauth2)*
+*Note that this functionality is deprecated since version 2.4.0 in favour of using [mod_oauth2](https://github.com/OpenIDC/mod_oauth2)*
 
 In addition to its OpenID Connect RP capabilities, **mod_auth_openidc** can also function as an OAuth 2.0 Resource Server, validating bearer access tokens sent by OAuth 2.0 clients. This can be used to protect static content, hosted APIs or applications or protected content running behind the Apache server when Apache operates as a reverse proxy in front of origin servers, APIs or applications and as such make those resources OAuth 2.0 enabled. 
 
@@ -168,7 +168,7 @@ OAuth-Apis https://github.com/OAuth-Apis/apis
 
     # rpm -ivh  https://dl.fedoraproject.org/pub/epel/7/x86_64/h/hiredis-0.12.1-1.el7.x86_64.rpm
     # rpm -ivh  ftp://fr2.rpmfind.net/linux/centos/7.1.1503/os/x86_64/Packages/jansson-2.4-6.el7.x86_64.rpm
-    # rpm -ivh https://github.com/pingidentity/mod_auth_openidc/releases/download/v1.8.6/mod_auth_openidc-1.8.6-1.el7.centos.x86_64.rpm
+    # rpm -ivh https://github.com/OpenIDC/mod_auth_openidc/releases/download/v1.8.6/mod_auth_openidc-1.8.6-1.el7.centos.x86_64.rpm
 
     # vi /etc/httpd/conf/httpd.conf
 

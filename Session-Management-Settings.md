@@ -47,4 +47,4 @@ OIDCSessionCacheFallbackToCookie [On|Off]
 ```
 
 You can find all configuration parameters here:
-https://github.com/zmartzone/mod_auth_openidc/blob/master/auth_openidc.conf
+https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf
