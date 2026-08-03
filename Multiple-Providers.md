@@ -52,6 +52,14 @@ Entries that can be included in the `.conf` file are:
 
     Overrides `OIDCSSLValidateServer` (value 0 or 1, On/Off or boolean).
 
+* `validate_issuer`
+
+    Overrides `OIDCValidateIssuer` (boolean).
+
+* `profile`
+
+    Overrides `OIDCProfile`.
+
 * `scope`
 
     Overrides `OIDCScope`.
@@ -104,6 +112,10 @@ Entries that can be included in the `.conf` file are:
 
     Overrides `OIDCIDTokenEncryptedResponseEnc`.
 
+* `id_token_aud_values`
+
+    Overrides `OIDCIDTokenAudValues`.
+
 * `userinfo_signed_response_alg`
 
     Overrides `OIDCUserInfoSignedResponseAlg`.
@@ -120,6 +132,10 @@ Entries that can be included in the `.conf` file are:
 
     Overrides `OIDCAuthRequestParams`.
 
+* `logout_request_params`
+
+    Overrides `OIDCLogoutRequestParams`.
+
 * `token_endpoint_params`
 
     Overrides `OIDCProviderTokenEndpointParams`.
@@ -127,6 +143,26 @@ Entries that can be included in the `.conf` file are:
 * `token_endpoint_auth`
 
     Overrides `OIDCProviderTokenEndpointAuth`.
+
+* `token_endpoint_tls_client_cert`
+
+    Overrides `OIDCClientTokenEndpointCert`.
+
+* `token_endpoint_tls_client_key`
+
+    Overrides `OIDCClientTokenEndpointKey`.
+
+* `token_endpoint_tls_client_key_pwd`
+
+    Overrides `OIDCClientTokenEndpointKeyPassword`.
+
+* `dpop_mode`
+
+    Overrides `OIDCDPoPMode`. See [Security Profiles and Token Binding](https://github.com/OpenIDC/mod_auth_openidc/wiki/Security-Profiles-and-Token-Binding).
+
+* `cert_bound_tokens`
+
+    Overrides `OIDCCertBoundAccessTokens`. See [Security Profiles and Token Binding](https://github.com/OpenIDC/mod_auth_openidc/wiki/Security-Profiles-and-Token-Binding).
 
 * `registration_endpoint_json`
 
@@ -158,13 +194,13 @@ Entries that can be included in the `.conf` file are:
 
     (only in multi-provider setups)
 
-    Indicates whether the Provider is required to add an "iss" parameter to Authentication Response to mitigate the IDP mixup attack (boolean) [since version 2.4.15.x).
+    Indicates whether the Provider is required to add an "iss" parameter to the Authentication Response to mitigate the IdP mixup attack (boolean) (since version 2.4.15).
 
 * `keys`
 
     (only in multi-provider setups, since version 2.4.0)
 
-    A set of JWKs that is used to sign, encrypt and decrypt tokens exchanged with the OpenID Connect Provider. See [RFC 7517](https://tools.ietf.org/html/rfc7517#appendix-A.1) for syntax and examples.
+    A set of JWKs that is used to sign, encrypt and decrypt tokens exchanged with the OpenID Connect Provider. See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517#appendix-A.1) for syntax and examples.
 
 
 ## Sample

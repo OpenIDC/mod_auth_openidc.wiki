@@ -18,7 +18,7 @@ There are two modes for validation of access tokens, remote and local, described
 ## Remote Validation
 Remote validation consists of calling out to an OAuth 2.0 Authorization Server in a so-called "introspection" or "validation" call. This works with arbitrary token types since the token is opaque to the Resource Server. **mod_auth_openidc** supports a number of API variants between the Resource Server and the Authorization server to validate the token:
 - any Authorization Server that conforms to the IETF spec RFC 7662 on Token Introspection:  
-  https://tools.ietf.org/html/rfc7662
+  https://datatracker.ietf.org/doc/html/rfc7662
 - PingFederate >= 6.x
 - Google OAuth 2.0
 
@@ -57,11 +57,43 @@ Local validation can be used with bearer access tokens that are JSON Web Tokens.
     #OIDCOAuthVerifyCertFiles ([<kid>#]<filename>)+
 
 
+### Binding locally validated tokens to this Resource Server
+
+*(available since version 2.4.20)*
+
+**A signature check on its own does not tell you that a JWT access token was meant for _this_ resource server.** Without the settings below, any token signed by the configured key (or key set) is accepted - including one the Authorization Server issued for a completely different resource server - and its claims are then used to set `REMOTE_USER`. Configure at least an audience whenever the Authorization Server signs tokens for more than one audience with the same key:
+
+    # The audience value(s) that identify this resource server, matched against the "aud" claim in
+    # locally validated JWT access tokens. A token is accepted when its "aud" claim - a string, or an
+    # array that contains at least one of the configured values - matches.
+    # When not defined the "aud" claim is not verified at all.
+    #OIDCOAuthVerifyAudience <value>+
+
+    # The issuer that locally validated JWT access tokens must have been issued by, matched against
+    # the "iss" claim in the token.
+    # When not defined the "iss" claim is not verified.
+    #OIDCOAuthVerifyIssuer <issuer>
+
+Both are also applied to claims served from the validation cache, which is keyed on the token and the crypto passphrase and is therefore shared between virtual hosts that inherit the same `OIDCCryptoPassphrase`. A startup warning is logged when JWT access tokens are validated locally without an audience configured.
+
+On releases older than 2.4.20 - and as an additional defence on any release - the same check can be expressed in the authorization policy, which is a good habit regardless:
+
+```apache
+<Location /api>
+  AuthType oauth20
+  Require claim aud:<this-resource-server>
+</Location>
+```
+
+i.e. use that instead of a plain `Require valid-user`. See advisory [GHSA-wcvh-g65p-v576](https://github.com/OpenIDC/mod_auth_openidc/security/advisories/GHSA-wcvh-g65p-v576).
+
+Note that since 2.4.20 an `exp` claim is also *required* in locally validated JWT access tokens; previously it was optional, so a token without an expiry was accepted indefinitely.
+
 # Authorization Server Metadata - RFC 8414
 *(available since version 2.3.7rc3)*  
-If your Authorization Server supports publishing a metadata document according to [RFC 8414](https://tools.ietf.org/html/rfc8414) you can specify:
+If your Authorization Server supports publishing a metadata document according to [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) you can specify:
 
-    # URL where Authorization Provider Provider metadata can be found (e.g. https://example.com/.well-known/oauth-authorization-server)
+    # URL where Authorization Server metadata can be found (e.g. https://example.com/.well-known/oauth-authorization-server)
     # as defined in RFC 8414. The obtained metadata will be cached and refreshed every 24 hours.
     # If set, individual entries below will not have to be configured but can be used to add
     # extra entries/endpoints to settings obtained from the metadata.
@@ -99,22 +131,23 @@ A different authentication method would be set with:
 ##### Remote Validation
 To setup remote validation of access tokens issued by Keycloak you'll need to configure a confidential client in Keycloak and configure those credentials in `OIDCOAuthClientID` and `OIDCOAuthClientSecret`.
 
-*Be aware that you'll have call the introspection endpoint using the same `<host>:<port>` combo as the one that was used when the token was obtained by the client in the call to the token endpoint otherwise the introspection result will always be `{ "active": "false" }`.*
+*Be aware that you'll have call the introspection endpoint using the same `<host>:<port>` combo as the one that was used when the token was obtained by the client in the call to the token endpoint otherwise the introspection result will always be `{"active": false}`.*
 ```
-OIDCOAuthIntrospectionEndpoint https://<host:port>/auth/realms/<realm>/protocol/openid-connect/token/introspect
+OIDCOAuthIntrospectionEndpoint https://<host:port>/realms/<realm>/protocol/openid-connect/token/introspect
 OIDCOAuthIntrospectionEndpointParams token_type_hint=access_token
 OIDCOAuthClientID <client_id>
 OIDCOAuthClientSecret <client_secret>
 ```
 ##### Local Validation
-Alternatively one can configure local validation since Keycloak issues JWT tokens which can be verified by keys published on Keycloak's JWKs URL. That URL be configured in the `OIDCOAuthVerifyJwksUri` primitive.
-
-*Temporary: since Keycloak includes an "issued at" timestamp (`"iat"`) in the JWT, the "slack" for that needs probably to be increased using `OIDCIDTokenIatSlack` but that affects OpenID Connect `id_token` validation as well and has a max of `3600` seconds. If you want to use local validation and get around the "iat" limitation mentioned you need to upgrade to 2.3.3rc0 or newer which doesn't put restrictions on the "iat" value.*
+Alternatively one can configure local validation, since Keycloak issues JWT tokens which can be verified by keys published on Keycloak's JWKs URL. That URL can be configured in the `OIDCOAuthVerifyJwksUri` primitive.
 
 ```
-OIDCOAuthVerifyJwksUri https://<host:port>/auth/realms/<realm>/protocol/openid-connect/certs
-OIDCIDTokenIatSlack 3600
+OIDCOAuthVerifyJwksUri https://<host:port>/realms/<realm>/protocol/openid-connect/certs
+OIDCOAuthVerifyIssuer https://<host:port>/realms/<realm>
+OIDCOAuthVerifyAudience <this-resource-server>
 ```
+
+*Note: the `/auth` path prefix shown in older documentation was dropped in Keycloak 17; on older Keycloak versions use `/auth/realms/<realm>/...` instead.*
 
 ## PingFederate
 
@@ -166,9 +199,7 @@ client accessing the protected resources got its access token is not relevant to
 
 OAuth-Apis https://github.com/OAuth-Apis/apis
 
-    # rpm -ivh  https://dl.fedoraproject.org/pub/epel/7/x86_64/h/hiredis-0.12.1-1.el7.x86_64.rpm
-    # rpm -ivh  ftp://fr2.rpmfind.net/linux/centos/7.1.1503/os/x86_64/Packages/jansson-2.4-6.el7.x86_64.rpm
-    # rpm -ivh https://github.com/OpenIDC/mod_auth_openidc/releases/download/v1.8.6/mod_auth_openidc-1.8.6-1.el7.centos.x86_64.rpm
+*(historical example; install a current mod_auth_openidc package from the [Releases](https://github.com/OpenIDC/mod_auth_openidc/releases) page rather than the versions originally named here)*
 
     # vi /etc/httpd/conf/httpd.conf
 
@@ -203,7 +234,7 @@ The 3rd party will redirect to my login server, the end user will log in, redire
 
 The secret sauce here is that phpOIDC does not have a token validate features, at least one that conforms to the spec at:
 
-https://tools.ietf.org/html/draft-ietf-oauth-introspection-05
+https://datatracker.ietf.org/doc/html/draft-ietf-oauth-introspection-05
 
 Then answer is you have to add your own `validatetoken` function to phpOIDC.
 
