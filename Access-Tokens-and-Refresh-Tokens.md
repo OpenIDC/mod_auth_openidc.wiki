@@ -1,7 +1,7 @@
 ### Access Tokens and Refresh Tokens
 
 The `access_token` that **mod_auth_openidc** receives from the OP will be used by the module
-itself against the `user_info` endpoint of the OP (if configured) to resolve extra claims about
+itself against the `userinfo` endpoint of the OP (if configured) to resolve extra claims about
 the user. Besides that an application may be interested in the `access_token` to use it against
 other OAuth 2.0 protected APIs, typically when additional scopes have been requested in addition
 to the OpenID Connect scopes (using `OIDCScope`).
@@ -35,9 +35,12 @@ The following `error_code` values have been defined:
     no_access_token                 no access_token parameter was passed
     no_access_token_exists          no access_token exists in the session
     no_access_token_match           the access_token provided did not match the one stored in the session
-    no_refresh_token_exists         no refresh_token exists in the session
-    session_corruption              the session is corrupt, i.e internal error
-    refresh_failed                  refreshing the access_token with the provider failed
+    session_corruption              the provider associated with the session could not be resolved,
+                                    i.e. internal error
+    refresh_failed                  refreshing the access_token with the provider failed; this also
+                                    covers the case where no refresh_token exists in the session
+    error saving session            the refreshed tokens could not be stored in the session,
+                                    i.e. internal error (URL-encoded as error%20saving%20session)
 
 When an `error_code` parameter is returned to the `return_to` URL it means that the `access_token` has not been refreshed and the caller should take appropriate action, i.e. it can no longer assume that the old `access_token` is valid.
 

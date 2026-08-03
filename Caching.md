@@ -38,12 +38,12 @@ The following information is cached:
 
 ### Shared Memory
 
-For shared memory caching you can configure the number of fixed size slots that are available for caching. As you'll note from the previous section, these slots are used for caching 6 different pieces of information, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 10000. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
+For shared memory caching you can configure the number of fixed size slots that are available for caching. As you'll note from the previous section, these slots are used for all of the different pieces of information listed there, they're not just for user sessions. The default setting for the maximum number of elements that can be cached simultaneously is 10000. The cache will use a Least Recently Used (LRU) strategy for re-using slots if all slots are occupied.
 ```apache
     OIDCCacheType shm
     OIDCCacheShmMax <number-of-slots>
 ```
-The size of the cache key is a compiled in setting of 512 bytes. The cache value slot size is 16384 bytes by default and can be configured (with a minimum of 8192 bytes) with the following setting (calculate in 512+17 bytes of non-payload overhead):
+The size of the cache key is a compiled in setting of 512 bytes. The default entry size is 16928 bytes (16384 value + 512 key + 32 bytes of non-payload overhead) and can be configured with the following setting, with a minimum of 8736 bytes and a value that must be a multiple of 8:
 ```apache
     OIDCCacheShmEntrySizeMax <bytes>
 ```
@@ -98,6 +98,14 @@ Since version 2.4.11.4 the following option is available for setting the usernam
 If required you can specify the database to be selected on the Redis/Valkey server as follows:
 ```apache
     OIDCRedisCacheDatabase <index>
+```
+The connect and command timeouts can be tuned with:
+```apache
+# Timeout (in seconds) for connecting to the Redis/Valkey server.
+#OIDCRedisCacheConnectTimeout <seconds>
+
+# Timeout (in seconds) waiting for a response from the Redis/Valkey server.
+#OIDCRedisCacheTimeout <seconds>
 ```
 
 ### Redis/Valkey TLS / Redis/Valkey Cluster (TLS) / Redis/Valkey Sentinel (TLS)
@@ -154,6 +162,17 @@ For file based caching you'll need to specify the path where the (temporary) fil
     OIDCCacheDir <directory>
     OIDCCacheFileCleanInterval <seconds>
 ```
+## Cache Encryption
+
+By default the cache contents are encrypted using a key derived from `OIDCCryptoPassphrase`. This can be turned off (or forced on) with:
+```apache
+# Encrypt the cache contents. The default is "On" for all cache types except "shm",
+# for which the default is "Off" since that cache is only accessible to the Apache
+# processes themselves.
+#OIDCCacheEncrypt [On|Off]
+```
+Note that all nodes sharing a memcache/redis/file cache must agree on both this setting and on `OIDCCryptoPassphrase`.
+
 ## Advanced Options
 
 For session caching (and only for session caching) there's an option to use client side caching where all session state is encoded in a browser cookie as opposed to the server side caching mechanisms listed above where state is stored server side, by configuring `OIDCSessionType`:

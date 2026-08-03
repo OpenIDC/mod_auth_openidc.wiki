@@ -16,7 +16,7 @@ For more information on how to configure parameters for the mod_auth_openidc ses
 ### 2. Provider Session
 
 Authentication of the user is performed by the OpenID Connect Provider. The Provider typically creates a Single Sign On session for the user, also tracked by a (Provider/SSO) cookie. This session (and its cookie) is independent from the session that mod_auth_openidc creates, and it has its own timeouts. This leads to a number of observations:
-- when the mod_auth_openidc session expires, the user will be redirected to the Provider for authentication; at that point the Provider SSO session may stil be active, the Provider does not prompt the user for authentication again (it is SSO after all), and the user will just return to the Apache server where a new mod_auth_openidc session is created i.e. without explicit authentication
+- when the mod_auth_openidc session expires, the user will be redirected to the Provider for authentication; at that point the Provider SSO session may still be active, the Provider does not prompt the user for authentication again (it is SSO after all), and the user will just return to the Apache server where a new mod_auth_openidc session is created i.e. without explicit authentication
 - when the Provider session expires, the module's session may still be valid and the user will be able to continue to use the application until mod_auth_openidc's session itself expires; then the user is redirected to the Provider for authentication and explicit authentication is required because there's no active SSO session at the Provider anymore
 - a logout of mod_auth_openidc, a logout at the Provider, or a logout from one of the other applications connected to the Provider, will only result in the termination of all sessions when [OpenID Connect Single Logout](https://github.com/OpenIDC/mod_auth_openidc/wiki#9-how-do-i-logout-users) has been configured **_for all those applications_**
 
@@ -36,12 +36,12 @@ When the user is redirected to the Provider for authentication, a state cookie i
 
 ### 2. ID token Timeout
 
-After successful authentication at the Provider, an ID Token is generated that is sent back to mod_auth_openidc. The ID Token contains a timeout that represents the maximum duration after which the token should no longer be accepted by mod_auth_openidc. Note that the ID Token merely represents a user authentication event and is not a session in itself, nor is related to any session. (see also [here](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L561))
+After successful authentication at the Provider, an ID Token is generated that is sent back to mod_auth_openidc. The ID Token contains a timeout that represents the maximum duration after which the token should no longer be accepted by mod_auth_openidc. Note that the ID Token merely represents a user authentication event and is not a session in itself, nor is related to any session. (see also the `OIDCIDTokenIatSlack` documentation in [auth_openidc.conf](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf))
 
 ### 3. Access Token Timeout
 
 After successful authentication at the Provider, an Access Token is generated that is sent back and stored by mod_auth_openidc. Note that the Access Token represents an access grant, it is not a session in itself, nor is related to any session. The access token is used for two purposes:
-- for calling the OpenID Connect UserInfo endpoint to obtain information about the authenticated user that is stored in the session; see [here](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L154-L160) to (optionally) keep this information up to date during the time that the session lives
+- for calling the OpenID Connect UserInfo endpoint to obtain information about the authenticated user that is stored in the session; see the `OIDCUserInfoRefreshInterval` documentation in [auth_openidc.conf](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf) to (optionally) keep this information up to date during the time that the session lives
 - for passing it to a application that can use it to call (application specific) OAuth 2.0 protected APIs, see also [here](https://github.com/OpenIDC/mod_auth_openidc/wiki/Access-Tokens-and-Refresh-Tokens)
 
 The Access Token has an associated timeout after which API requests using it will fail. If a refresh token was also returned by the Provider, one can optionally configure the module to obtain a new access token in a just-in-time fashion, see https://github.com/OpenIDC/mod_auth_openidc/wiki/Single-Page-Applications#refresh-access-token-ahead-of-expiry
@@ -56,11 +56,11 @@ The module's session timeout and behaviour can cause inconvenience for applicati
 
 1. increase `OIDCSessionInactivityTimeout`
 
-   Set it to the maximum time that users have to complete the form; note that this is a global setting that applies to every pages and every request.
+   Set it to the maximum time that users have to complete the form; note that this is a global setting that applies to every page and every request.
 
 2. set `OIDCPreservePost On`
 
-   This will aim to store the form data temporarily in the browser's HTML 5 session storage, redirect the user for authentication and then restore that data, see [here](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L901-L906) ; be aware that sensitive data may be stored and left in the browser in case the user never actually finishes the authentication roundtrip. This comes with limitations in size and data types and can only be used to store simple POST name/value pairs.
+   This will aim to store the form data temporarily in the browser's HTML 5 session storage, redirect the user for authentication and then restore that data, see the `OIDCPreservePost` documentation in [auth_openidc.conf](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf); be aware that sensitive data may be stored and left in the browser in case the user never actually finishes the authentication roundtrip. This comes with limitations in size and data types and can only be used to store simple POST name/value pairs.
 
 3. keep the session alive on the Form page
 
@@ -79,6 +79,6 @@ SPAs may call endpoints/APIs in two ways:
 
 _Note that an XHR request can never be used to reliably authenticate the user since there is no user interface that can be presented to the end-user. One should not rely on application/session/SSO cookies as a workaround, nor should one try to authenticate in iframes or in other non-interactive ways, which would defeat the point of trying to get the user to re-authenticate anyhow._
 
-In case a timeout occurs, a 401 is returned to the SPA. This behaviour can be configured with [`OIDCUnAuthAction`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.2/auth_openidc.conf#L840-L886). Upon receiving the 401, the SPA should reload the application by refreshing the parent window, after which an authentication roundtrip will occur and a new session with new tokens is created.
+In case a timeout occurs, a 401 is returned to the SPA. This behaviour can be configured with [`OIDCUnAuthAction`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf). Upon receiving the 401, the SPA should reload the application by refreshing the parent window, after which an authentication roundtrip will occur and a new session with new tokens is created.
 
 See also: https://github.com/OpenIDC/mod_auth_openidc/wiki/Single-Page-Applications

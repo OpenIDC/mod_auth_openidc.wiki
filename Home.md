@@ -70,7 +70,7 @@ If the OP supports [Front Channel Logout](https://openid.net/specs/openid-connec
 
 If the OP supports [Back Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) the `backchannel_logout_uri` for the **mod_auth_openidc** Client should be configured to `<OIDCRedirectURI>?logout=backchannel`.
 
-If the OP is PingFederate and the "OpenID Connects Settings" in the "Authorization Server Settings" have been configured with "Track User Sessions for Logout", then the "Logout URIs" for the ***mod_auth_openidc** Client should be set to `<OIDCRedirectURI>?logout=img`.
+If the OP is PingFederate and the "OpenID Connects Settings" in the "Authorization Server Settings" have been configured with "Track User Sessions for Logout", then the "Logout URIs" for the **mod_auth_openidc** Client should be set to `<OIDCRedirectURI>?logout=img`.
 
 ### 10. Can you show me a simple application?
 
@@ -90,7 +90,7 @@ Here's a minimal PHP sample application:
 
 You can download pre-built binary packages for common recent releases of Debian/Ubuntu and CentOS/Redhat from the Github [Releases](https://github.com/OpenIDC/mod_auth_openidc/releases) pages.
 
-**mod_auth_openidc** is also available through the package repositories of various Linux distributions through typically that results in an older version.
+**mod_auth_openidc** is also available through the package repositories of various Linux distributions though typically that results in an older version.
 
 FreeBSD users can use one of the following two options to install mod_auth_openidc:
 - To install the port: `cd /usr/ports/www/mod_auth_openidc/ && make install clean`
@@ -148,7 +148,7 @@ if ($handle = opendir($metadata_dir)) {
 
 ### 13. How can I add custom parameters to the authorization request?
 
-- **a.** When using a single statically configured provider, you can add one ore more URL-encoded `<name>=<value` parameters to the `OIDCAuthRequestParams` in the Apache configuration, as in:
+- **a.** When using a single statically configured provider, you can add one or more URL-encoded `<name>=<value>` parameters to the `OIDCAuthRequestParams` in the Apache configuration, as in:
 
     ```apache
     OIDCAuthRequestParams hd=example.com&approval_prompt=force
@@ -166,9 +166,9 @@ if ($handle = opendir($metadata_dir)) {
 
         <oidc_callback>?target_link_uri=<target_link_uri>&iss=[<issuer>|<domain>|<e-mail-style-account-name>][&login_hint=<name>][&auth_request_params=<urlencoded-query-string>]
 
- Its value would contain dynamically determined custom parameters that need to be passed in the authorization requests and as such it is the runtime equivalent of the static `OIDCAuthRequestParams` configuration value and the `auth_request_params` in the `.conf` file. If you use more than one of the previous settings you'll need to make sure they do not conflict. Note that nested URL encoding is required e.g. passing both `prompt=consent` and `max_auth_age=0` would result in:
+ Its value would contain dynamically determined custom parameters that need to be passed in the authorization requests and as such it is the runtime equivalent of the static `OIDCAuthRequestParams` configuration value and the `auth_request_params` in the `.conf` file. If you use more than one of the previous settings you'll need to make sure they do not conflict. Note that nested URL encoding is required e.g. passing both `prompt=consent` and `max_age=0` would result in:
 
-        auth_request_params=prompt%3Dconsent%26max_auth_age%3D0
+        auth_request_params=prompt%3Dconsent%26max_age%3D0
 
 - **d.** Lastly and deprecated, for versions of **mod_auth_openidc** older than 1.6.0 and configurations that don't use `OIDCProviderMetadataURL` or need to override the `authorization_endpoint` setting in there, you can also set the `OIDCProviderAuthorizationEndpoint` and add parameters to that, as in:
 
@@ -178,7 +178,7 @@ if ($handle = opendir($metadata_dir)) {
 Since version 2.3.0 there is also an option to add custom parameters to the authentication request based on the path that is accessed with `OIDCPathAuthRequestParams`, typically used to realize step-up authentication scenario's, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/Step-up-Authentication
 
 Since version 2.3.11rc1 one can pass on query parameters from the request to the authorization
-request by adding e.g. "foo=#" which which will dynamically pull in the query parameter value
+request by adding e.g. "foo=#" which will dynamically pull in the query parameter value
 from the request query parameter and add it to the authentication request to the OP, as in:
 
 ```apache
@@ -191,7 +191,7 @@ Yes, by using a custom parameter in the authentication request as described in t
 
 ### 15. Does **mod_auth_openidc** implement OpenID Connect Session Management?
 
-Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/Session-Management.
+Yes, the functionality as specified in OpenID Connect Session Management draft 21 was added since release 1.6.0, see: https://github.com/OpenIDC/mod_auth_openidc/wiki/OpenID-Connect-Session-Management.
 
 ### 16. What does a minimal Apache configuration file look like?
 ```apache
@@ -241,7 +241,7 @@ You might need to explicitly configure Apache to use these in your vhost configu
 SetEnv https_proxy "http://proxy.example.com"
 ```
 
-You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.12.3/auth_openidc.conf#L839-L842
+You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf
 
 ### 18. How do the `state` and `session` cookies work?
 
@@ -252,22 +252,26 @@ See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Cookies
 Since release 2.4.14 you should use standard Apache [ErrorDocument](https://httpd.apache.org/docs/2.4/custom-error.html) directives to handle the errors that come in as environment variables. The following variables are available:
 - `REDIRECT_OIDC_ERROR` contains the error message
 - `REDIRECT_OIDC_ERROR_DESC` contains a description of the error
-- `REDIRECT_OIDC_AUTHZ_ERROR` contains a description of the scopes that did not match in case of a `Require claim` authorization error resulting in a `HTTP 403 Forbidden` response
+- `REDIRECT_OIDC_AUTHZ_ERROR` contains the arguments of the `Require claim` directive(s) that did not match, comma-separated, in case of an authorization error resulting in a `HTTP 403 Forbidden` response
 
 Use of the `OIDCHTMLErrorTemplate` configuration directive was deprecated in versions >= 2.4.14 and removed since version 2.4.16.2.
 
 ### 20. Why is my ticket closed as invalid?
 
-Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/OpenDC/mod_auth_openidc/blob/master/.github/issue_template.md) when you created the issue. As mentioned in the [README.md](https://github.com/OpenIDC/mod_auth_openidc?tab=readme-ov-file#community), the issue tracker is not for end users, the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
+Because you neglected, did not read and deliberately deleted the text that showed up in the [issue template](https://github.com/OpenIDC/mod_auth_openidc/tree/master/.github/ISSUE_TEMPLATE) when you created the issue. As mentioned in the [README.md](https://github.com/OpenIDC/mod_auth_openidc?tab=readme-ov-file#community), the issue tracker is not for end users, the [Discussions](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum is for questions and discussions. This means that the issue tracker:
 - is **NOT** for questions in general, this includes questions about configuration, behavior, etc.
 - is **NOT** for questions about your specific setup, environment or operating system package manager
 - is **NOT** for questions about other products or interoperability with those
 - is **NOT** for remarks about how good or bad mod_auth_openidc is
 - is **NOT** for remarks about how bad the author is to neglect your question, not giving you support for free and how you won't use mod_auth_openidc at all now because it really sucks
 
-If you have concluded that you've found a bug or a valid non-existing feature request, **you must confirm this on the [Discussons](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum**, and provide exhaustive information about your setup.
+If you have concluded that you've found a bug or a valid non-existing feature request, **you must confirm this on the [Discussions](https://github.com/OpenIDC/mod_auth_openidc/discussions) forum**, and provide exhaustive information about your setup.
 
-### 21. How can I identify mod_auth_openidc?
+### 21. How do I use DPoP, mutual TLS or the FAPI 2.0 profile?
+
+See: https://github.com/OpenIDC/mod_auth_openidc/wiki/Security-Profiles-and-Token-Binding
+
+### 22. How can I identify mod_auth_openidc?
 
 An external entity (user, provider) can observe the protocol flow to find out that it is interacting through mod_auth_openidc in the following ways:
 - client side: by inspecting the state cookie(s) in the browser,  
@@ -277,7 +281,7 @@ An external entity (user, provider) can observe the protocol flow to find out th
   named mod_auth_openidc_session unless the default is modified with `OIDCCookie`
 
 - client/provider side: by inspecting the fixed order of the parameters in an authentication request:  
- `response_type, scope, client_id, state, redirect_uri, nonce, code_challenge, code_challenge_method, response_mode, login_hint, id_token_hint, <extra-configured-parameters>`
+ `response_type, scope, client_id, state, redirect_uri, nonce, code_challenge, code_challenge_method, response_mode, login_hint, id_token_hint, prompt, <extra-configured-parameters>`
 
 - provider side: by inspecting the fixed order of the parameters in the token request:  
  `grant_type=authorization_code, code, redirect_uri, code_verifier, <extra-configured-parameters>`

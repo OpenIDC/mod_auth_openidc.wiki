@@ -14,8 +14,8 @@ Most of your URLs and other things you'll need can be found by hitting a JSON en
 
 We'll go over how to get the information you need here.
 
-1. Your `tenant_id` can be found in your [Azure Portal AD Settings Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties). It will be referred to as the `Directory ID`
-2. Your `app_id`. This you get when you create a new App in the [Azure Portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps). We will need this in module configuration as `OIDCClientID`
+1. Your `tenant_id` can be found under `Overview` in the [Microsoft Entra admin center](https://entra.microsoft.com/). It is referred to as the `Directory (tenant) ID`
+2. Your `app_id`. This you get when you register a new application under `App registrations` in the [Microsoft Entra admin center](https://entra.microsoft.com/). We will need this in module configuration as `OIDCClientID`
 3. Your app's `client_secret`. You'll get this when you go through setting up the rest of the newly registered App you just created. It will be referred to as the `OIDCClientSecret` in our module configuration.
 4. The `some_custom_passphrase` should be something you generate that's lengthy and specific to your server. Generally, this is some 32-character long thing, like: `ZasT5bgtwzA4RKcGPz68wvWVtBj8dzwV` or some such.
 5. Add `upn` to your `Token configuration`. We will need it for `OIDCRemoteUserClaim` in module configuration.
@@ -24,7 +24,7 @@ We'll go over how to get the information you need here.
 
 ## Create new Application
 
-Login to https://aad.portal.azure.com (or https://portal.azure.com)
+Login to https://entra.microsoft.com (or https://portal.azure.com)
 
 App registrations
 
@@ -82,7 +82,8 @@ OIDCClientID [app_id]
 OIDCClientSecret [app_password]
 OIDCCryptoPassphrase [some_custom_passphrase]
 
-OIDCScope "openid profile" // add offline_access for a refresh token
+# add offline_access to the scope below if you need a refresh token
+OIDCScope "openid profile"
 OIDCRemoteUserClaim upn
 ```
 
@@ -94,12 +95,10 @@ Then use your config in `Location` or `Directory` directives as follows:
     SSLOptions +StdEnvVars
 
     AuthType openid-connect
-    require valid-user
+    Require valid-user
 
     Options Includes FollowSymLinks
     AllowOverride AuthConfig Limit
-    Order allow,deny
-    Allow from all
 </Location>
 ```
 
@@ -121,12 +120,12 @@ The group name is the `sAmAccountName`. Of course this can be adjusted in the cl
 
 ## Customizing Claims
 
-You may be able to customize claims returned by Entra ID / Azure https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-claims-mapping to add additional information.
+You may be able to customize claims returned by Entra ID / Azure, see https://learn.microsoft.com/en-us/entra/identity-platform/reference-claims-customization to add additional information.
 
 ### Example: Adding groups to claims in Entra ID / Azure
 
 1. Open app registration created earlier
-2. Go to Manager > Token configuration
+2. Go to Manage > Token configuration
 3. + Add groups claims
 4. Select the groups you want to add and select format (Group Id, sAMAccountName, ...).
 5. Click on "Add" button

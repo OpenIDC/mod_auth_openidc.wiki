@@ -6,7 +6,7 @@ However, the Implicit Grant type has been deprecated in recent [OAuth 2.0 best p
 
 It has a number of drawbacks (described [here](https://hanszandbelt.wordpress.com/2017/02/24/openid-connect-for-single-page-applications/)) which is why `mod_auth_openidc` offers an alternative and arguably more secure way of handling OpenID Connect for Single Page Applications, described below. This approach makes the module serve as a secure backend for the SPA, where all OAuth 2.0 protocol handling is done in the backend and the SPA communicates with a backend using a traditional plain session cookie, without requiring any knowledge of OAuth 2.0.
 
-_Update Nov 2021: this approach started in 2017 is nowadays more universally accepted under the name "OAuth 2.0 Backend For Frontend" and expected to be published as a standardize guideline, possibly with standardized protocol interactions and endpoints._
+_Update: this approach, started in 2017, is nowadays more universally accepted under the name "OAuth 2.0 Backend For Frontend" (BFF) and is described in the IETF Best Current Practice draft [OAuth 2.0 for Browser-Based Applications](https://datatracker.ietf.org/doc/draft-ietf-oauth-browser-based-apps/)._
 
 # Session Info
 
@@ -60,7 +60,7 @@ Since version 2.3.10rc0 mod_auth_openidc supports autonomous access token refres
 
 ```apache
 # Specify the minimum time-to-live for the access token stored in the OIDC session.
-# When the access token expiry timestamp (or at tleast the hint given to that) is less than this value,
+# When the access token expiry timestamp (or at least the hint given to that) is less than this value,
 # an attempt will be made to refresh the access token using the refresh token grant type with the OP.
 # This only has effect if a refresh token was actually returned from the OP and an "expires_in" hint
 # was returned as part of the authorization response (and subsequent refresh token responses).
@@ -76,7 +76,7 @@ Note that the update frequency of the information returned from the UserInfo end
 
 ## Allowing both OAuth 2.0 and OpenID Connect
 
-In certain SPA use cases content may be served to browsers (as HTML) and to Javascript clients (as JSON) from the same path. In that case the mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
+In certain SPA use cases content may be served to browsers (as HTML) and to Javascript clients (as JSON) from the same path. In that case mod_auth_openidc needs to be able to consume and validate both OAuth 2.0 bearer Access Tokens as well as session cookies on the same path. In Apache speak this means specifying both `AuthType oauth20` and `AuthType openid-connect` in the same `Location` or `Directory`. This is handled by a 3rd directive `AuthType auth-openidc`.
 
 _**Caveat:** use this "mixed mode" with care as one typically wants to avoid to accept just any bearer token that was issued by your authorization server, so don't use just `Require valid-user`!_
 

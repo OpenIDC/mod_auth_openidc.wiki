@@ -14,7 +14,7 @@ A protected location is configured in the mod_auth_openidc module that enforces 
 
 ## Configure Curity Identity Server
 
-An [installation of the Curity Identity Server](https://curity.io/resources/operate/tutorials/setup/run-curity-docker/?utm_source=devloper.curity.io&utm_medium=Link&utm_content=Navigation) is required and the rest of this guide assumes that the [Curity Basic Setup Wizard](https://curity.io/resources/operate/tutorials/setup/first-config/) has been completed.
+An [installation of the Curity Identity Server](https://curity.io/resources/learn/) is required and the rest of this guide assumes that the [Curity Basic Setup Wizard](https://curity.io/resources/learn/) has been completed.
 
 
 ### Configure a client
@@ -24,13 +24,13 @@ An [installation of the Curity Identity Server](https://curity.io/resources/oper
 * Give it a name, for example `mod-auth-client` then click Create
 * In the Capabilities section, click Add capabilities
 * Choose `Code Flow` and click Next
-* Add the redirect URI of the application that is to be protected running in the Apache instance, ex https://apache-host/protected
+* Add the redirect URI configured in `OIDCRedirectURI` below, e.g. `https://apache-host/protected/redirect_uri`. Note that this must be a URL that is protected by mod_auth_openidc but does **not** point to any actual content.
 * Set a `Client Authentication` method. In this guide `Secret` will be used. Chose secret from the drop down menu and add a Secret that will later be used in the mod_auth_openidc module configuration
 * Click next and select Authenticator
 * In the `OAuth/OpenID Settings` section, select and add the `openidc` scope from the drop-down menu
 * Make sure to commit the changes
 
-This tutorial describing the configuration of the [Code Flow](https://curity.io/resources/operate/tutorials/flows/code-flow/) is also a good resource.
+The Curity [tutorials and guides](https://curity.io/resources/learn/) describing the configuration of the Code Flow are also a good resource.
 
 ### Optionally, configure an Authenticator
 
@@ -40,7 +40,7 @@ This tutorial describing the configuration of the [Code Flow](https://curity.io/
 * Choose a `Credentials Manager` and optionally an `Account Manager`
 * Make sure to commit the changes
 
-More details on configuring an Authenticator in Curity is outlined in this tutorial, [Setup a Username Authenticator](https://curity.io/resources/operate/tutorials/authentication/username-authenticator/).
+More details on configuring an Authenticator in Curity is outlined in this tutorial, [Curity authentication tutorials](https://curity.io/resources/learn/).
 
 ## Configure the mod_auth_openidc module
 
@@ -49,7 +49,7 @@ Install Apache httpd with the [mod_auth_openidc module](https://github.com/OpenI
 ### `auth_openidc.conf` example snippet
 
 ```
-OIDCRedirectURI /protected
+OIDCRedirectURI https://apache-host/protected/redirect_uri
 OIDCCryptoPassphrase MyPa$$phrase
 OIDCProviderMetadataURL https://idsvr.example.com/oauth/v2/oauth-anonymous/.well-known/openid-configuration
 ```
@@ -63,7 +63,7 @@ OIDCProviderTokenEndpoint https://idsvr.example.com/oauth/v2/oauth-token
 ### `openidc.conf` example snippet
 ```
 OIDCProviderMetadataURL https://idsvr.example.com/oauth/v2/oauth-anonymous/.well-known/openid-configuration
-OIDCRedirectURI /protected
+OIDCRedirectURI https://apache-host/protected/redirect_uri
 OIDCClientID mod-auth-client
 OIDCClientSecret MyPa$$w0rd
 OIDCCryptoPassphrase MyPa$$phrase

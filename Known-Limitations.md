@@ -1,6 +1,6 @@
 ### Parallel Rolling Refresh Token Grants
 
-When the Authorization Server rotates refresh tokens, mod_auth_openidc runs in a cluster, and is configured with `OIDCRefreshAccessTokenBeforeExpiry` and/or `OIDCUserInfoRefreshInterval`, parallel requests may lead to an inconsistent state across the cluster nodes. Note the the position of the OpenID Foundation working group on the use of rotating refresh tokens:
+When the Authorization Server rotates refresh tokens, mod_auth_openidc runs in a cluster, and is configured with `OIDCRefreshAccessTokenBeforeExpiry` and/or `OIDCUserInfoRefreshInterval`, parallel requests may lead to an inconsistent state across the cluster nodes. Note the position of the OpenID Foundation working group (the quote below is from the [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)) on the use of rotating refresh tokens:
 
 > NOTE 1: The use of refresh token rotation does not provide security benefits when used with confidential clients and sender-constrained access tokens. This specification prohibits the use of refresh token rotation for security reasons as it causes user experience degradation and operational issues whenever the client fails to store or receive the new refresh token and has no option to retry.
 
@@ -28,4 +28,4 @@ It is not possible to specify OpenID Connect Provider and Client primitives (`OI
 
 ### Authorization with `Require user` using `OIDCProviderAuthRequestMethod POST`
 
-Using `Require user` with `OIDCProviderAuthRequestMethod POST` does not work. In this case you are advised to use `Require claim:sub <value>` or any other claim that identifies the user uniquely to achieve the same. Alternatively you can switch back to the default `OIDCProviderAuthRequestMethod  GET`.
+Using `Require user` with `OIDCProviderAuthRequestMethod POST` does not work. In this case you are advised to use `Require claim sub:<value>` or any other claim that identifies the user uniquely to achieve the same. Alternatively you can switch back to the default `OIDCProviderAuthRequestMethod  GET`.

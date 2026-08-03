@@ -1,7 +1,7 @@
 Since version 2.4.15.1 mod_auth_openidc allows for collection and retrieval of a number of metrics that are designed to be used in systems monitoring and alerting tools such as [Prometheus](https://prometheus.io/docs/introduction/overview/).
 
 ### Metrics
-The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.16.8/auth_openidc.conf#L1079-L1092) primitive configures the top level classes of metrics that will be collected.
+The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf) primitive configures the top level classes of metrics that will be collected.
 
 #### Classes
 ```
@@ -9,7 +9,7 @@ authtype        Request counter, overall and per AuthType: openid-connect, oauth
 authn           Authentication request creation and response processing.
 authz           Authorization errors per OIDCUnAutzAction (per Require statement, not overall).
 require.claim   Match/failure count of Require claim directives (per Require statement, not overall).
-claim.*.        Claims per value (added in 2.4.16.8).
+claim           Claims per value (added in 2.4.16.8).
 provider        Requests to the provider [token, userinfo, metadata] endpoints.
 session         Existing session processing.
 cache           Cache read/write timings and errors.
@@ -18,12 +18,12 @@ content         Requests to the content handler, per type of request: info, metr
 ```
 
 Metrics are recorded and published per defined virtual host in Apache. Two types of metrics exists:
-- timers: recorded as a histogram: count, sum and (10) buckets [5000ms-0.1ms]
+- timers: recorded as a histogram: count, sum and 11 buckets (0.1, 0.5, 1, 5, 10, 50, 100, 500, 1000 and 5000 ms, plus `+Inf`)
 - counters: recorded as a cumulative total
 
 #### Timers
 ```
-authtype.handler     Histogram of the overall authz+authz processing time.
+authtype.handler     Histogram of the overall authn+authz processing time.
 authn.request        Histogram of authentication requests.
 authn.response       Histogram of authentication responses.
 session.valid        Histogram of successfully validated existing sessions.
@@ -78,15 +78,18 @@ redirect_uri.request.session           Nr of session management requests to the 
 redirect_uri.request.refresh           Nr of refresh access token requests to the redirect URI.
 redirect_uri.request.request_uri       Nr of Request URI calls to the redirect URI.
 redirect_uri.request.remove_at_cache   Nr of access token cache removal requests to the redirect URI.
-redirect_uri.request.session           Nr of revoke session requests to the redirect URI.
+redirect_uri.request.revoke_session    Nr of revoke session requests to the redirect URI.
 redirect_uri.request.info              Nr of info hook requests to the redirect URI.
+redirect_uri.request.dpop              Nr of DPoP proof requests to the redirect URI.
 redirect_uri.error.provider            Nr of provider authentication response errors received at the redirect URI.
 redirect_uri.error.invalid             Nr of invalid requests to the redirect URI.
 content.request.declined               Nr of requests declined by the content handler.
 content.request.info                   Nr of info hook requests to the content handler.
+content.request.dpop                   Nr of DPoP proof requests to the content handler.
 content.request.jwks                   Nr of JWKs requests to the content handler.
 content.request.discovery              Nr of discovery requests to the content handler.
 content.request.post-preserve          Nr of HTTP POST preservation requests to the content handler.
+content.request.authn-post             Nr of HTTP POST authentication requests to the content handler.
 content.request.unknown                Nr of unknown requests to the content handler.
 ```
 
@@ -95,7 +98,7 @@ content.request.unknown                Nr of unknown requests to the content han
 The measurements are recorded per virtual host in a local in-memory hash table for performance reasons. The local data is flushed to shared memory in a dedicated thread that runs every 5 seconds per virtual host. Notice that any data consumed on `OIDCMetricsPublish` is therefore max 5 seconds behind. The shared memory is shared between all of the virtual hosts configured on the same Apache instance. Retrieval of the data on `OIDCMetricsPublish` returns and resets the counters/timings for all virtual hosts.
 
 ### Retrieval
-The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/v2.4.16.8/auth_openidc.conf#L1094-L1103) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20)`. This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
+The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20`). This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
 ```apache
 <VirtualHost 192.168.0.200:8080>
   OIDCMetricsPublish  /metrics
@@ -106,9 +109,9 @@ Data can be retrieved in a number of formats (see below), using the `format` que
 
 ### Formats
 
-The URL configured in `OIDCMetricsData` returns the collected metrics data in a specified format, passed in the `format=<value>` query parameter. The folowing formats are supported, listed with their reset setting default:
+The URL configured in `OIDCMetricsPublish` returns the collected metrics data in a specified format, passed in the `format=<value>` query parameter. The following formats are supported, listed with their reset setting default:
 - `format=prometheus&reset=false` (default)  
-   the [Prometheus](#prometheus) [text-based exposition](https://github.com/prometheus/docs/blob/main/content/docs/instrumenting/exposition_formats.md) format
+   the [Prometheus](#prometheus) [text-based exposition](https://prometheus.io/docs/instrumenting/exposition_formats/) format
 - `format=json&reset=true`  
   [JSON](#json) a custom extended JSON format with descriptions and labels
 - `format=status&reset=false`  

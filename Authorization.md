@@ -40,7 +40,7 @@ Since version 2.3.0 nested claims are supported. Suppose your `id_token` contain
 			"region" : "CA",
 			"postal_code" : "90210",
 			"country" : "US"
-		},
+		}
 	},
 	"aud" : "HUNAV",
 	"jti" : "ad17ef6b7b380e3e61d9a9947086753b89ed7189368788d24115c7fe6a0b4f3d",
@@ -64,7 +64,7 @@ Suppose the following claims.
   {
     "roles": [
       "offline_access",
-      "uma_authorization",
+      "uma_authorization"
     ]
   }
 }
@@ -78,7 +78,7 @@ Require claim realm_access.roles:uma_authorization
 
 ##### Complex Expressions
 
-Support for complex authorization expressions that combine several claims in one expression is available since version 2.3.0 but only when compiled from source. [JQ](https://stedolan.github.io/jq/)-based claims expression matching can be compiled in when compiled from source with `--with-jq=<dir>` where `<dir>` points to a `libjq` installation directory. Expressions can then be defined with `Require claims_expr <expression>`, e.g.:
+Support for complex authorization expressions that combine several claims in one expression is available since version 2.3.0. [jq](https://jqlang.github.io/jq/)-based claims expression matching is compiled in when configuring with `--with-jq=<dir>`, where `<dir>` points to a `libjq` installation directory; the commercially licensed binaries ship with it enabled, the stock open source packages do not, so with those you have to build from source. Note that `OIDCFilterClaimsExpr`, `OIDCUserInfoClaimsExpr` and `Require claims_expr` do not exist at all in a build without jq, and Apache will refuse to start on an unknown directive. Expressions can then be defined with `Require claims_expr <expression>`, e.g.:
 ```apache
 Require claims_expr '.aud == "ac_oic_client" and (.scope | index("profile") != null)'
 ```
@@ -143,7 +143,7 @@ OIDCRedirectURI https://www.example.com/example/redirect_uri
   Require claim iss:https://p2.example.com
 </Location>
 ```
-Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in the last paragraph of https://github.com/OpenIDC/mod_auth_openidc/#openid-connect-sso-with-google-sign-in and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
+Note that if you're using different Google Apps providers, the `Require` directives would use the `hd` parameter as in `Require claim hd:<domain1>` and `Require claim hd:<domain2>` as explained in https://github.com/OpenIDC/mod_auth_openidc/wiki/Google-Accounts and the `OIDCDiscoverURL` would look like: `OIDCDiscoverURL https://www.example.com/example/redirect_uri?iss=accounts.google.com&auth_request_params=hd%3D<domain1>`.
 
 ### 4. Advanced
 
