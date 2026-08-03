@@ -1,6 +1,6 @@
 [Globus](https://www.globus.org/) is used by colleges and universities, research labs, and major research projects to manage research data. Globus provides an [OpenID Connect authentication service](https://docs.globus.org/api/auth/) that allows faculty, staff, and students to authenticate using campus authentication services at over 1,000 [InCommon](https://www.incommon.org/) and [eduGAIN](https://edugain.org/) institutions worldwide, [ORCID](https://orcid.org/), Google (used as [GSuite](https://gsuite.google.com/) by hundreds of academic institutions), and dozens of national research facilities. Globus allows users to choose the institution to authenticate with and returns the resulting identity data to the web application.
 
-[Register your Web app with Globus](https://docs.globus.org/api/auth/developer-guide/#register-app) to obtain a Client ID and Client Secret for your application. Assuming your callback address is `https://your.server.here/protected/redirect_uri`, use the following Apache configuration settings to authenticate using Globus.
+[Register your Web app with Globus](https://docs.globus.org/api/auth/developer-guide/#register-app) to obtain a Client ID and Client Secret for your application. Assuming your callback address is `https://your.hostname.here/protected/redirect_uri`, use the following Apache configuration settings to authenticate using Globus.
 ```
 # Load the mod_auth_openidc module
 LoadModule auth_openidc_module modules/mod_auth_openidc.so
@@ -13,10 +13,10 @@ OIDCRedirectURI          https://your.hostname.here/protected/redirect_uri
 OIDCCryptoPassphrase     ANY-LONG-RANDOM-SEQUENCE-OF-CHARACTERS
 OIDCScope                "openid email profile"
 
-# maps the prefered_username claim to the REMOTE_USER environment variable
+# maps the preferred_username claim to the REMOTE_USER environment variable
 OIDCRemoteUserClaim      preferred_username
 
-# Following line is needed for mod_oauth_openidc version >=2.4
+# Following line is needed for mod_auth_openidc version >= 2.4
 OIDCProviderTokenEndpointAuth client_secret_post
 
 # Specify the part of your server space that will require the user to login
@@ -34,7 +34,7 @@ name                          |The user's full name
 email                         |The user's email address                                 
 organization                  |The user's organization
 preferred_username            |userid@idp.domain; e.g., "harris@umich.edu"; see note below              
-​sub                           |Globus UUID for this user; will never change
+sub                           |Globus UUID for this user; will never change
 identity_provider_display_name|Human-readable name of the identity provider; e.g., "University of Michigan"    
 identity_provider             |Globus UUID of the identity provider; will never change  
 

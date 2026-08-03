@@ -1,6 +1,6 @@
 # Using mod_auth_openidc with SAP-CDC (previously Gigya)
 
-[SAP-CDC (previously Gigya)](http://https://developers.gigya.com//) and `mod_auth_openidc` can be combined for a simple integration of authentication services at the server level.  The Official SAP-CDC docs contains a [guide](https://developers.gigya.com/display/GD/OpenID+Provider+Setup#OpenIDProviderSetup-SetupGuide) to setting up the provider configuration.
+[SAP-CDC (previously Gigya)](https://developers.gigya.com/) and `mod_auth_openidc` can be combined for a simple integration of authentication services at the server level.  The Official SAP-CDC docs contains a [guide](https://developers.gigya.com/display/GD/OpenID+Provider+Setup#OpenIDProviderSetup-SetupGuide) to setting up the provider configuration.
 
 *Once you have configured the SAP-CDC as an OpenID Provider you can use mod_auth_openidc as an OpenID Connect Relying Party as described hereafter.*
 

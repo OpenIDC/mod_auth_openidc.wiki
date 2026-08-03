@@ -1,7 +1,11 @@
 Sample configuration for using Google as your OpenID Connect Provider running on
 `www.example.com` and `https://www.example.com/example/redirect_uri` registered
-as the *redirect_uri* for the client through the Google API Console. You will also
-have to enable the `Google+ API` under `APIs & auth` in the [Google API console](https://console.developers.google.com).
+as the *redirect_uri* for the client through the Google Cloud console. Create an OAuth 2.0
+Client ID of type "Web application" under `APIs & Services` > `Credentials` in the
+[Google Cloud console](https://console.cloud.google.com/apis/credentials) and configure the
+OAuth consent screen. (Older versions of this page told you to enable the `Google+ API`; that
+API was shut down in March 2019 and is neither available nor needed - the standard OpenID
+Connect `userinfo` endpoint serves the profile claims.)
 
 ```apache
 OIDCProviderMetadataURL https://accounts.google.com/.well-known/openid-configuration

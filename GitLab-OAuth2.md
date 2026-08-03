@@ -1,4 +1,4 @@
-Since [May 2017](https://gitlab.com/gitlab-org/gitlab-ce/issues/22323), GitLab works as an OpenID connect identity provider and can therefore be used directly. After [creating an API access key as admin in GitLab](https://docs.gitlab.com/ce/integration/oauth_provider.html) with the scope `openid`, your callback URL `https://<your-apache-server-with-openidc>/protected/redirect_uri` and retrieve all generated access tokens `<gitlab-application-id>` and `<gitlab-secret>`, you just set the following configuration entries:
+Since [May 2017](https://gitlab.com/gitlab-org/gitlab-foss/-/issues/22323), GitLab works as an OpenID connect identity provider and can therefore be used directly. After [creating an API access key as admin in GitLab](https://docs.gitlab.com/integration/oauth_provider/) with the scope `openid`, your callback URL `https://<your-apache-server-with-openidc>/protected/redirect_uri` and retrieve all generated access tokens `<gitlab-application-id>` and `<gitlab-secret>`, you just set the following configuration entries:
 
 ```
 OIDCRedirectURI          https://<your-apache-server-with-openidc>/protected/redirect_uri
