@@ -3,6 +3,8 @@ Since version 2.4.15.1 mod_auth_openidc allows for collection and retrieval of a
 ### Metrics
 The [`OIDCMetricsData`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf) primitive configures the top level classes of metrics that will be collected.
 
+Entries below that carry an `(added in <version>)` note were introduced after metrics were first released; everything else has been available from the start.
+
 #### Classes
 ```
 authtype        Request counter, overall and per AuthType: openid-connect, oauth20 and auth-openidc.
@@ -13,6 +15,7 @@ claim           Claims per value (added in 2.4.16.8).
 provider        Requests to the provider [token, userinfo, metadata] endpoints.
 session         Existing session processing.
 cache           Cache read/write timings and errors.
+logout          Front- and back-channel logout processing (added in 2.4.21).
 redirect_uri    Requests to the Redirect URI, per type.
 content         Requests to the content handler, per type of request: info, metrics, jwks, etc.
 ```
@@ -31,6 +34,8 @@ provider.metadata    Histogram of provider discovery document requests.
 provider.token       Histogram of provider token requests.
 provider.refresh     Histogram of provider refresh token requests.
 provider.userinfo    Histogram of provider userinfo requests.
+provider.jwks        Histogram of provider JWKs document requests (added in 2.4.21).
+provider.par         Histogram of provider pushed authorization requests (added in 2.4.21).
 cache.read           Histogram of cache read requests.
 cache.write          Histogram of cache write requests.
 ```
@@ -62,12 +67,21 @@ provider.refresh.error                 Nr of errors refreshing the access token 
 provider.userinfo.error                Nr of errors calling a provider userinfo endpoint.
 provider.http.connect.error.<string>   Nr of (libcurl) provider/network connectivity errors.
 provider.http.response.code.<code>     Nr of HTTP response code calling a provider endpoint.
+provider.jwks.error                    Nr of errors retrieving a provider JWKs document (added in 2.4.21).
+provider.par.error                     Nr of errors making a pushed authorization request to a provider (added in 2.4.21).
+provider.registration.error            Nr of errors registering a client dynamically at a provider (added in 2.4.21).
+provider.revocation.error              Nr of errors revoking a token at a provider revocation endpoint (added in 2.4.21).
+provider.dpop.retry                    Nr of provider calls retried with a fresh DPoP nonce (added in 2.4.21).
 session.error.cookie-domain            Nr of cookie domain validation errors for existing sessions.
 session.error.expired                  Nr of sessions that exceeded the maximum duration.
 session.error.refresh-access-token     Nr of errors refreshing the access token before expiry in existing sessions.
 session.error.refresh-user-info        Nr of errors refreshing claims from the userinfo endpoint in existing sessions.
 session.error.general                  Nr of existing sessions that failed validation.
+session.fallback-cookie                Nr of sessions stored in a browser cookie after a session cache write failure (added in 2.4.21).
 cache.cache.error                      Nr of cache read/write errors.
+cache.cache.retry                      Nr of cache operations retried after a backend failure (added in 2.4.21).
+logout.backchannel                     Nr of back-channel logout requests processed successfully (added in 2.4.21).
+logout.backchannel.error               Nr of back-channel logout requests rejected (added in 2.4.21).
 redirect_uri.authn.response.redirect   Nr of authentication responses received in a redirect.
 redirect_uri.authn.response.post       Nr of authentication responses received in a HTTP POST.
 redirect_uri.authn.response.implicit   Nr of (presumed) implicit authentication responses to the redirect URI.
@@ -80,16 +94,16 @@ redirect_uri.request.request_uri       Nr of Request URI calls to the redirect U
 redirect_uri.request.remove_at_cache   Nr of access token cache removal requests to the redirect URI.
 redirect_uri.request.revoke_session    Nr of revoke session requests to the redirect URI.
 redirect_uri.request.info              Nr of info hook requests to the redirect URI.
-redirect_uri.request.dpop              Nr of DPoP proof requests to the redirect URI.
+redirect_uri.request.dpop              Nr of DPoP proof requests to the redirect URI (added in 2.4.16).
 redirect_uri.error.provider            Nr of provider authentication response errors received at the redirect URI.
 redirect_uri.error.invalid             Nr of invalid requests to the redirect URI.
 content.request.declined               Nr of requests declined by the content handler.
 content.request.info                   Nr of info hook requests to the content handler.
-content.request.dpop                   Nr of DPoP proof requests to the content handler.
+content.request.dpop                   Nr of DPoP proof requests to the content handler (added in 2.4.16).
 content.request.jwks                   Nr of JWKs requests to the content handler.
 content.request.discovery              Nr of discovery requests to the content handler.
 content.request.post-preserve          Nr of HTTP POST preservation requests to the content handler.
-content.request.authn-post             Nr of HTTP POST authentication requests to the content handler.
+content.request.authn-post             Nr of HTTP POST authentication requests to the content handler (added in 2.4.16.11).
 content.request.unknown                Nr of unknown requests to the content handler.
 ```
 
