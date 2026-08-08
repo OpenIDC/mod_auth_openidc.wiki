@@ -59,7 +59,10 @@ If a Metadata URL is not used the needed URLs can be configured manually:
 OIDCProviderIssuer https://idsvr.example.com
 OIDCProviderAuthorizationEndpoint https://idsvr.example.com/oauth/v2/oauth-authorize
 OIDCProviderTokenEndpoint https://idsvr.example.com/oauth/v2/oauth-token
+OIDCProviderJwksUri https://idsvr.example.com/oauth/v2/oauth-anonymous/jwks
 ```
+`OIDCProviderJwksUri` is required: without it the keys needed to verify the ID token signature are never
+retrieved, so Apache starts without complaint and the first login fails.
 ### `openidc.conf` example snippet
 ```
 OIDCProviderMetadataURL https://idsvr.example.com/oauth/v2/oauth-anonymous/.well-known/openid-configuration

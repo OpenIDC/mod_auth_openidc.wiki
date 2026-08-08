@@ -241,7 +241,10 @@ You might need to explicitly configure Apache to use these in your vhost configu
 SetEnv https_proxy "http://proxy.example.com"
 ```
 
-You will also need to set `OIDCOutgoingProxy ` as documented here: https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf
+Note that `SetEnv` alone does **not** route the module's own outgoing calls through a proxy: it populates the
+request's CGI environment, not the server process environment that libcurl reads. The module sends its
+back-channel requests through the proxy configured with `OIDCOutgoingProxy`, so set that as documented here:
+https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf
 
 ### 18. How do the `state` and `session` cookies work?
 

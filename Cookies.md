@@ -82,12 +82,12 @@ Version 2.0.0 adds chunked session cookies that give a lot more room for storing
 - Set-Cookie may exceed size limit:
   - size of session cookie is too large when `OIDCSessionType client-cookie` is used
 
-            [warn] [client <ip>] oidc_util_set_cookie: the length of the cookie value (<size>) is greater than 4093(!) bytes, this may not work with all browsers/server combinations: consider switching to a server side caching!
+            [warn] [client <ip>] oidc_http_set_cookie: the length of the cookie value (<size>) is greater than 4093(!) bytes, this may not work with all browsers/server combinations: consider switching to a server side caching!
 
 - Cookie is corrupted
 
-        [warn] [client <ip>] oidc_session_load_cookie: cookie value possibly corrupted
-        [error] [client <ip>] oidc_crypto_aes_decrypt: EVP_DecryptFinal_ex failed: error:06065064:digital envelope routines:EVP_DecryptFinal_ex:bad decrypt
+        [error] [client <ip>] oidc_session_decode: could not verify secure JWT: cache value possibly corrupted
+        [error] [client <ip>] oidc_util_jwt_verify: decrypting JWE failed: <reason>
 
 - Cookie may exceed size limit
   - size of session cookie combined with other cookies is too large when `OIDCSessionType client-cookie` is used

@@ -24,8 +24,21 @@ turned on by hand. It configures:
 #OIDCProfile [ OIDC10 | FAPI20 ]
 ```
 
-Individual directives still override what the profile sets, so a profile is a starting point, not a
-lock.
+A profile sets defaults that individual directives can override, but not for everything: `FAPI20`
+enforces four settings regardless of what is configured, because the profile does not permit them to
+vary.
+
+| setting | under `FAPI20` |
+|---|---|
+| authentication request method | always PAR, whatever `OIDCProviderAuthRequestMethod` says |
+| PKCE | always `S256` |
+| token endpoint authentication audience | always the provider's issuer |
+| revocation endpoint authentication audience | always the provider's issuer |
+
+Everything else remains configurable. In particular the acceptable ID token `aud` values may be
+overridden, and DPoP stands down to the configured mode when access tokens are certificate-bound and
+the OP does not advertise DPoP support -- FAPI 2.0 section 5.3.2.1 accepts either mTLS binding or
+DPoP, so mandating DPoP would break the mTLS variant of the profile.
 
 # Pushed Authorization Requests (RFC 9126)
 

@@ -12,7 +12,7 @@ one of the following options:
 3. *Redis / Valkey*  
    shared across multiple Apache processes and/or servers, with
    an option for persistency across reboots and upgrades  
-   *Note: support for Redis/Valkey over TLS, Redis/Valkey Sentinel (TLS) and Redis/Valkey Cluster (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redisvalkey-tls--redisvalkey-cluster-tls--redisvalkey-sentinel-tls) below*
+   *Note: support for Redis/Valkey over TLS, Redis/Valkey Sentinel (TLS), Redis/Valkey Cluster (TLS) and Redis/Valkey failover (TLS) is available under a commercial license via sales@openidc.com, see the [docs](#redisvalkey-tls--redisvalkey-cluster-tls--redisvalkey-sentinel-tls) below*
 4. *file storage*  
    in a temp directory - possibly a shared file system across
    multiple Apache processes and/or servers
@@ -126,6 +126,34 @@ Sample config for Redis/Valkey Sentinel:
     OIDCRedisCacheServer 172.23.1.10:26379,172.23.1.20:26379,172.23.1.30:26379
     OIDCRedisCacheSentinelServiceName my_redis_master
 ```
+
+Sample config for Redis/Valkey failover, where the servers are plain Redis/Valkey instances rather than a
+cluster or a sentinel-managed set, and the module moves to the next one when the current one stops answering:
+```apache
+    OIDCCacheType redis-failover
+    OIDCRedisCacheServer 172.23.1.10:6379,172.23.1.20:6379,172.23.1.30:6379
+```
+
+Each tuple requires an explicit port and may carry credentials for that particular server, as
+`[<username>:<password>@]<hostname>:<port>`; tuples without credentials fall back to
+`OIDCRedisCacheUsername`/`OIDCRedisCachePassword`. The credentials are separated from the hostname at the
+**last** `@` and the username from the password at the **first** `:`, so a password may itself contain `:`
+and `@` while a username may contain neither. An empty username (`:<password>@<host>:<port>`) authenticates
+as the implicit `default` user:
+```apache
+    OIDCCacheType redis-failover
+    OIDCRedisCacheServer alice:s3cr3t@172.23.1.10:6379,172.23.1.20:6379
+```
+
+By default the module stays on whichever server is working once it has failed over, and the configured order
+only decides the order in which servers are tried when (re)connecting. `OIDCRedisCacheFailbackInterval`
+turns that list into a fixed preference order instead: at most once per interval the module probes servers
+earlier in the list, and moves the connection back as soon as one is reachable and reports the `master` role.
+```apache
+    OIDCRedisCacheFailbackInterval 60
+```
+Note that probing an unresponsive server can take up to `OIDCRedisCacheConnectTimeout` seconds during request
+processing, so pair failback with a low connect timeout.
 
 Sample config for Redis/Valkey over TLS, possibly combined with Redis/Valkey Cluster, Sentinel or standalone:
 ```apache
