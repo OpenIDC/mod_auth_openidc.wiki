@@ -15,7 +15,7 @@ claim           2.4.16.8   Claims per value.
 provider        2.4.15     Requests to the provider [token, userinfo, metadata] endpoints.
 session         2.4.15     Existing session processing.
 cache           2.4.15     Cache read/write timings and errors.
-logout          2.4.21     Front- and back-channel logout processing.
+logout          2.4.20.1   Front- and back-channel logout processing.
 redirect_uri    2.4.15     Requests to the Redirect URI, per type.
 content         2.4.15     Requests to the content handler, per type of request: info, metrics, jwks, etc.
 ```
@@ -34,8 +34,8 @@ provider.metadata    2.4.15     Histogram of provider discovery document request
 provider.token       2.4.15     Histogram of provider token requests.
 provider.refresh     2.4.15     Histogram of provider refresh token requests.
 provider.userinfo    2.4.15     Histogram of provider userinfo requests.
-provider.jwks        2.4.21     Histogram of provider JWKs document requests.
-provider.par         2.4.21     Histogram of provider pushed authorization requests.
+provider.jwks        2.4.20.1   Histogram of provider JWKs document requests.
+provider.par         2.4.20.1   Histogram of provider pushed authorization requests.
 cache.read           2.4.15     Histogram of cache read requests.
 cache.write          2.4.15     Histogram of cache write requests.
 ```
@@ -67,21 +67,21 @@ provider.refresh.error                 2.4.15     Nr of errors refreshing the ac
 provider.userinfo.error                2.4.15     Nr of errors calling a provider userinfo endpoint.
 provider.http.connect.error.<string>   2.4.15     Nr of (libcurl) provider/network connectivity errors.
 provider.http.response.code.<code>     2.4.15     Nr of HTTP response code calling a provider endpoint.
-provider.jwks.error                    2.4.21     Nr of errors retrieving a provider JWKs document.
-provider.par.error                     2.4.21     Nr of errors making a pushed authorization request to a provider.
-provider.registration.error            2.4.21     Nr of errors registering a client dynamically at a provider.
-provider.revocation.error              2.4.21     Nr of errors revoking a token at a provider revocation endpoint.
-provider.dpop.retry                    2.4.21     Nr of provider calls retried with a fresh DPoP nonce.
+provider.jwks.error                    2.4.20.1   Nr of errors retrieving a provider JWKs document.
+provider.par.error                     2.4.20.1   Nr of errors making a pushed authorization request to a provider.
+provider.registration.error            2.4.20.1   Nr of errors registering a client dynamically at a provider.
+provider.revocation.error              2.4.20.1   Nr of errors revoking a token at a provider revocation endpoint.
+provider.dpop.retry                    2.4.20.1   Nr of provider calls retried with a fresh DPoP nonce.
 session.error.cookie-domain            2.4.15     Nr of cookie domain validation errors for existing sessions.
 session.error.expired                  2.4.15     Nr of sessions that exceeded the maximum duration.
 session.error.refresh-access-token     2.4.15     Nr of errors refreshing the access token before expiry in existing sessions.
 session.error.refresh-user-info        2.4.15     Nr of errors refreshing claims from the userinfo endpoint in existing sessions.
 session.error.general                  2.4.15     Nr of existing sessions that failed validation.
-session.fallback-cookie                2.4.21     Nr of sessions stored in a browser cookie after a session cache write failure.
+session.fallback-cookie                2.4.20.1   Nr of sessions stored in a browser cookie after a session cache write failure.
 cache.cache.error                      2.4.15     Nr of cache read/write errors.
-cache.cache.retry                      2.4.21     Nr of cache operations retried after a backend failure.
-logout.backchannel                     2.4.21     Nr of back-channel logout requests processed successfully.
-logout.backchannel.error               2.4.21     Nr of back-channel logout requests rejected.
+cache.cache.retry                      2.4.20.1   Nr of cache operations retried after a backend failure.
+logout.backchannel                     2.4.20.1   Nr of back-channel logout requests processed successfully.
+logout.backchannel.error               2.4.20.1   Nr of back-channel logout requests rejected.
 redirect_uri.authn.response.redirect   2.4.15     Nr of authentication responses received in a redirect.
 redirect_uri.authn.response.post       2.4.15     Nr of authentication responses received in a HTTP POST.
 redirect_uri.authn.response.implicit   2.4.15     Nr of (presumed) implicit authentication responses to the redirect URI.
