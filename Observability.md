@@ -56,7 +56,7 @@ authz.action.auth                      2.4.15     Nr of step-up authentication r
 authz.action.401                       2.4.15     Nr of 401 authorization errors.
 authz.action.403                       2.4.15     Nr of 403 authorization errors.
 authz.action.302                       2.4.15     Nr of 302 authorization errors.
-authz.error.oauth20                    2.4.15     Nr of AuthType oauth20 (401) authorization errors.
+authz.error.oauth20.<reason>           2.4.15     Nr of AuthType oauth20 (401) authorization errors.
 require.claim.match.<claim-value>      2.4.15     Nr of (per-) Require claim authorization matches.
 require.claim.error.<claim-value>      2.4.15     Nr of (per-) Require claim authorization errors.
 claim.id_token.<claim-name>            2.4.16.8   Nr of claim values in the ID Token.
@@ -110,9 +110,10 @@ content.request.authn-post             2.4.16.11  Nr of HTTP POST authentication
 content.request.unknown                2.4.15     Nr of unknown requests to the content handler.
 ```
 
-A counter that is listed with a `.<...>` suffix is recorded per value. Two of those values were added to an existing counter in 2.4.20.4:
-- `<reason>` in `authn.response.error.protocol` is the check that the ID token failed: `parse`, `signature`, `iss`, `exp`, `iat`, `nonce`, `sub`, `aud`, `at_hash` or `c_hash`; an error for which no specific check was recorded is counted without a value
-- `<backend>` in `cache.cache.error` is the cache backend in use: `shm`, `file`, `memcache` or `redis`
+A counter that is listed with a `.<...>` suffix is recorded per value. Three of those values were added to a counter that existed before:
+- `<reason>` in `authn.response.error.protocol` (2.4.20.4) is the check that the ID token failed: `parse`, `signature`, `iss`, `exp`, `iat`, `nonce`, `sub`, `aud`, `at_hash` or `c_hash`; an error for which no specific check was recorded is counted without a value
+- `<reason>` in `authz.error.oauth20` (2.4.20.6) is the check that a rejected access token failed: `exp`, `signature`, `parse`, `iss`, `aud`, `inactive`, `introspection` (no usable answer from the introspection endpoint), `remote_user` (the claim that names the user is missing) or else `other`. A request with an accepted token that does not meet a `Require` is counted without a value. Before 2.4.20.6 only the latter was counted: a rejected access token was not counted at all
+- `<backend>` in `cache.cache.error` (2.4.20.4) is the cache backend in use: `shm`, `file`, `memcache` or `redis`
 
 Since 2.4.20.5 the `<string>` in `provider.http.connect.error` is the generic libcurl text for the error code and no longer the detailed message, which carried the host name.
 
@@ -186,4 +187,4 @@ provider: metadata: static
 ```
 When the cache backend fails, the first line is `ERROR`, the cache line ends in `fail` and the HTTP status code is 503. Before 2.4.20.4 the response was a single `OK` line, whatever the state of the server.
 
-With `counter=<metric-name>` the response is the single line `OK: <counter-value>` for that counter, selected with `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]`; `server_name` defaults to `localhost`. The response is a plain `OK` when there is no such counter (yet).
+With `counter=<metric-name>` the response is the single line `OK: <counter-value>` for that counter, selected with `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]`; `server_name` defaults to `localhost`. Without `value`, a counter that is recorded per value answers with the count that was recorded without one (2.4.20.6 and later). The response is a plain `OK` when there is no such counter or count (yet).
