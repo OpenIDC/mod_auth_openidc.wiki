@@ -21,7 +21,7 @@ content         2.4.15     Requests to the content handler, per type of request:
 ```
 
 Metrics are recorded and published per defined virtual host in Apache. Two types of metrics exists:
-- timers: recorded as a histogram: count, sum and 11 buckets (0.1, 0.5, 1, 5, 10, 50, 100, 500, 1000 and 5000 ms, plus `+Inf`)
+- timers: recorded as a histogram: count, sum and 13 buckets (0.1, 0.5, 1, 5, 10, 50, 100, 500, 1000, 5000, 10000 and 30000 ms, plus `+Inf`); the 10000 and 30000 ms buckets were added in 2.4.20.4
 - counters: recorded as a cumulative total
 
 #### Timers
@@ -50,7 +50,7 @@ authn.request.error.url                2.4.15     Nr of errors matching the inco
 authn.response.error.state-mismatch    2.4.15     Nr of state mismatch errors in authentication responses.
 authn.response.error.state-expired     2.4.15     Nr of state expired errors in authentication responses.
 authn.response.error.provider          2.4.15     Nr of errors returned by the provider in authentication responses.
-authn.response.error.protocol          2.4.15     Nr of protocol errors handling authentication responses.
+authn.response.error.protocol.<reason> 2.4.15     Nr of protocol errors handling authentication responses.
 authn.response.error.remote-user       2.4.15     Nr of errors identifying the remote user based on provided claims.
 authz.action.auth                      2.4.15     Nr of step-up authentication requests.
 authz.action.401                       2.4.15     Nr of 401 authorization errors.
@@ -78,8 +78,11 @@ session.error.refresh-access-token     2.4.15     Nr of errors refreshing the ac
 session.error.refresh-user-info        2.4.15     Nr of errors refreshing claims from the userinfo endpoint in existing sessions.
 session.error.general                  2.4.15     Nr of existing sessions that failed validation.
 session.fallback-cookie                2.4.20.1   Nr of sessions stored in a browser cookie after a session cache write failure.
-cache.cache.error                      2.4.15     Nr of cache read/write errors.
+cache.cache.error.<backend>            2.4.15     Nr of cache read/write errors, per cache backend.
 cache.cache.retry                      2.4.20.1   Nr of cache operations retried after a backend failure.
+cache.cache.hit                        2.4.20.4   Nr of cache reads that found the requested key.
+cache.cache.miss                       2.4.20.4   Nr of cache reads that did not find the requested key.
+cache.cache.eviction                   2.4.20.4   Nr of live entries evicted from the shm cache before expiry to make room.
 logout.backchannel                     2.4.20.1   Nr of back-channel logout requests processed successfully.
 logout.backchannel.error               2.4.20.1   Nr of back-channel logout requests rejected.
 redirect_uri.authn.response.redirect   2.4.15     Nr of authentication responses received in a redirect.
@@ -107,9 +110,24 @@ content.request.authn-post             2.4.16.11  Nr of HTTP POST authentication
 content.request.unknown                2.4.15     Nr of unknown requests to the content handler.
 ```
 
+A counter that is listed with a `.<...>` suffix is recorded per value. Two of those values were added to an existing counter in 2.4.20.4:
+- `<reason>` in `authn.response.error.protocol` is the check that the ID token failed: `parse`, `signature`, `iss`, `exp`, `iat`, `nonce`, `sub`, `aud`, `at_hash` or `c_hash`; an error for which no specific check was recorded is counted without a value
+- `<backend>` in `cache.cache.error` is the cache backend in use: `shm`, `file`, `memcache` or `redis`
+
+Since 2.4.20.5 the `<string>` in `provider.http.connect.error` is the generic libcurl text for the error code and no longer the detailed message, which carried the host name.
+
 ### Collection
 
-The measurements are recorded per virtual host in a local in-memory hash table for performance reasons. The local data is flushed to shared memory in a dedicated thread that runs every 5 seconds per virtual host. Notice that any data consumed on `OIDCMetricsPublish` is therefore max 5 seconds behind. The shared memory is shared between all of the virtual hosts configured on the same Apache instance. Retrieval of the data on `OIDCMetricsPublish` returns and resets the counters/timings for all virtual hosts.
+The measurements are recorded per virtual host in a local in-memory hash table for performance reasons. Each server process flushes its local data to shared memory in a dedicated thread, by default every 5 seconds. Notice that any data consumed on `OIDCMetricsPublish` is therefore max 5 seconds behind. The shared memory is shared between all of the virtual hosts configured on the same Apache instance. Retrieval of the data on `OIDCMetricsPublish` returns the counters/timings for all virtual hosts, and resets them only when that is asked for, see [Retrieval](#retrieval).
+
+Since 2.4.20.4 two (global) primitives configure the collection; they take precedence over the environment variables that were the only way to set these values before:
+```
+OIDCMetricsCacheStorageInterval   the flush interval in milliseconds (100-3600000), default 5000;
+                                  environment variable: OIDC_METRICS_CACHE_STORAGE_INTERVAL
+OIDCMetricsCacheJsonMax           the maximum size in bytes (1024-104857600) of the metrics data in shared memory, default 1048576;
+                                  environment variable: OIDC_METRICS_CACHE_JSON_MAX
+```
+A flush that would exceed that size is dropped: an error is logged and, since 2.4.20.4, it is counted in `oidc_metrics_flush_errors`, see [Prometheus](#prometheus). Raise `OIDCMetricsCacheJsonMax` when that happens, which is to be expected with a large number of virtual hosts or of distinct counter values.
 
 ### Retrieval
 The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf) primitive configures where the data is published. This URL may contain sensitive data and can be protected by any available Apache mechanism (including e.g. `AuthType oauth20`). This can be done as part of the virtual host that runs mod_auth_openidc but one may also define a separate virtual host in the same Apache server to publish the data, e.g.:
@@ -119,16 +137,53 @@ The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/mast
   Require ip 192.168
 </VirtualHost>
 ```
-Data can be retrieved in a number of formats (see below), using the `format` query parameter. The format-specific default setting whether or not counters/timings are reset on retrieval can be overruled using the parameter `reset` with values `true`|`false`.
+Data can be retrieved in a number of formats (see below), using the `format` query parameter. The counters/timings are not reset on retrieval, unless the parameter `reset=true` is passed, which every format supports. Before 2.4.20.4 `format=json` did reset them by default.
+
+Data is only published when at least one virtual host sets `OIDCMetricsData`: without it a request to the `OIDCMetricsPublish` path returns a 404 and logs an error (2.4.20.5 and later).
 
 ### Formats
 
 The URL configured in `OIDCMetricsPublish` returns the collected metrics data in a specified format, passed in the `format=<value>` query parameter. The following formats are supported, listed with their reset setting default:
 - `format=prometheus&reset=false` (default)  
    the [Prometheus](#prometheus) [text-based exposition](https://prometheus.io/docs/instrumenting/exposition_formats/) format
-- `format=json&reset=true`  
-  [JSON](#json) a custom extended JSON format with descriptions and labels
+- `format=json&reset=false`  
+  [JSON](#json) a custom extended JSON format with descriptions and labels; before 2.4.20.4 its default was `reset=true`
 - `format=status&reset=false`  
-   [Status](#status)  a short text response containing a single `OK` line, meant to be using in monitoring/uptime tools such as Nagios, optionally extended to `OK: <counter-value>` by retrieving a specific counter in the provided `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]` parameters.
+   [Status](#status)  a short text response, meant to be used in monitoring/uptime tools such as Nagios: a readiness probe, or the value of a specific counter
 - `format=internal&reset=false`  
   [Internal](#internal) a terse internal JSON-based representation of the data that is stored in shared memory, without textual labels or descriptions, only used for debugging
+
+#### Prometheus
+
+A metric is published as `oidc_<class>_<name>`, with every character of the names listed above that is not a letter or a digit replaced by `_`: `provider.token.error` becomes `oidc_provider_token_error`. Each sample carries the virtual host in a `server_name` label. A counter that is recorded per value has that value in a `value` label; the `claim` counters also have the claim name in a `name` label:
+```
+oidc_provider_http_response_code{server_name="www.example.com",value="200"} 12
+oidc_claim_id_token{server_name="www.example.com",name="email_verified",value="true"} 3
+```
+A counter that holds samples with a value as well as samples without one publishes the latter as `value="_"` (2.4.20.6 and later; before that such a counter lost samples).
+
+Since 2.4.20.4 each timer is published as two histogram families:
+- `oidc_<class>_<name>_seconds_{bucket,sum,count}`, with the `le` boundaries and the sum in seconds, as is the Prometheus convention
+- `oidc_<class>_<name>_{bucket,sum,count}`, with the `le` boundaries and the sum in milliseconds: the only family before 2.4.20.4, which is deprecated and will be removed in a future release
+
+Migrate a query such as `oidc_provider_token_bucket{le="100"}` to `oidc_provider_token_seconds_bucket{le="0.1"}`.
+
+Since 2.4.20.4 the output starts with three metrics about the module and the metrics collection itself, which are not subject to `OIDCMetricsData`:
+```
+oidc_build_info{version="<version>"}        gauge     Constant 1, labeled with the version of the module.
+oidc_metrics_flush_errors                   counter   Nr of flushes dropped because the metrics data outgrew the shared memory segment.
+oidc_metrics_last_flush_timestamp_seconds   gauge     Unix time of the last completed flush to shared memory.
+```
+A value of `oidc_metrics_flush_errors` that increases means that the published numbers are incomplete, see [Collection](#collection); a `oidc_metrics_last_flush_timestamp_seconds` that stops advancing means that they are stale.
+
+#### Status
+
+Without a `counter` parameter, `format=status` is a readiness probe since 2.4.20.4: it writes a value to the configured cache backend, reads it back and reports the result, with the name of the cache backend and the way in which provider metadata is configured (`static`, `metadata_dir` or `none`):
+```
+OK
+cache: shm: ok
+provider: metadata: static
+```
+When the cache backend fails, the first line is `ERROR`, the cache line ends in `fail` and the HTTP status code is 503. Before 2.4.20.4 the response was a single `OK` line, whatever the state of the server.
+
+With `counter=<metric-name>` the response is the single line `OK: <counter-value>` for that counter, selected with `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]`; `server_name` defaults to `localhost`. The response is a plain `OK` when there is no such counter (yet).
