@@ -17,9 +17,9 @@ Require claim sub:joe
 Which would allow only users identified by the configured provider as `joe`, using the `sub` claim.
 Additionally you can match claim values against regular expressions by using `Require claim~<expression>` (note the `~` instead of the `:` after the `claim` keyword), e.g.:
 ```apache
-Require claim "name~\w+ Jones$"
+Require claim "name~\\w+ Jones$"
 ```
-to match all users with last name Jones and a single first name which is roughly equivalent to `Require claim family_name:Jones`.
+to match all users with last name Jones and a single first name which is roughly equivalent to `Require claim family_name:Jones`. Note that a backslash in the regular expression is written twice: since version 2.4.2 the line is evaluated as an [Apache expression](https://httpd.apache.org/docs/2.4/expr.html) first (see [below](#expressions-in-require-statements)), which takes a single backslash off.
 
 ##### Nested Claims
 Since version 2.3.0 nested claims are supported. Suppose your `id_token` contains the following:
@@ -51,7 +51,7 @@ Since version 2.3.0 nested claims are supported. Suppose your `id_token` contain
 ```
 You can then address the nested claims with a "." as in:
 ```apache
-Require claim "claims.name~\w+ Jones$"
+Require claim "claims.name~\\w+ Jones$"
 Require claim claims.address.region:CA
 ```
 

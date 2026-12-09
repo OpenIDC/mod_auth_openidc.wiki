@@ -168,7 +168,7 @@ OIDCOAuthClientSecret 2Federate
 <Location /api>
    AuthType oauth20
    Require claim client_id:ro_client
-   #Require claim scope~\bprofile\b
+   #Require claim scope~\\bprofile\\b
 </Location>
 ```
 
