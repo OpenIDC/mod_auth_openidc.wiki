@@ -291,3 +291,7 @@ An external entity (user, provider) can observe the protocol flow to find out th
 
 - provider side (since version 2.4.15): by inspecting the `User-Agent` header in backchannel interactions (i.e. token request, userinfo request) with the provider. 
   set to `[<ip-address>:<port>:<process-id>] <mod_auth_openidc-version> <curl-version> <openssl-version>` e.g. `[172.17.0.3:443:16] mod_auth_openidc-2.4.16.5 libcurl-7.81.0 openssl-3.0.2`
+
+### 23. Can **mod_auth_openidc** be used where FIPS 140-3 validated cryptography is required?
+
+See: https://github.com/OpenIDC/mod_auth_openidc/wiki/FIPS
