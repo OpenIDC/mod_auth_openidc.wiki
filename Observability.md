@@ -138,7 +138,7 @@ The [`OIDCMetricsPublish`](https://github.com/OpenIDC/mod_auth_openidc/blob/mast
   Require ip 192.168
 </VirtualHost>
 ```
-Data can be retrieved in a number of formats (see below), using the `format` query parameter. The counters/timings are not reset on retrieval, unless the parameter `reset=true` is passed, which every format supports. Before 2.4.20.4 `format=json` did reset them by default.
+Data can be retrieved in a number of formats (see below), using the `format` query parameter. The counters/timings are not reset on retrieval, unless the parameter `reset=true` is passed, which every format supports except the readiness probe (see [Status](#status)). Before 2.4.20.4 `format=json` did reset them by default.
 
 Data is only published when at least one virtual host sets `OIDCMetricsData`: without it a request to the `OIDCMetricsPublish` path returns a 404 and logs an error (2.4.20.5 and later).
 
@@ -186,5 +186,7 @@ cache: shm: ok
 provider: metadata: static
 ```
 When the cache backend fails, the first line is `ERROR`, the cache line ends in `fail` and the HTTP status code is 503. Before 2.4.20.4 the response was a single `OK` line, whatever the state of the server.
+
+Since 2.4.21 the readiness probe is answered also when `OIDCMetricsData` is not set, as the only request on the `OIDCMetricsPublish` path then, and it neither reads nor clears the collected metrics: it ignores `reset=true`, which cleared them before 2.4.21 as with any other format.
 
 With `counter=<metric-name>` the response is the single line `OK: <counter-value>` for that counter, selected with `server_name=<vhost>&counter=<metric-name>[&value=<value>][&name=<name>]`; `server_name` defaults to `localhost`. Without `value`, a counter that is recorded per value answers with the count that was recorded without one (2.4.20.6 and later). The response is a plain `OK` when there is no such counter or count (yet).
